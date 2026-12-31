@@ -1,0 +1,15 @@
+{
+  "public": "_site",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/fa/preview/react"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/fa/preview/react/**",
+      "destination": "/fa/preview/react/index.html"
+    }
+  ]
+}

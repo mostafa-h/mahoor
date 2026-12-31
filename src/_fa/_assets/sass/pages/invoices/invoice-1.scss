@@ -1,0 +1,378 @@
+//
+// Invoice 1
+// Pages SASS files are compiled into separate css files
+//
+
+
+
+// Global config
+@import "../../config";
+
+// Layout config
+@import "../../global/layout/config.scss";
+
+.dtx-invoice-1 {
+	@include dtx-rounded {
+		border-top-left-radius: $dtx-border-radius;
+		border-top-right-radius: $dtx-border-radius;
+	}
+
+	.dtx-invoice__container {
+		width: 100%;
+		margin: 0;
+		padding: 0 30px;
+	}
+
+    .dtx-invoice__head {
+		@include dtx-rounded {
+			border-top-left-radius: $dtx-border-radius;
+			border-top-right-radius: $dtx-border-radius;
+		}
+
+		.dtx-invoice__container {
+			@include dtx-rounded {
+				border-top-left-radius: $dtx-border-radius;
+				border-top-right-radius: $dtx-border-radius;
+			}
+		}
+
+        background-size: cover;
+		background-repeat: no-repeat;
+		padding: 80px 0;
+
+		.dtx-invoice__brand {
+            display: flex;
+			justify-content: space-between;
+			flex-wrap: wrap;
+
+			.dtx-invoice__title {
+				font-weight: 700;
+				font-size: 2.7rem;
+				margin-right: 10px;
+				margin-top: 5px;
+				color: #fff;
+				vertical-align: top;
+			}
+
+			.dtx-invoice__logo {
+				display: flex;
+				flex-direction: column;
+				margin-top: 5px;
+				text-align: right;
+
+				img {
+					text-align: right;
+				}
+
+				.dtx-invoice__desc {
+					display: flex;
+					flex-direction: column;
+					text-align: right;
+					padding: 1rem 0 1rem 0;
+					color: rgba(#fff, 0.7);
+				}
+			}
+        }
+
+		.dtx-invoice__items {
+			display: flex;
+			flex-wrap: wrap;
+			margin-top: 50px;
+            width: 100%;
+            border-top: 1px solid rgba(#fff, 0.2);
+
+			.dtx-invoice__item {
+				display: flex;
+				flex-direction: column;
+                flex: 1;
+				color: #fff;
+				margin-right: 10px;
+				margin-top: 20px;
+
+				&:last-child {
+					margin-right: 0;
+				}
+
+				.dtx-invoice__subtitle {
+                    font-weight: 500;
+                    padding-bottom: 0.5rem;
+                }
+
+				.dtx-invoice__text {
+                    color: rgba(#fff, 0.7);
+                }
+            }
+        }
+    }
+
+	.dtx-invoice__body {
+        padding: 3rem 0;
+
+		table {
+			background-color: transparent;
+
+            thead {
+                tr {
+                    th {
+						background-color: transparent;
+                        padding: 1rem 0 0.5rem 0;
+                        border-top: none;
+                        color: dtx-base-color(label, 2);
+
+						&:not(:first-child) {
+                            text-align: right;
+                        }
+                    }
+                }
+            }
+            tbody {
+                tr {
+                    td {
+						background-color: transparent;
+                        padding: 1rem 0 1rem 0;
+                        border-top: none;
+                        font-weight: 700;
+                        font-size: 1.1rem;
+						color: dtx-base-color(label, 3);
+
+                        &:not(:first-child) {
+                            text-align: right;
+                        }
+
+						&:last-child {
+                            color: #FE21BE;
+                            font-size: 1.2rem;
+                        }
+					}
+
+                    &:first-child td {
+                        padding-top: 1.8rem;
+                    }
+                }
+            }
+        }
+	}
+
+    .dtx-invoice__footer {
+        padding: 3rem 0;
+        background-color: dtx-base-color(grey, 1);
+
+		.dtx-invoice__container {
+            display: flex;
+            flex-direction: row;
+			justify-content: space-between;
+			flex-wrap: wrap;
+        }
+
+		.dtx-invoice__bank {
+			margin-right: 10px;
+			display: flex;
+			flex-direction: column;
+			flex-wrap: wrap;
+
+			.dtx-invoice__title {
+				font-size: 1.2rem;
+				text-transform: capitalize;
+				font-weight: 600;
+				color: dtx-base-color(label, 2);
+			}
+
+			.dtx-invoice__item {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				margin-top: 10px;
+
+				.dtx-invoice__label {
+					font-size: 1.1rem;
+					font-weight: 500;
+					margin-right: 40px;
+					color: dtx-base-color(label, 3);
+					text-align: left;
+				}
+
+				.dtx-invoice__value {
+					font-size: 1.1rem;
+					font-weight: 400;
+					color: dtx-base-color(label, 2);
+					text-align: right;
+				}
+			}
+		}
+
+		.dtx-invoice__total {
+			display: flex;
+			flex-direction: column;
+			text-align: right;
+
+			.dtx-invoice__title {
+				font-size: 1.2rem;
+				text-transform: capitalize;
+				font-weight: 600;
+				color: dtx-base-color(label, 2);
+			}
+
+			.dtx-invoice__price {
+                color: #FE21BE;
+				font-weight: 700;
+				font-size: 24px;
+			}
+
+			.dtx-invoice__notice {
+                font-size: 1rem;
+				font-weight: 500;
+				color: dtx-base-color(label, 2);
+            }
+		}
+    }
+
+	.dtx-invoice__actions {
+        padding: 2rem 0;
+
+		.dtx-invoice__container {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+	}
+}
+
+@include dtx-desktop {
+	.dtx-invoice-1 {
+		.dtx-invoice__container {
+			width: 80%;
+			margin: 0 auto;
+		}
+	}
+}
+
+@include dtx-mobile {
+    .dtx-invoice-1 {
+		.dtx-invoice__container {
+			width: 100%;
+			margin: 0;
+			padding: 0 20px;
+		}
+
+        .dtx-invoice__head {
+			padding: 20px 0;
+
+			.dtx-invoice__brand {
+				display: flex;
+				flex-direction: column;
+
+				.dtx-invoice__title {
+					font-weight: 700;
+					font-size: 2rem;
+					margin-bottom: 30px;
+				}
+
+				.dtx-invoice__logo {
+					text-align: left;
+
+					img {
+						text-align: left;
+					}
+
+					.dtx-invoice__desc {
+						text-align: left;
+					}
+				}
+			}
+
+			.dtx-invoice__items {
+				margin-top: 20px;
+
+				.dtx-invoice__item {
+					.dtx-invoice__subtitle {
+					}
+
+					.dtx-invoice__text {
+					}
+				}
+			}
+		}
+
+		.dtx-invoice__body {
+			padding: 2rem 0;
+		}
+
+		.dtx-invoice__footer {
+			padding: 2rem 0;
+
+			.dtx-invoice__container {
+				flex-direction: column;
+			}
+
+			.dtx-invoice__bank {
+				.dtx-invoice__item {
+					.dtx-invoice__label {
+						margin-right: 20px;
+					}
+				}
+			}
+
+			.dtx-invoice__total {
+				margin-top: 30px;
+				text-align: left;
+			}
+		}
+    }
+}
+
+// Print media
+@media print {
+	// Hide partials
+	.dtx-header,
+    .dtx-header-mobile,
+    .dtx-aside,
+    .dtx-footer,
+    .dtx-subheader,
+    .dtx-scrolltop,
+    .dtx-quick-panel,
+    .dtx-demo-panel,
+    .dtx-sticky-toolbar {
+        display: none !important;
+    }
+
+	// Parent containers
+    body,
+    .dtx-wrapper,
+    .dtx-body,
+    .dtx-content {
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+	}
+
+	// Invoice
+	.dtx-invoice-1 {
+		@include dtx-rounded {
+			border-top-left-radius: 0;
+			border-top-right-radius: 0;
+		}
+
+		.dtx-invoice__head {
+			@include dtx-rounded {
+				border-top-left-radius: 0;
+				border-top-right-radius: 0;
+			}
+
+			.dtx-invoice__container {
+				@include dtx-rounded {
+					border-top-left-radius: 0;
+					border-top-right-radius: 0;
+				}
+			}
+		}
+
+		.dtx-invoice__actions {
+			display: none !important;
+		}
+
+		.dtx-invoice__container {
+			width: 100%;
+			padding: 0 10px;
+		}
+	}
+}

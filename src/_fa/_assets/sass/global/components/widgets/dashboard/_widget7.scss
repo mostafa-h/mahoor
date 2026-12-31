@@ -1,0 +1,70 @@
+//
+// Widget7
+//
+
+
+
+
+.dtx-widget7 {
+    .dtx-widget7__desc {
+        text-align: center;
+        margin-top: 7rem;
+        font-size: 1.3rem;
+        color: dtx-base-color(label, 3);
+    }
+
+    .dtx-widget7__content {
+        display: flex;
+        justify-content: center;                            
+        align-items: center;
+        margin-top: 2rem;
+             
+        .dtx-widget7__userpic {
+            img {                     
+                width: 3.6rem;                    
+                border-radius: 50%;                                                    
+            }                
+        }
+
+        .dtx-widget7__info {
+            padding-left: 1rem;
+
+            .dtx-widget7__username {
+                color: dtx-base-color(label, 3);
+                font-weight: 500;  
+                font-size: 1.4rem; 
+                margin-bottom: 0;            
+            }
+                    
+            .dtx-widget7__time {
+                color: dtx-base-color(label, 2);
+                font-size: 0.9rem;          
+            } 
+        }               
+    }             
+
+    .dtx-widget7__button {
+        text-align: center;
+        margin-top: 2rem;
+    } 
+
+    // Light skin
+    &.dtx-widget7--skin-light {
+        .dtx-widget7__desc {
+            color: #fff;   
+        }
+                
+        .dtx-widget7__info {
+            .dtx-widget7__username {
+                color: #fff;                   
+            }
+                        
+            .dtx-widget7__time {
+                color: #fff;
+                opacity: 0.8;                     
+            }          
+        }  
+    }          
+} 
+
+

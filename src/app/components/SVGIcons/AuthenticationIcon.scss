@@ -1,0 +1,21 @@
+@import "../../../_fa/_assets/sass/vars";
+
+#authenticationIcon {
+
+  .cls-1 {
+    fill: none;
+  }
+
+  .cls-2 {
+    clip-path: url(#authenticationIconClipPath);
+  }
+
+  .cls-3 {
+    fill: $s6-icon-fill-bg;
+  }
+
+  .cls-4 {
+    fill: #fff;
+  }
+
+}

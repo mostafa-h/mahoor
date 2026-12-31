@@ -1,0 +1,153 @@
+//
+// Widget33
+//
+
+
+
+// Base
+.dtx-widget33 {
+  // Head
+  .dtx-widget33__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 3rem;
+
+    .dtx-widget33__title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: dtx-base-color(label, 3);
+
+      &:hover {
+        color: dtx-brand-color();
+        transition: all 0.3s ease;
+      }
+    }
+  }
+
+  // Bady
+  .dtx-widget33__body {
+    .dtx-widget33__title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: dtx-base-color(label, 3);
+
+      &:hover {
+        color: dtx-brand-color();
+        transition: all 0.3s ease;
+      }
+    }
+
+    .dtx-widget33__desc {
+      display: block;
+      font-weight: 500;
+      color: dtx-base-color(label, 2);
+    }
+
+    .dtx-widget33__items {
+      .dtx-widget33__item {
+        display: flex;
+        align-items: center;
+        padding: 2rem 0;
+
+        .dtx-widget33__pic {
+          width: 8rem;
+          margin-right: 2rem;
+
+          @include dtx-rounded {
+            border-radius: $dtx-border-radius;
+          }
+        }
+
+        .dtx-widget33__content {
+          flex-grow: 1;
+          margin-top: -0.4rem;
+
+          .dtx-widget33__subtitle {
+            font-weight: 500;
+            color: dtx-base-color(label, 2);
+            margin-bottom: 0.5rem;
+            display: block;
+          }
+
+          .dtx-widget33__action {
+            display: flex;
+            align-items: center;
+
+            .dtx-widget33__check {
+
+              @include dtx-rounded {
+                border-radius: $dtx-border-radius;
+              }
+            }
+
+            .btn {
+              width: 23px;
+              height: 23px;
+              padding: 0;
+              margin: 0;
+
+              i {
+                padding: 0;
+                font-size: 0.8rem;
+              }
+            }
+
+            span {
+              font-size: 1.2rem;
+              font-weight: 600;
+              color: dtx-base-color(label, 3);
+              padding-left: 1rem;
+            }
+          }
+        }
+
+        .dtx-widget33__price {
+          display: flex;
+          flex-wrap: wrap;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: dtx-base-color(label, 3);
+          margin-top: -2.7rem;
+        }
+
+        border-bottom: 1px solid dtx-base-color(grey, 2);
+
+        &:last-child {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+
+  // Foot
+  .dtx-widget33__foot {
+    .dtx-widget33__section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+
+      .dtx-widget33__desc {
+        font-weight: 600;
+        font-size: 1.2rem;
+        color: dtx-base-color(label, 4);
+      }
+
+      .dtx-widget33__subtotal {
+        font-weight: 600;
+        color: dtx-base-color(label, 4);
+        font-size: 1.2rem;
+      }
+    }
+
+    .dtx-widget33__button {
+      text-align: center;
+
+      .btn {
+        width: 100%;
+        padding: 1rem 0;
+      }
+    }
+  }
+}

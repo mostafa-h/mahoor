@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'mitra';
+  src: url('./BMitra.eot');
+  src: url('./BMitra.eot?#iefix') format("embedded-opentype"), url('./BMitra.woff') format("woff"), url('./BMitra.ttf') format("truetype");
+  font-weight: normal;
+  font-style: normal
+}
+
+@font-face {
+  font-family: 'mitra';
+  src: url('./BMitraBold.eot');
+  src: url('./BMitraBold.eot?#iefix') format("embedded-opentype"), url('./BMitraBold.woff') format("woff"), url('./BMitraBold.ttf') format("truetype");
+  font-weight: bold;
+  font-style: normal
+}

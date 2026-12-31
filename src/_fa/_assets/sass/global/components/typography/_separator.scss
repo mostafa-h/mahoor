@@ -1,0 +1,64 @@
+//
+// Separator
+//
+
+
+
+
+.dtx-separator {
+    height: 0;
+    margin: 20px 0;
+    border-bottom: 1px solid dtx-base-color(grey, 2);
+
+    // Dashed style
+    &.dtx-separator--border-dashed,
+    &.dtx-separator--dashed {
+        border-bottom: 1px dashed dtx-base-color(grey, 2);
+    }
+
+    &.dtx-separator--border-2x {
+        border-bottom-width: 2px;
+    }
+
+    // No border
+    &.dtx-separator--space {
+        border-bottom: 0;
+    }
+
+    // Sizing
+    &.dtx-separator--space-sm,
+    &.dtx-separator--sm {
+        margin: 0.5rem 0;
+    }
+
+    &.dtx-separator--space-md,
+    &.dtx-separator--md {
+        margin: 2rem 0;
+    }
+
+    &.dtx-separator--space-lg,
+    &.dtx-separator--lg {
+        margin: 2.5rem 0;
+    }
+
+    &.dtx-separator--space-xl,
+    &.dtx-separator--xl {
+        margin: 3rem 0;
+    }
+
+    &.dtx-separator--fit {
+        margin-left: -(dtx-get($dtx-portlet, space, desktop));
+        margin-right: -(dtx-get($dtx-portlet, space, desktop));
+    }
+
+    // States
+    @each $name, $color in $dtx-state-colors {
+        &.dtx-separator--#{$name} {
+            border-bottom: 1px solid dtx-get($color, base);
+
+            &.dtx-separator--dashed {
+                border-bottom: 1px dashed dtx-get($color, base);
+            }
+        }
+    }
+}

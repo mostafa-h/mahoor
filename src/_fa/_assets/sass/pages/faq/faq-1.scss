@@ -1,0 +1,48 @@
+//
+// Page - FAQ v1
+// Pages SASS files are compiled into separate css files
+//
+
+
+
+// Global config
+@import "../../config";
+
+// Layout config
+@import "../../global/layout/config.scss";
+
+.dtx-faq-v1 {
+    .dtx-nav {
+        .dtx-nav__item {
+            padding: 0.5rem 0;
+
+            .dtx-nav__link {
+                background-color: transparent !important;
+
+                > .dtx-nav__link-text {
+                    font-size: 1.1rem;
+                    font-weight: 500;
+                    color: dtx-base-color(label, 2);
+                    transition: color 0.3s ease;
+                }
+            }
+
+            &:hover,
+            &.dtx-nav__item--active {
+                > .dtx-nav__link {
+
+                    > .dtx-nav__link-text {
+                        color: dtx-brand-color();
+                        transition: color 0.3s ease;
+                    }
+                }
+            }
+
+            .dtx-nav__sub {
+                .dtx-nav__item {
+                    padding: 0.25rem 0;
+                }
+            }
+        }
+    }
+}

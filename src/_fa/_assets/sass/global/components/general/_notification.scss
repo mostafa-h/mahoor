@@ -1,0 +1,123 @@
+//
+// Notification
+//
+
+
+
+$dtx-notification-item-padding-x: 1.5rem;
+$dtx-notification-item-padding-y: 1.1rem;
+
+.dtx-notification {
+	// Item
+	.dtx-notification__item {
+		display: flex;
+		align-items: center;
+		padding: $dtx-notification-item-padding-y $dtx-notification-item-padding-x;
+		border-bottom: 1px solid dtx-base-color(grey, 1);
+		transition: background-color 0.3s ease;
+
+		&:last-child {
+			border-bottom: 1px solid transparent;
+		}
+
+		.dtx-notification__item-icon {
+			display:flex;
+			flex: 0 0 2.5rem;
+			align-items: center;
+
+			i {
+				font-size: 1.4rem;
+				color: dtx-brand-color();
+			}
+
+			svg {
+				height: 24px;
+				width: 24px;
+				margin-left: -4px;
+			}
+		}
+
+		.dtx-notification__item-details {
+			display:flex;
+			flex-direction: column;
+			flex-grow: 1;
+
+			.dtx-notification__item-title {
+				transition: color 0.3s ease;
+				font-size: 1rem;
+		   		font-weight: 400;
+		   		color: dtx-base-color(label, 3);
+			}
+
+			.dtx-notification__item-time {
+				font-size: 1rem;
+		   		font-weight: 300;
+		   		color: dtx-base-color(label, 2);
+			}
+		}
+
+		&:hover {
+			transition: background-color 0.3s ease;
+			text-decoration: none;
+			background-color: dtx-base-color(grey, 1);
+
+			.dtx-notification__item-details {
+				.dtx-notification__item-title {
+					transition: color 0.3s ease;
+					color: dtx-brand-color();
+				}
+			}	
+		}
+
+		&.dtx-notification__item--read {
+			& {
+				opacity: 0.5;
+			}
+		}
+
+		&:after {
+		    border: 0;
+			@include dtx-arrow-icon(left, true);
+			/*rtl:begin:remove*/
+			@include dtx-arrow-icon(right, true);
+			/*rtl:end:remove*/
+		    font-size: 0.8rem;
+		    line-height: 0;
+		    position: relative;
+		    color: dtx-base-color(label, 2);
+		}
+	}
+
+	// Custom
+	.dtx-notification__custom {
+		display: flex;
+		align-items: center;
+		border-top: 1px solid dtx-base-color(grey, 1);
+		padding: ($dtx-notification-item-padding-y + 0.5) $dtx-notification-item-padding-x;
+	}
+
+	&.dtx-notification--fit {
+		.dtx-notification__item {
+			padding: $dtx-notification-item-padding-y / 2 0;
+
+			&:hover {
+				background-color: transparent;
+
+				.dtx-notification__item-title {
+					color: dtx-brand-color();
+				}
+			}
+		}
+	}
+}
+
+// Util classes
+.dtx-notification-item-padding-x {
+	padding-left: $dtx-notification-item-padding-x !important;
+	padding-right: $dtx-notification-item-padding-x !important;
+}
+
+.dtx-notification-item-margin-x {
+	margin-left: $dtx-notification-item-padding-x !important;
+	margin-right: $dtx-notification-item-padding-x !important;
+}

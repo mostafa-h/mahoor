@@ -1,0 +1,41 @@
+//
+// Mixins
+//
+
+
+
+@mixin dtx-spinner-size($size) {
+	&:before {
+		width: dtx-get($dtx-spinner-config, size, $size);
+  		height: dtx-get($dtx-spinner-config, size, $size);
+  		margin-top: -(dtx-get($dtx-spinner-config, size, $size)/2);
+  	}
+
+	&.dtx-spinner--center {
+		&:before {
+			left: 50%;
+  			margin-left: -(dtx-get($dtx-spinner-config, size, $size)/2);
+		}
+	}
+
+	&.dtx-spinner--left {
+		&:before {
+			left: 10px;
+			right: auto;
+		}
+	}
+
+	&.dtx-spinner--right {
+		&:before {
+			left: auto;
+			right: 0;
+		}
+	}
+}
+
+@mixin dtx-spinner-skin($color) {
+	&:before {
+    	border: 2px solid $color;
+		border-right: 2px solid transparent;
+    }
+}

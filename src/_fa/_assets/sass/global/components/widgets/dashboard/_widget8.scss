@@ -1,0 +1,62 @@
+//
+// Widget8
+//
+
+
+
+
+.dtx-widget8 {
+    
+    // Item
+    .dtx-widget8__item {
+        display: flex;             
+          
+
+        .dtx-widget8__pic {
+                                               
+
+            > img {
+                width: 3rem;                    
+                border-radius: 50%;
+            }
+        }
+
+        // Info
+        .dtx-widget8__info {
+            padding-left: 1rem;                
+            font-size: 1rem;             
+
+            // Username
+            .dtx-widget8__username {
+                color: dtx-base-color(label, 3);
+                font-size: 1.2rem;
+                font-weight: 500;                      
+            }
+
+            // Description
+            .dtx-widget8__desc {
+                font-size: 1rem;  
+                color: dtx-base-color(label, 2);
+            }                 
+        }
+
+        // Action
+        .dtx-widget8__action {
+                                 
+        }  
+
+        
+        border-bottom: 0.07rem dashed dtx-base-color(grey, 2);
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }  
+
+    &:last-child {
+        margin-bottom: -0.71rem;
+    }             
+} 
+
+
+ 

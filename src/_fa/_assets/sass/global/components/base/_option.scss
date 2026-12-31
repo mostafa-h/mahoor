@@ -1,0 +1,119 @@
+
+//
+// Option
+//
+
+
+
+
+// Base
+@mixin dtx-option-base() {
+    .dtx-option  {
+        display: flex;       
+        padding: 1.4em;        
+        border: 1px solid dtx-base-color(grey, 2);
+
+        @include dtx-rounded {
+            border-radius: $dtx-border-radius;
+        }
+        
+        .dtx-option__control {
+        	width: 2.7rem;
+            padding-top: 0.1rem;      	
+
+        	.dtx-radio {
+        		display: block;
+        	}
+        }
+
+        .dtx-option__label {
+            width: 100%;
+
+        	.dtx-option__head {
+        		display: flex;
+                justify-content: space-between;                
+
+        		.dtx-option__title {
+        			font-size: 1.1rem;    
+                    font-weight: 400;     	
+                    color: dtx-base-color(label, 3);
+        		}
+
+        		.dtx-option__focus {
+        			font-size: 1.1rem;
+    				font-weight: 500; 		
+                    color: dtx-base-color(label, 4);
+        		}
+        	}
+
+        	.dtx-option__body {
+        		display: block;
+        		padding-top: 0.7rem; 
+        		font-size: 0.9rem;     	
+                color: dtx-base-color(label, 2);
+        	}
+        }
+
+        &.dtx-option--plain {
+            border: 0;
+            padding: 0; 
+            margin-top: -0.2rem;
+            margin-bottom: 2rem; 
+            align-items: center;      
+
+            .dtx-option__control {
+                vertical-align: middle;                                               
+                width: 2.7rem;
+
+                .dtx-radio {
+                    margin-bottom: 1.6rem;                     
+                }
+            }
+
+            .dtx-option__label {
+                .dtx-option__head {
+                    .dtx-option__title {
+                                                           
+                    }                    
+                }
+
+                .dtx-option__body {
+                    padding-top: 0.2rem;                              
+                }
+            }
+        }
+
+        // Validation 
+        .is-valid & {
+            border-color: dtx-state-color(success, base);
+        }
+
+        .is-invalid & {
+            border-color: dtx-state-color(danger, base);
+        }
+    }     
+
+
+}
+
+// Validation State
+@mixin dtx-option-validation-state($state, $color) {
+    .has-#{$state} {
+        .dtx-option {
+            .dtx-option__label {
+                .dtx-option__head {
+                    .dtx-option__title {
+                        color: $color;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Base
+@include dtx-option-base();
+
+// Validation States
+@include dtx-option-validation-state(success, dtx-get($dtx-state-colors, success, base));
+@include dtx-option-validation-state(error, dtx-get($dtx-state-colors, warning, base));

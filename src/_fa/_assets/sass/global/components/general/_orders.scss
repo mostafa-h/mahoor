@@ -1,0 +1,103 @@
+//
+// Portfolio
+//
+
+.dse-inst-orders,
+.dse-orders {
+
+  margin-bottom: 0 !important;
+  height: 100% !important;
+
+  .dtx-portlet__head {
+    direction: rtl;
+    text-align: right;
+    padding: 0 25px !important;
+    min-height: 50px !important;
+
+    .dtx-portlet__head-title {
+      font-size: 1.1rem !important;
+    }
+
+  }
+
+  .ag-theme-alpine {
+    height: calc(100vh - 385px);
+    width: 100%;
+  }
+
+  .ag-theme-material {
+    width: 100%;
+    height: calc((1 / 3) * (100vh - 400px));
+    min-height: 100px;
+  }
+
+}
+
+.dse-inst-orders {
+
+  padding: 0;
+
+  .ag-theme-material {
+    width: 100%;
+    height: calc(100vh - 390px);
+    min-height: 220px;
+  }
+
+}
+
+.dtx-inst-orders-col {
+  padding: 0;
+  .ag-overlay-no-rows-wrapper {
+    color: #888;
+  }
+}
+
+.dtx-orders-col {
+  padding: 0;
+  .ag-overlay-no-rows-wrapper {
+    color: #888;
+  }
+}
+
+.dtx-orders-col {
+  padding: 0;
+  margin-bottom: 15px !important;
+}
+
+.dtx-inst-orders-inst {
+
+  &.dtx-not-registered {
+    //padding-right: 55px;
+
+    .btn.btn-light-red {
+      color: #aaa !important;
+      background-color: #eee !important;
+
+      &:disabled {
+        color: #aaa !important;
+        background-color: #eee !important;
+        cursor: not-allowed;
+      }
+    }
+
+  }
+
+  .btn {
+
+    margin-left: 15px;
+    padding: 0.2rem .8rem;
+    font-size: .8rem;
+    transition: all 400ms;
+
+    &.btn-light-red {
+      background-color: #FFEBF6 !important;
+      color: #FF008A !important;
+
+      &:hover {
+        background-color: #FF008A !important;
+        color: #fff !important;
+      }
+
+    }
+  }
+}

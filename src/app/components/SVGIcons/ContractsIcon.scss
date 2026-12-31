@@ -1,0 +1,21 @@
+@import "../../../_fa/_assets/sass/vars";
+
+#contractsIcon {
+
+  .cls-1 {
+    fill: none;
+  }
+
+  .cls-2 {
+    clip-path: url(#contractsIconPath);
+  }
+
+  .cls-3 {
+    fill: $s3-icon-fill-bg;
+  }
+
+  .cls-4 {
+    fill: #fff;
+  }
+
+}

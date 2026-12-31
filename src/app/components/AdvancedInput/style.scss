@@ -1,0 +1,20 @@
+@import "../../../sass/variables";
+
+.advanced-input {
+  width: 100%;
+  .clear-input-btn {
+    border: none;
+    padding: 0;
+    position: absolute;
+    left: 20px;
+    top: 4px;
+    font-size: 12px;
+    margin: 0;
+    &.disabled{
+      color: $placeholder-gray;
+    }
+    &:active{
+      color: $pasargad-dark-orange;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+@import "../../../_fa/_assets/sass/vars";
+
+#jobInfoIcon {
+
+  .cls-1 {
+    fill: none;
+  }
+
+  .cls-2 {
+    clip-path: url(#jobInfoIconClipPath);
+  }
+
+  .cls-3 {
+    fill: $s2-icon-fill-bg;
+  }
+
+  .cls-4 {
+    fill: #fff;
+  }
+
+}

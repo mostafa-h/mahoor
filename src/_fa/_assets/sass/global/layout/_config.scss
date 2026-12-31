@@ -1,0 +1,32 @@
+//
+// Layout Config
+//
+
+
+
+// Layout
+$dtx-aside-default-width: 265px;
+$dtx-aside-minimize-width: 70px;
+$dtx-aside-offcanvas-width: 255px;
+
+
+// Layout Skins
+$dtx-layout-skins: (
+	dark: #1e1e2d,
+	light: #ffffff
+);
+
+// content bg color
+$dtx-content-bg-color: #f2f3f8;
+
+// Border Radius
+$dtx-border-radius: 4px;
+
+// Page padding
+$dtx-page-padding: (
+	desktop: 25px,
+	mobile: 15px
+);
+
+// Page container width
+$dtx-page-container-width: 1380px;

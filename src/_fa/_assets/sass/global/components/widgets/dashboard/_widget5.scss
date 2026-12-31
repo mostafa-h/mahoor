@@ -1,0 +1,119 @@
+
+//
+// Widget5
+//
+
+
+
+
+.dtx-widget5 {
+    .dtx-widget5__item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom:1.5rem;
+        padding-bottom: 1.5rem;
+
+        .dtx-widget5__content {
+            display: flex; 
+            align-items: center;
+
+            .dtx-widget5__pic {
+                padding-right: 1.25rem;
+
+                img {
+                    max-width: 8.5rem;
+
+                    @include dtx-rounded {
+                        border-radius: $dtx-border-radius;
+                    }
+                }                    
+            }
+
+            .dtx-widget5__title {
+                font-size: 1.1rem;
+                font-weight: 500;
+                color: dtx-base-color(label, 3);
+                transition: color 0.3s ease;
+
+                &:hover {
+                    color: dtx-brand-color();
+                    transition: color 0.3s ease;
+                }
+            }
+
+            .dtx-widget5__desc {
+                margin: 0;
+                padding: 0.4rem 0;
+                font-size: 1rem;
+                font-weight: 400;
+                color: dtx-base-color(label, 2);
+            }
+
+            .dtx-widget5__info {
+                span:nth-child(even) {
+                    font-weight: 500; 
+                    margin-right: 0.71rem;  
+                }
+            }
+
+            .dtx-widget5__stats {
+                display: flex;
+                flex-direction: column;
+
+                .dtx-widget5__number {
+                    font-size: 1.3rem;
+                    font-weight: 500;
+                    color: dtx-base-color(label, 3);
+                }  
+
+                &:first-child {
+                    padding-right: 3rem;
+                }                    
+            }
+
+            &:last-child {
+                flex-grow: 1;                 
+                text-align: right;
+                justify-content: flex-end;
+                padding-left: 1rem;
+            }
+        } 
+
+        border-bottom: 0.07rem dashed dtx-base-color(grey, 2);
+
+        &:last-child {
+            border-bottom: 0;
+        }        
+    }                
+} 
+
+
+@include dtx-tablet-and-mobile {
+    .dtx-widget5 {
+        padding: 1rem;  
+
+        .dtx-widget5__item {
+            .dtx-widget5__content {
+                .dtx-widget5__pic {
+                   padding-right: 0.5rem; 
+
+                   img {
+                        max-width: 4rem;
+                   }
+                }
+
+                .dtx-widget5__stats {
+                    .dtx-widget5__number {
+                        font-size: 1.2rem;
+                        font-weight: 500;                        
+                    }                   
+
+                    &:first-child {
+                        padding-right: 1rem;
+                    }                    
+                }
+            }
+        }
+    }        
+}

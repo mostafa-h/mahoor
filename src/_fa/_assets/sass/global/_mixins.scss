@@ -1,0 +1,389 @@
+//
+// Global Mixins
+//
+
+
+
+
+@mixin dtx-clearfix() {
+	&:before,
+	&:after {
+		content: " "; // 1
+		display: table; // 2
+	}
+	&:after {
+		clear: both;
+	}
+}
+
+@mixin dtx-button-reset() {
+    appearance: none;
+    box-shadow: none;
+    border-radius: none;
+    border: none;
+    cursor: pointer;
+    background: none;
+    outline: none !important;
+    margin: 0;
+    padding: 0;
+}
+
+@mixin dtx-input-reset() {
+	border: 0;
+	background: none;
+	outline: none !important;
+	box-shadow: none;
+}
+
+@mixin dtx-btn-reset() {
+    border: 0;
+    background: none;
+    outline: none !important;
+    box-shadow: none;
+    outline: none !important;
+}
+
+@mixin dtx-fix-fixed-position-lags() {
+	// webkit hack for smooth font view on fixed positioned elements
+	-webkit-backface-visibility:hidden;
+	backface-visibility:hidden;
+}
+
+@mixin dtx-fix-animation-lags() {
+    transform: translateZ(0);
+    -webkit-transform-style: preserve-3d;
+}
+
+@mixin dtx-attr($attr, $value, $important: '') {
+    @if  $value != null  {
+        #{$attr}: #{$value} #{$important};
+    }
+}
+
+@mixin dtx-hack-ie {
+	//IE10 and IE11
+	@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+		@content;
+	}
+}
+
+@mixin dtx-hack-edge-all {
+	@supports (-ms-ime-align:auto) {
+		@content;
+	}
+}
+
+@mixin dtx-rounded {
+    @if $dtx-rounded == true {
+       @content;
+    }
+}
+
+@mixin dtx-not-rounded {
+    @if $dtx-rounded == false {
+        @content;
+    }
+}
+
+// Input placeholder color
+@mixin dtx-input-placeholder($color) {
+    &::-moz-placeholder {
+        color: $color;
+        opacity: 1;
+    }
+    // See https://github.com/twbs/bootstrap/pull/11526
+    &:-ms-input-placeholder {
+        color: $color;
+    }
+    // Internet Explorer 10+
+    &::-webkit-input-placeholder {
+        color: $color;
+    }
+    // Safari and Chrome
+}
+
+@mixin dtx-hover-transition {
+    transition: $dtx-transition;
+
+    &:hover {
+        transition: $dtx-transition;
+    }
+}
+
+@mixin dtx-transition {
+    transition: $dtx-transition;
+}
+
+// Icon Sizing
+// SASS Map:  (lineawesome: 1.1rem, fontawesome: 1.2rem, flaticon: 1.1rem)
+@mixin dtx-icons-size($config) {
+    // Lineawesome
+    [class^="la-"],
+    [class*=" la-"] {
+        font-size: dtx-get($config, lineawesome);
+    }
+
+    // Fontawesome
+    [class^="fa-"],
+    [class*=" fa-"] {
+        font-size: dtx-get($config, fontawesome);
+    }
+
+    // Flaticon
+    [class^="flaticon-"],
+    [class*=" flaticon-"],
+    [class^="flaticon2-"],
+    [class*=" flaticon2-"] {
+        font-size: dtx-get($config, flaticon);
+        // fix icon position for RTL
+        float: left;
+    }
+}
+
+// Icon attr
+// SASS Map:  (lineawesome: 1.1rem, fontawesome: 1.2rem, flaticon: 1.1rem)
+@mixin dtx-icons-style($attr, $config) {
+    // lineawesome
+    [class^="la-"],
+    [class*=" la-"] {
+        #{$attr}: dtx-get($config, lineawesome);
+    }
+
+    // Fontawesome
+    [class^="fa-"],
+    [class*=" fa-"] {
+        #{$attr}: dtx-get($config, fontawesome);
+    }
+
+    // Flaticon
+    [class^="flaticon-"],
+    [class*=" flaticon-"],
+    [class^="flaticon2-"],
+    [class*=" flaticon2-"] {
+        #{$attr}: dtx-get($config, flaticon);
+    }
+}
+
+// SASS Map:  (lineawesome: 1.1rem, fontawesome: 1.2rem, flaticon: 1.1rem)
+@mixin dtx-icons {
+    [class^="la-"],
+    [class*=" la-"],
+    [class^="fa-"],
+    [class*=" fa-"],
+    [class^="flaticon-"],
+    [class*=" flaticon-"],
+    [class^="flaticon2-"],
+    [class*=" flaticon2-"] {
+        @content;
+    }
+}
+
+// Lineawesome icon
+@mixin dtx-la-icon($icon) {
+    font-family: "LineAwesome";
+    text-decoration: inherit;
+    text-rendering: optimizeLegibility;
+    text-transform: none;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    font-smoothing: antialiased;
+
+    &:before {
+        content: "#{$icon}";
+    }
+}
+
+@mixin dtx-la-icon-change($icon) {
+    &:before {
+        content: "#{$icon}";
+    }
+}
+
+@mixin dtx-flaticon2-icon($icon) {
+    font-family: Flaticon2;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    line-height: 1;
+    text-decoration: inherit;
+    text-rendering: optimizeLegibility;
+    text-transform: none;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    font-smoothing: antialiased;
+    content: "#{$icon}";
+}
+
+// Lineawesome icon
+@mixin dtx-la-icon-self($icon) {
+    font-family: "LineAwesome";
+    text-decoration: inherit;
+    text-rendering: optimizeLegibility;
+    text-transform: none;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    font-smoothing: antialiased;
+    content: "#{$icon}";
+}
+
+// Close icon
+@mixin dtx-close-icon($self:null) {
+    @if $self == true {
+        @include dtx-la-icon-self( dtx-get($dtx-action-icons, close) );
+    } @else {
+        @include dtx-la-icon( dtx-get($dtx-action-icons, close) );
+    }
+}
+
+// Arrow icon
+@mixin dtx-arrow-icon($dir, $self:null) {
+    @if $dir == down {
+        @if $self == true {
+            @include dtx-la-icon-self( dtx-get($dtx-action-icons, down) );
+        } @else {
+            @include dtx-la-icon( dtx-get($dtx-action-icons, down) );
+        }
+    }
+
+    @if $dir == up {
+        @if $self == true {
+            @include dtx-la-icon-self( dtx-get($dtx-action-icons, up) );
+        } @else {
+            @include dtx-la-icon( dtx-get($dtx-action-icons, up) );
+        }
+    }
+
+    @if $dir == left {
+        @if $self == true {
+            @include dtx-la-icon-self( dtx-get($dtx-action-icons, left) );
+        } @else {
+            @include dtx-la-icon( dtx-get($dtx-action-icons, left) );
+        }
+    }
+
+    @if $dir == right {
+        @if $self == true {
+            @include dtx-la-icon-self( dtx-get($dtx-action-icons, right) );
+        } @else {
+            @include dtx-la-icon( dtx-get($dtx-action-icons, right) );
+        }
+    }
+}
+
+// Svg icon color
+@mixin dtx-svg-icon-color($color) {
+    g {
+        [fill] {
+            transition: fill 0.3s ease;
+            fill: $color;
+        }
+    }
+
+    &:hover {
+        g {
+            [fill] {
+                transition: fill 0.3s ease;
+            }
+        }
+    }
+}
+
+// Breakpoint mixins
+// Layout Breakpoints
+// Define the minimum and maximum dimensions at which your layout will change, adapting to different screen sizes, for use in media queries.
+
+@mixin dtx-media-below($width) {
+    @media (max-width: #{dtx-media-breakpoint($width)}) {
+        @content;
+    }
+}
+
+@mixin dtx-media-above($width) {
+    @media (min-width: #{dtx-media-breakpoint($width) + 1px}) {
+        @content;
+    }
+}
+
+@mixin dtx-media-range($from, $to) {
+    @media (min-width: #{dtx-media-breakpoint($from) + 1px}) and (max-width: #{dtx-media-breakpoint($to)}) {
+        @content;
+    }
+}
+
+@mixin dtx-minimal-desktop {
+    @media (min-width: #{dtx-media-breakpoint(lg) + 1px}) and (max-width: #{dtx-media-breakpoint(xl)}) {
+        @content;
+    }
+}
+
+@mixin dtx-minimal-desktop-and-below {
+    @media (max-width: #{dtx-media-breakpoint(xl)}) {
+        @content;
+    }
+}
+
+@mixin dtx-desktop {
+    @media (min-width: #{dtx-media-breakpoint(lg) + 1px}) {
+        @content;
+    }
+}
+
+@mixin dtx-desktop-xl {
+    @media (min-width: #{dtx-media-breakpoint(xl) + 1px}) {
+        @content;
+    }
+}
+
+@mixin dtx-desktop-xxl {
+    @media (min-width: #{dtx-media-breakpoint(xxl) + 1px}) {
+        @content;
+    }
+}
+
+@mixin dtx-desktop-and-tablet {
+    @media (min-width: #{dtx-media-breakpoint(md) + 1px}) {
+        @content;
+    }
+}
+
+@mixin dtx-tablet {
+    @media (min-width: #{dtx-media-breakpoint(md) + 1px}) and (max-width: #{dtx-media-breakpoint(lg)}) {
+        @content;
+    }
+}
+
+@mixin dtx-tablet-and-mobile {
+    @media (max-width: #{dtx-media-breakpoint(lg)}) {
+        @content;
+    }
+}
+
+@mixin dtx-mobile {
+    @media (max-width: #{dtx-media-breakpoint(md)}) {
+        @content;
+    }
+}
+
+@mixin dtx-mobile-sm {
+    @media (max-width: #{dtx-media-breakpoint(sm)}) {
+        @content;
+    }
+}
+
+@mixin dtx-responsive-below($width) {
+    @media (max-width: #{$width}) {
+      @content;
+    }
+}
+
+@mixin dtx-responsive-above($width) {
+    @media (min-width: #{$width}) {
+      @content;
+    }
+}
+
+@mixin dtx-responsive-range($from, $to) {
+    @media (min-width: #{$from}) and (max-width: #{$to}) {
+      @content;
+    }
+}

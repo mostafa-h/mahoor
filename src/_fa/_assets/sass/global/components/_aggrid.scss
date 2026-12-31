@@ -1,0 +1,110 @@
+.ag-theme-alpine {
+  font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+}
+
+.ag-theme-material {
+  font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+}
+
+.ag-theme-material {
+
+  .ag-header {
+
+    height: 37px !important;
+    min-height: 37px !important;
+    background-color: #f9f9f9;
+    border-top: 1px solid #e2e2e2;
+
+    .ag-header-row {
+      height: 36px !important;
+    }
+
+  }
+
+  .ag-row {
+    //height: 48px;
+    &.ag-row-odd {
+      background-color: #fafafa;
+    }
+    //border-width: 1px;
+
+    &:hover {
+      background-color: #f6fbfe;
+    }
+
+    .ag-cell {
+      line-height: 36px;
+      font-size: .95rem;
+      padding-right: 15px;
+      padding-left: 15px;
+
+      &.ag-column-hover {
+        //background-color: rgba(255, 247, 237, .8);
+        background-color: rgba(232, 244, 253, .4);
+
+        &:hover {
+          //background-color: rgba(232, 244, 253, 1);
+          //background-color: rgba(255, 239, 217, 1);
+          background-color: rgba(232, 244, 253, 1);
+        }
+
+      }
+
+    }
+
+    &.ag-row-pinned {
+      .ag-react-container {
+        > div {
+          padding: 0 10px !important;
+          text-align: left;
+        }
+      }
+    }
+
+  }
+
+  .ag-floating-bottom {
+    background-color: #f9f9f9 !important;
+    border-bottom: 1px solid #e2e2e2 !important;
+    border-color: #e2e2e2;
+    overflow: hidden !important;
+
+    .ag-row {
+      background-color: #f9f9f9 !important;
+      .ag-cell {
+        font-weight: bold !important;
+      }
+    }
+
+  }
+
+  .ag-header-cell,
+  .ag-header-group-cell {
+    padding-left: 15px;
+    padding-right: 15px;
+
+    .ag-sort-none-icon {
+      position: relative;
+      .ag-icon-none {
+        &:before {
+          content: "\f10b";
+          transform: rotate(90deg);
+          position: absolute;
+          display: block;
+          top: -4px;
+        }
+        &:after {
+          content: "\f10b";
+          transform: rotate(-90deg);
+          position: absolute;
+          display: block;
+          top: -12px;
+        }
+      }
+    }
+
+  }
+
+
+
+}

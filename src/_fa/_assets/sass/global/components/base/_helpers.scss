@@ -1,0 +1,526 @@
+//
+// Helpers
+//
+
+
+
+
+// Margin & Padding Helpers
+@mixin dtx-margin-and-padding($mode) {
+	@if $mode == general {
+		$mode: '';
+	} @else {
+		$mode: "-" + $mode;
+	}
+
+	@for $i from 0 through 20 {
+		$num: $i * 5;
+
+		.dtx-margin-#{$num}#{$mode} {
+			margin: #{$num}px !important;
+		}
+
+		.dtx-margin-t-#{$num}#{$mode} {
+			margin-top: #{$num}px !important;
+		}
+
+		.dtx-margin-b-#{$num}#{$mode} {
+			margin-bottom: #{$num}px !important;
+		}
+
+		.dtx-margin-l-#{$num}#{$mode} {
+			margin-left: #{$num}px !important;
+		}
+
+		.dtx-margin-r-#{$num}#{$mode} {
+			margin-right: #{$num}px !important;
+		}
+
+		.dtx-padding-#{$num}#{$mode} {
+			padding: #{$num}px !important;
+		}
+
+		.dtx-padding-t-#{$num}#{$mode} {
+			padding-top: #{$num}px !important;
+		}
+
+		.dtx-padding-b-#{$num}#{$mode} {
+			padding-bottom: #{$num}px !important;
+		}
+
+		.dtx-padding-l-#{$num}#{$mode} {
+			padding-left: #{$num}px !important;
+		}
+
+		.dtx-padding-r-#{$num}#{$mode} {
+			padding-right: #{$num}px !important;
+		}
+
+		// short format
+		.dtx-m#{$num}#{$mode} {
+			margin: #{$num}px !important;
+		}
+
+		.dtx-mt-#{$num}#{$mode} {
+			margin-top: #{$num}px !important;
+		}
+
+		.dtx-mb-#{$num}#{$mode} {
+			margin-bottom: #{$num}px !important;
+		}
+
+		.dtx-ml-#{$num}#{$mode} {
+			margin-left: #{$num}px !important;
+		}
+
+		.dtx-mr-#{$num}#{$mode} {
+			margin-right: #{$num}px !important;
+		}
+
+		.dtx-p#{$num}#{$mode} {
+			padding: #{$num}px !important;
+		}
+
+		.dtx-pt#{$num}#{$mode} {
+			padding-top: #{$num}px !important;
+		}
+
+		.dtx-pb-#{$num}#{$mode} {
+			padding-bottom: #{$num}px !important;
+		}
+
+		.dtx-pl#{$num}#{$mode} {
+			padding-left: #{$num}px !important;
+		}
+
+		.dtx-pr#{$num}#{$mode} {
+			padding-right: #{$num}px !important;
+		}
+	}
+}
+
+@include dtx-margin-and-padding(general);
+
+@include dtx-desktop {
+	@include dtx-margin-and-padding(desktop);
+}
+
+@include dtx-tablet {
+	@include dtx-margin-and-padding(tablet);
+}
+
+@include dtx-tablet-and-mobile {
+	@include dtx-margin-and-padding(tablet-and-mobile);
+}
+
+@include dtx-mobile {
+	@include dtx-margin-and-padding(mobile);
+}
+
+// Opacity
+@mixin dtx-opacity {
+	@for $i from 1 through 9 {
+		.dtx-opacity-#{$i} {
+			opacity: #{$i * 0.1};
+		} 
+	}
+}
+
+@include dtx-opacity();
+
+// Border radius
+.dtx-radius-100 {
+	border-radius: 100%;
+} 
+
+// General helpers
+.dtx-valign-top {
+	vertical-align: top;
+} 
+
+.dtx-space-5 {
+	display: block;
+	height: 0;
+	margin-bottom: 5px;
+}
+
+.dtx-space-10 {
+	display: block;
+	height: 0;
+	margin-bottom: 10px;
+}
+
+.dtx-space-15 {
+	display: block;
+	height: 0;
+	margin-bottom: 15px;
+}
+
+.dtx-space-20 {
+	display: block;
+	height: 0;
+	margin-bottom: 20px;
+}
+
+.dtx-space-30 {
+	display: block;
+	height: 0;
+	margin-bottom: 30px;
+}
+
+.dtx-space-40 {
+	display: block;
+	height: 0;
+	margin-bottom: 40px;
+}
+
+.dtx-valign-middle {
+	vertical-align: middle;
+}
+
+.dtx-valign-bottom {
+	vertical-align: bottom;
+}
+
+.dtx-block-center {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.dtx-align-right {
+	text-align: right;
+}
+
+.dtx-align-left {
+	text-align: left;
+}
+
+.dtx-align-center {
+	text-align: center;
+}
+
+.dtx-pull-right {
+	float: right;
+}
+
+.dtx-pull-left {
+	float: left;
+}
+
+.dtx-img-rounded {
+	border-radius: 50% !important;
+}
+
+.dtx-block-inline {
+	display: inline-block;
+}
+
+.dtx-icon-middle {
+	&:before {
+		vertical-align: middle;
+	}
+}
+
+// Element visibility
+.dtx-hidden,
+.dtx-hide {
+	display: none !important;
+}
+
+// Font sizing
+.dtx-font-sm {
+	font-size: 0.8rem !important;
+}
+
+.dtx-font-md {
+	font-size: 0.9rem !important;
+}
+
+.dtx-font-lg {
+	font-size: 1.2rem !important;
+}
+
+.dtx-font-xl {
+	font-size: 1.5rem !important;
+}
+
+.dtx-clearfix {
+	@include dtx-clearfix();
+}
+
+// Icon font sizing
+.dtx-icon-sm {
+	font-size: 0.75rem !important;
+}
+
+.dtx-icon-md {
+	font-size: 0.9rem !important;
+}
+
+.dtx-icon-lg {
+	font-size: 1.2rem !important;
+}
+
+.dtx-icon-xl {
+	font-size: 1.4rem !important;
+}
+
+
+.dtx-marginless {
+	margin: 0 !important;
+}
+
+.dtx-img-centered {
+	text-align: center;
+}
+
+// Text Transform
+.dtx-font-transform-u {
+	text-transform: uppercase;
+}
+
+.dtx-font-transform-l {
+	text-transform: lowercase;
+}
+
+.dtx-font-transform-c {
+	text-transform: capitalize;
+}
+
+.dtx-font-transform-i {
+	text-transform: initial;
+}
+
+// Font Weights
+.dtx-font-regular {
+	font-weight: 400 !important;
+}
+.dtx-font-bold {
+	font-weight: 500 !important;
+}
+
+.dtx-font-bolder {
+	font-weight: 600 !important;
+}
+
+.dtx-font-boldest {
+	font-weight: 700 !important;
+}
+
+b, strong {
+    font-weight: bold;
+}
+
+// State colors
+@each $name, $color in $dtx-state-colors {
+	.dtx-font-#{$name} {
+		color: dtx-get($color, base) !important;
+	}
+
+	.dtx-font-hover-#{$name}{
+		&:hover{
+			color: darken(dtx-get($color, base),20%);
+		}
+	}
+
+	.dtx-font-inverse-#{$name} {
+		color: dtx-get($color, inverse) !important;
+	}
+
+	.dtx-bg-#{$name} {
+		background-color: dtx-get($color, base) !important;
+	}
+
+	.dtx-bg-fill-#{$name} {
+		background-color: dtx-get($color, base) !important;
+		color: dtx-get($color, inverse) !important;
+
+		> i {
+			color: dtx-get($color, inverse) !important;
+		}
+	}
+
+	.dtx-bg-light-#{$name} {
+		background-color: rgba(dtx-get($color, base), 0.1) !important;
+	}
+}
+
+// Social colors
+@each $name, $color in $dtx-social-colors {
+	.dtx-font-#{$name} {
+		color: dtx-get($color, base) !important;
+	}
+}
+
+// Base colors
+@each $name, $color in dtx-get($dtx-base-colors, label) {
+	.dtx-label-font-color-#{$name} {
+		color: $color !important; 
+	}
+
+	.dtx-label-bg-color-#{$name} {
+		background-color: $color !important; 
+	}
+}
+
+@each $name, $color in dtx-get($dtx-base-colors, shape) {
+	.dtx-shape-font-color-#{$name} {
+		color: $color !important; 
+	}
+
+	.dtx-shape-bg-color-#{$name} {
+		background-color: $color !important; 
+	}
+}
+
+// Responsive Helpers
+.dtx-visible-desktop,
+.dtx-visible-desktop-inline-block,
+.dtx-visible-desktop-inline,
+.dtx-visible-desktop-table,
+.dtx-visible-desktop-table-cell,
+
+.dtx-visible-tablet,
+.dtx-visible-tablet-inline-block,
+.dtx-visible-tablet-inline,
+.dtx-visible-tablet-table,
+.dtx-visible-tablet-table-cell,
+
+.dtx-visible-tablet-and-mobile,
+.dtx-visible-tablet-and-mobile-inline-block,
+.dtx-visible-tablet-and-mobile-inline,
+.dtx-visible-tablet-and-mobile-table,
+.dtx-visible-tablet-and-mobile-table-cell,
+
+.dtx-visible-mobile,
+.dtx-visible-mobile-inline-block,
+.dtx-visible-mobile-inline,
+.dtx-visible-mobile-table,
+.dtx-visible-mobile-table-cell {
+	display: none !important;
+}
+
+@include dtx-desktop {
+	.dtx-visible-desktop {
+		display: block !important;
+	}
+
+	.dtx-visible-desktop-inline-block {
+		display: inline-block !important;
+	}
+
+	.dtx-visible-desktop-inline {
+		display: inline !important;
+	}
+
+	.dtx-visible-desktop-table {
+		display: table !important;
+	}	
+
+	.dtx-visible-desktop-table-cell {
+		display: table-cell !important;
+	}	
+
+	.dtx-hidden-desktop {
+		display: none !important;
+	}
+}
+
+@include dtx-tablet {
+	.dtx-visible-tablet {
+		display: block !important;
+	}
+
+	.dtx-visible-tablet-inline-block {
+		display: inline-block !important;
+	}
+
+	.dtx-visible-tablet-inline {
+		display: inline !important;
+	}
+
+	.dtx-visible-tablet-table {
+		display: table !important;
+	}	
+
+	.dtx-visible-tablet-table-cell {
+		display: table-cell !important;
+	}	
+
+	.dtx-hidden-tablet {
+		display: none !important;
+	}
+}
+
+@include dtx-tablet-and-mobile {
+	.dtx-visible-tablet-and-mobile {
+		display: block !important;
+	}
+
+	.dtx-visible-tablet-and-mobile-inline-block {
+		display: inline-block !important;
+	}
+
+	.dtx-visible-tablet-and-mobile-inline {
+		display: inline !important;
+	}
+
+	.dtx-visible-tablet-and-mobile-table {
+		display: table !important;
+	}	
+
+	.dtx-visible-tablet-and-mobile-table-cell {
+		display: table-cell !important;
+	}	
+
+	.dtx-hidden-tablet-and-mobile {
+		display: none !important;
+	}
+}
+
+@include dtx-mobile {
+	.dtx-visible-mobile {
+		display: block !important;
+	}
+
+	.dtx-visible-mobile-inline-block {
+		display: inline-block !important;
+	}
+
+	.dtx-visible-mobile-inline {
+		display: inline !important;
+	}
+
+	.dtx-visible-mobile-table {
+		display: table !important;
+	}	
+
+	.dtx-visible-mobile-table-cell {
+		display: table-cell !important;
+	}	
+
+	.dtx-hidden-mobile {
+		display: none !important;
+	}
+}
+
+// Flexbox helpers
+
+.dtx-space-between {
+	display: flex;
+	justify-content: space-between;
+}
+
+// Rounded
+.dtx-rounded {
+	border-radius: $dtx-border-radius !important;
+}
+
+// Negative Spacing
+.dtx-negative-spacing {
+	@for $i from 1 through 10 {		
+		&--#{$i}{
+			margin-top: -#{$i}0px;
+		}
+	} 
+}

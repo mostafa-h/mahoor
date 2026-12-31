@@ -1,0 +1,81 @@
+//
+// Users
+//
+
+
+
+
+.dtx-widget.dtx-widget--users {
+    .dtx-widget__item {
+        display: flex;
+        margin: 1.3rem 0 2.3rem 0;
+
+        .dtx-media img {
+            width: 100%;
+            max-width: 43px;
+            height: 43px;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .dtx-widget__info {
+            padding-top: 0.1rem;
+            flex: 3;
+            margin-left: 1rem;
+
+            .dtx-widget__section {
+                display: flex;
+                align-items: center;
+
+                .dtx-widget__username {
+                    font-size: 1.1rem;
+                    color: dtx-base-color(label, 4);
+                    font-weight: 500;
+
+                    &:hover {
+                        color: dtx-brand-color();
+                        transition: color 0.3s ease;
+                    }
+                }
+
+                .dtx-badge {
+                    margin-left: 0.5rem;
+                }
+            }
+
+            .dtx-widget__desc {
+                display: block;
+                color: dtx-base-color(label, 2);
+                font-weight: 500;
+            }
+        }
+
+        .dtx-widget__action {
+            text-align: right;
+            padding-top: 0.2rem;
+            flex: 1.1;
+
+            .dtx-widget__date {
+                display: block;
+                color: dtx-base-color(label, 2);
+                font-weight: 500;
+            }
+        }
+    }
+}
+
+@include dtx-tablet-and-mobile {
+    .dtx-widget.dtx-widget--users {
+        .dtx-widget__item {
+            .dtx-widget__info {
+                flex: 1.5;
+            }
+
+            .dtx-widget__action {
+                flex: 1;
+            }
+        }
+    }
+}

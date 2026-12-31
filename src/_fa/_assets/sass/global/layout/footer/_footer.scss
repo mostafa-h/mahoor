@@ -1,0 +1,241 @@
+//
+// Content
+//
+
+
+
+.dtx-footer {
+
+  padding: 15px 0px;
+  background: transparent;
+  direction: rtl;
+  position: absolute;
+  bottom: 0;
+  right: 7rem;
+
+  .dtx-container {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .dtx-footer__copyright {
+
+    display: flex;
+    margin: 0;
+    padding: 0 1.25rem 0 0;
+    font-size: 1rem;
+    font-weight: 400;
+    justify-content: flex-start;
+    color: dtx-base-color(label, 2);
+
+    .dtx-link {
+      @include dtx-link-color(dtx-base-color(label, 2), dtx-brand-color());
+      //color: #fff;
+      &:after {
+        display: none;
+      }
+    }
+
+    /*.dtx-dotx {
+
+      padding-right: 20px;
+      &:before {
+        content: '';
+        display: block;
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background-color: #fff;
+        box-shadow:
+                3px 0 #fff,
+                6px 0 #fff,
+                3px 3px #fff,
+                6px 3px #fff,
+                6px 6px #fff,
+                3px -3px #fff,
+                6px -3px #fff,
+                6px -6px #fff;
+        right: 10px;
+        top: 9px;
+      }
+
+      &:hover {
+        &:before {
+          //animation: dtx-animate-logo 1s infinite alternate;
+          animation-name: dtx-animate-logo;
+          animation-duration: 2000ms;
+          animation-delay: 500ms;
+          animation-timing-function: linear;
+          animation-fill-mode: initial;
+          animation-direction: alternate;
+          animation-iteration-count: infinite;
+        }
+      }
+
+    }*/
+
+  }
+
+  .dtx-footer__menu {
+
+    display: flex;
+    justify-content: flex-end;
+    padding: 0;
+    margin: 0;
+
+    .dtx-footer__menu-link {
+      margin: 0 0 0 1.25rem;
+      padding: 0;
+      font-size: 1rem;
+      font-weight: 400;
+      @include dtx-link-color(dtx-base-color(label, 3), dtx-brand-color());
+    }
+
+    .dse-logout-btn {
+      background-color: #fff4de;
+      color: #ffa800;
+      padding: 10px 20px;
+      margin: 0px 0px 0 0;
+      border-radius: 3px;
+      z-index: 9;
+    }
+
+
+  }
+}
+
+@include dtx-desktop {
+  .dtx-footer {
+    .dtx-footer--fixed & {
+      position: fixed;
+      transition: dtx-get($dtx-aside-config, base, minimize, transition);
+      height: dtx-get($dtx-footer-config, self, fixed, height);
+      z-index: dtx-get($dtx-footer-config, self, fixed, z-index);
+      bottom: 0;
+      right: 0;
+      left: dtx-get($dtx-aside-config, base, default, width);
+      box-shadow: 0px 0px 28px 0px rgba(82,63,105,0.13)
+    }
+
+    .dtx-aside--minimize-hover.dtx-footer--fixed &,
+    .dtx-aside--minimize.dtx-footer--fixed & {
+      transition: dtx-get($dtx-aside-config, base, minimize, transition);
+      left: dtx-get($dtx-aside-config, base, minimize, width);
+    }
+  }
+}
+
+@include dtx-tablet-and-mobile {
+  .dtx-footer {
+    padding: 15px 0px;
+  }
+}
+
+@include dtx-mobile {
+  .dtx-footer {
+    .dtx-container {
+      flex-direction: row-reverse;
+      justify-content: space-between;
+    }
+
+    .dtx-footer__copyright {
+      justify-content: center;
+      padding: 0;
+      order: 2;
+    }
+
+    .dtx-footer__menu {
+      justify-content: space-between;
+      order: 1;
+      padding: 0;
+      margin:  0 0 0.5rem 0;
+
+      .dtx-footer__menu-link {
+        &:first-child {
+          padding-left: 0;
+          margin-left: 0;
+        }
+      }
+    }
+  }
+}
+
+.dtx-dotx {
+
+  padding-right: 20px;
+  position: relative;
+  color: #fff;
+
+  &:before {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background-color: #f99d1b;
+    box-shadow:
+            3px 0 #f99d1b,
+            6px 0 #f99d1b,
+            3px 3px #f99d1b,
+            6px 3px #f99d1b,
+            6px 6px #f99d1b,
+            3px -3px #f99d1b,
+            6px -3px #f99d1b,
+            6px -6px #f99d1b;
+    border-radius: 100%;
+    right: 10px;
+    top: 9px;
+  }
+
+  &:hover {
+    color: #fff;
+    &:before {
+      //animation: dtx-animate-logo 1s infinite alternate;
+      animation-name: dtx-animate-logo-o;
+      animation-duration: 1.5s;
+      animation-delay: 500ms;
+      animation-timing-function: steps(4);
+      animation-fill-mode: initial;
+      animation-direction: alternate;
+      animation-iteration-count: infinite;
+    }
+  }
+
+}
+
+#splash-screen {
+
+  svg {
+    transform: scale(.5);
+  }
+
+  /*&:before {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background-color: #f99d1b;
+    box-shadow:
+            3px 0 #f99d1b,
+            6px 0 #f99d1b,
+            3px 3px #f99d1b,
+            6px 3px #f99d1b,
+            6px 6px #f99d1b,
+            3px -3px #f99d1b,
+            6px -3px #f99d1b,
+            6px -6px #f99d1b;
+    !*right: 10px;
+    top: 9px;*!
+    animation-name: dtx-animate-logo-o;
+    animation-duration: 1.5s;
+    animation-delay: 500ms;
+    animation-timing-function: steps(8);
+    animation-fill-mode: initial;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+    transform: scale(3);
+    border-radius: 100%;
+  }*/
+
+}

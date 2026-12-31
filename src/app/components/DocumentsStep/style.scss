@@ -1,0 +1,910 @@
+//
+// Page - User Login 1
+// Pages SASS files are compiled into separate css files
+//
+
+// Global config
+@import "../../../_fa/_assets/sass/config";
+@import "../../../_fa/_assets/sass/vars";
+
+// Layout config
+//@import "../../global/layout/config.scss";
+
+.MuiAlert-root {
+
+  .MuiAlert-icon {
+    margin-right: 0;
+    margin-left: 12px;
+  }
+
+  .MuiAlert-message {
+    font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+  }
+
+}
+
+.oas-documents {
+
+  display: flex;
+  height: 100%;
+  z-index: 1;
+  min-height: 400px;
+  direction: rtl;
+  flex: 1 1;
+  flex-direction: column;
+  padding: 0;
+
+  .MuiFormControl-root {
+
+    margin: 0;
+
+    .MuiFormLabel-root {
+
+      transform: none !important;
+      font-family: IRANSans, tahoma, arial, verdana, sans-serif !important;
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: .8rem;
+
+      &.Mui-focused,
+      &.MuiFormLabel-filled {
+        transform: none !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        font-size: 1rem !important;
+      }
+
+    }
+
+    .MuiOutlinedInput-root {
+
+      .MuiOutlinedInput-input {
+        padding: 5px;
+      }
+
+      fieldset {
+        top: 0;
+        border-color: transparent !important;
+      }
+
+    }
+
+    &.radio-group {
+
+      background-color: transparent !important;
+
+      .MuiFormLabel-root {
+        display: block !important;
+        transform: translate(0) !important;
+        direction: rtl;
+        text-align: right;
+      }
+
+      .MuiFormGroup-row {
+        background-color: #fff;
+        padding: 0 10px 0 5px;
+        border-radius: 4px;
+      }
+
+      .MuiRadio-root {
+        padding: 5px !important;
+        transform: scale(.8);
+      }
+
+    }
+
+    &.datepickr-input {
+
+      .MuiInputBase-root {
+        &:before,
+        &:after {
+          content: none;
+        }
+        background-color: #fff;
+        border-radius: 4px;
+        height: 26px;
+        padding: 0 10px;
+      }
+
+      .MuiInputBase-input {
+        padding: 0;
+      }
+
+    }
+
+  }
+
+  // Form Wrapper
+  .form-container {
+
+    width: 100%;
+    z-index: 1;
+    border-radius: 5px;
+    flex: 1;
+    flex-grow: 1;
+    display: flex;
+
+    // Form
+    .dtx-form {
+
+      font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+      padding: 0;
+      margin: 0 auto;
+      width: 100%;
+
+      #basic-info--submit {
+        margin-right: auto;
+        font-size: 1.2rem;
+      }
+
+      .form-block {
+
+        display: flex;
+        direction: rtl;
+        padding-bottom: 5px;
+        /*padding: 1rem;
+        margin: 0 0 1rem;*/
+
+        .form-block--header {
+
+          width: 166px;
+          text-align: right;
+          display: flex;
+          flex-direction: column;
+          align-items: right;
+          padding: 1rem;
+          position: relative;
+          background-color: #e2e2e2;
+
+          &:before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: calc(100% + 5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #41aca2;
+          }
+
+          h2 {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            font-weight: bold;
+            padding: 0 1rem;
+          }
+
+          .block-header--icon {
+            margin: 0 -57px 0 0;
+          }
+
+        }
+
+        &:last-child {
+          .form-block--header {
+            //overflow: hidden;
+          }
+        }
+
+        .form-block--body {
+
+          display: flex;
+          flex-wrap: wrap;
+          padding: 1rem;
+          background-color: #e2e2e2;
+
+          .natural-legal-block {
+
+            display: flex;
+            flex-direction: column;
+            border-left: 5px solid #f0f0f0;
+
+            .natural-block,
+            .legal-block {
+              display: flex;
+              flex-direction: row;
+              padding: 1rem;
+            }
+
+            .natural-block {
+              border-bottom: 5px solid #f0f0f0;
+            }
+
+            .natural-block--header,
+            .legal-block--header {
+
+              display: flex;
+              align-items: center;
+
+              h4 {
+                font-size: 1rem;
+                font-weight: bold;
+              }
+
+            }
+
+            .natural-block--body,
+            .legal-block--body {
+              display: flex;
+              flex-direction: row;
+            }
+
+          }
+
+          .other-info-block {
+            display: flex;
+            flex-direction: row;
+            padding: 1rem;
+            justify-content: right;
+            align-items: center;
+            flex: 1;
+          }
+
+          &.column-order {
+
+            flex-direction: column;
+            flex-wrap: wrap;
+
+            .form-block-l2 {
+              display: flex;
+              flex-direction: row;
+              padding: 1rem;
+              position: relative;
+
+              &.acquaintance-container,
+              &.authentication-centers {
+
+                border-bottom: 5px solid #f0f0f0;
+                min-height: 130px;
+
+                .block-body {
+                  display: flex;
+                  flex-direction: column;
+                }
+
+              }
+
+            }
+
+            .block-header--v2 {
+
+              display: flex;
+              align-items: center;
+              position: absolute;
+              top: 0;
+              left: 100%;
+              padding: 5px 10px;
+              border: 2px solid #41aca2;
+              border-radius: 3px 3px 0 0;
+              min-height: 125px;
+              width: 40px;
+
+              h4 {
+                font-size: 1rem;
+                font-weight: bold;
+                -ms-writing-mode: tb-rl;
+                writing-mode: vertical-rl;
+                -webkit-text-orientation: mixed;
+                text-orientation: mixed;
+                text-align: center;
+                padding: 0;
+                margin: 0;
+              }
+
+            }
+
+            .acquaintance-container {
+              .block-header--v2 {
+                height: 145px;
+              }
+            }
+
+            .block-body {
+              display: flex;
+              flex-direction: row;
+            }
+
+          }
+
+        }
+
+        &.document-image {
+
+          .form-block--body {
+            flex-direction: column;
+          }
+
+          .document-image--info {
+            direction: rtl;
+            text-align: right;
+            color: #444;
+            width: 50%;
+
+            ul {
+              padding: 10px 20px;
+            }
+
+            .text-notice {
+              font-weight: bold;
+            }
+
+          }
+
+          .document-image--forms {
+
+            display: flex;
+            flex-wrap: wrap;
+
+            form {
+              width: 180px;
+              height: 200px;
+              margin: 1rem;
+            }
+
+            .docs-block {
+              display: flex;
+              flex-wrap: wrap;
+              width: 100%;
+
+              &.agent-docs-container {
+
+                margin-top: 30px;
+
+                .agent-docs {
+                  display: flex;
+                  flex-wrap: wrap;
+
+                  &.hide-agent-forms {
+                    display: none;
+                  }
+
+                }
+
+                .MuiPaper-root {
+                  flex-basis: 100%;
+                  background-color: #d8d8d8 !important;
+                }
+              }
+
+              .MuiAccordionSummary-expandIcon {
+                position: absolute;
+                right: 21px;
+              }
+
+            }
+
+            .submit-reupload {
+
+              padding: .5rem 1rem;
+              font-size: 1rem;
+              margin: 0 1rem;
+              position: absolute;
+              left: 0;
+              top: calc(100% + 30px);
+              background-color: #fecb01 !important;
+              color: #444 !important;
+              border-radius: 4px !important;
+
+              &:hover {
+                box-shadow: 0px 4px 16px 0px #fecb01 !important;
+              }
+
+              &.Mui-disabled {
+                background-color: rgba(254, 203, 1, .5) !important;
+                color: #999 !important;
+              }
+
+            }
+
+          }
+        }
+
+      }
+
+      .form-block-container {
+
+        max-height: calc(100vh - 12rem - 110px);
+        min-height: 400px;
+        overflow-y: scroll;
+        overflow-x: hidden;
+        direction: rtl;
+        padding-right: 5rem;
+        margin-right: -5rem;
+
+        .form-block {
+          .form-block--body {
+            width: calc(100% - 166px);
+          }
+        }
+
+      }
+
+      .form-group {
+
+        padding: 0 1rem 1rem;
+        margin: 0;
+        position: relative;
+        direction: rtl;
+
+        &.description-field {
+          display: flex;
+          flex-direction: row;
+          width: 220px;
+        }
+
+        .MuiInputBase-input {
+          font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+        }
+
+        legend {
+          display: none;
+        }
+
+        label {
+
+          font-family: iranyekan, tahoma, arial, verdana, sans-serif;
+          direction: rtl;
+          box-shadow: 0 0 transparent;
+          transition: all 200ms;
+          z-index: 4;
+          padding: 0;
+          line-height: 30px;
+          text-align: center;
+          font-size: .9rem;
+
+          &.MuiInputLabel-formControl {
+            position: relative;
+            right: unset;
+            left: unset;
+            transform: none;
+          }
+
+          &.Mui-focused,
+          &.MuiFormLabel-filled {
+            /*transform: translate(-5px, -10px) scale(0.75);
+            background-color: #fff;
+            border-radius: 3px;
+            box-shadow: 8px 0 #fff, -8px 0 #fff;*/
+
+            transform: translate(-20px, -10px);
+            background-color: #fff;
+            border-radius: 3px;
+            box-shadow: 8px 0 #fff, -8px 0 #fff;
+            font-size: .75rem;
+
+          }
+
+        }
+
+        .oas-select {
+
+          z-index: 9;
+          direction: rtl;
+          text-align: right;
+          width: 140px;
+          height: 25px;
+          margin: 0 0 10px;
+
+          .select__option {
+            font-size: 1rem;
+            font-weight: normal;
+            padding: 2px 10px;
+          }
+
+          .select__indicator {
+            padding: 4px;
+          }
+
+          .select__control {
+            min-height: 25px;
+            border: none;
+          }
+
+        }
+
+        .form-control {
+
+          border: none;
+          height: 50px;
+          margin-top: 1.25rem;
+          background-color: rgba(#f7f7f9, 0.7);
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+          transition: background-color 0.3s ease;
+
+          &:focus {
+            transition: background-color 0.3s ease;
+            background-color: #f7f7f9;
+          }
+        }
+
+        .MuiInputBase-root {
+          z-index: 2;
+
+          .MuiInputBase-input {
+            z-index: 1;
+            text-align: right;
+            direction: rtl;
+          }
+
+        }
+
+        fieldset {
+          background-color: #fff;
+          margin: -1px !important;
+          top: 0;
+          border-color: transparent !important;
+
+          .form-group {
+            top: unset;
+          }
+
+        }
+
+        .MuiInput-underline {
+          &:after {
+            border-bottom: 2px solid $header-background;
+          }
+        }
+
+        .MuiInput-underline:focus:not(.Mui-focused):before,
+        .MuiInput-underline:active:not(.Mui-focused):before,
+        .MuiInput-underline:hover:not(.Mui-disabled):before {
+          border-bottom: 1px solid $header-background !important;
+        }
+
+        .MuiInputBase-input {
+          //padding: 10px 15px 15px;
+        }
+
+        .dtx-form-error {
+          position: absolute;
+          right: 0;
+          bottom: 2px;
+          transform: translate(0, -1px);
+          font-size: .8rem;
+          color: #fd397a;
+          z-index: 1;
+          animation: slide-up-8 200ms ease-in;
+          text-align: right;
+          padding: 0 1rem;
+        }
+
+
+        .dtx-form-info {
+          position: absolute;
+          right: 0;
+          bottom: 2px;
+          //transform: translate(0, 8px);
+          font-size: .8rem;
+          font-weight: bold;
+          color: dtx-base-color(shape, 4);
+          z-index: 1;
+          animation: slide-up-8 200ms ease-in;
+          text-align: right;
+          flex: 1;
+          padding: 0 1rem;
+        }
+
+        &.email-container {
+
+          display: flex;
+          max-width: 500px;
+
+          .MuiFormControl-root {
+            flex: 1;
+          }
+
+          .dtx-form-info {
+            position: relative;
+            font-size: .9rem;
+          }
+
+        }
+
+        &.telephone-group {
+
+          display: flex;
+          flex-direction: row;
+
+          .phone-number {
+            width: 140px;
+            margin-right: 10px;
+          }
+
+          .city-prefix {
+            width: 70px;
+            margin-right: 10px;
+          }
+
+        }
+
+        &.iranian-brokers-field {
+          align-items: center;
+        }
+
+        @keyframes slide-up-8 {
+          0% {
+            transform: translate(0, 0);
+          }
+          100% {
+            transform: translate(0, 8px);
+          }
+        }
+
+        .MuiFormControl-marginNormal {
+          margin: .9rem 0;
+        }
+
+        .MuiFormControlLabel-root {
+
+          padding: 0;
+          margin: 0;
+
+          .MuiTypography-body1 {
+            font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+          }
+
+        }
+
+        &.MuiFormControl-root {
+          display: flex;
+          flex-direction: row;
+          margin: 10px 0;
+        }
+
+        &.inline-group {
+
+          .MuiFormControl-root {
+            display: flex;
+            flex-direction: row;
+            margin: 10px 0;
+          }
+
+          label {
+
+            font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+            direction: rtl;
+            text-align: right;
+            box-shadow: 0 0 transparent;
+            transition: all 200ms;
+            z-index: 4;
+
+
+            &.MuiInputLabel-formControl {
+              position: relative;
+              right: unset;
+              left: unset;
+              transform: none !important;
+              line-height: 25px;
+              padding: 0 0 0 10px;
+              margin: 0;
+            }
+
+            &.Mui-focused,
+            &.MuiFormLabel-filled {
+              /*transform: translate(-5px, -10px) scale(0.75);
+              background-color: #fff;
+              border-radius: 3px;
+              box-shadow: 8px 0 #fff, -8px 0 #fff;*/
+
+              transform: translate(-20px, -10px) scale(1);
+              background-color: transparent;
+              border-radius: 3px;
+              box-shadow: none;
+              font-size: 1rem;
+
+            }
+
+          }
+
+          &.select-container {
+
+            .MuiSelect-iconOutlined {
+              left: 7px;
+              right: unset;
+              top: calc(50% - 10px);
+            }
+
+            .MuiSelect-icon {
+              z-index: 1;
+            }
+
+          }
+
+        }
+
+        &.exchange-trades-value {
+
+          flex-basis: 100%;
+          justify-content: flex-start;
+          flex-direction: column;
+          direction: rtl;
+          display: flex;
+
+        }
+
+        .form-group-container {
+
+          display: flex;
+
+          .MuiFormControl-root {
+
+            display: flex;
+            flex-direction: row;
+            margin: .9rem 0 !important;
+
+            /*.MuiInputLabel-formControl {
+              position: relative;
+              right: unset;
+              left: unset;
+              transform: none !important;
+              line-height: 25px;
+              padding: 0 0 0 10px;
+            }*/
+
+          }
+
+          .form-group {
+            &:first-child {
+              padding-right: 0;
+            }
+          }
+
+        }
+
+      }
+
+      .Mui-error {
+        font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+      }
+
+      #authenticationCenters {
+        .form-block--body {
+          position: relative;
+          padding: 0;
+        }
+      }
+
+    }
+
+
+
+    .text-field {
+
+      min-width: 180px;
+
+      & > div {
+        padding: 0 0 0 65px !important;
+        z-index: 1;
+      }
+
+      /*div {
+        div {
+          z-index: 1;
+          right: unset !important;
+          left: 5px;
+          top: calc(50% - 12px) !important;
+        }
+      }*/
+
+      &.authentication-centers-field {
+        margin: .9rem 0;
+        width: 220px;
+        align-content: center;
+
+        label {
+          min-width: 160px;
+        }
+
+        input {
+          min-width: 120px;
+          height: 25px;
+          padding: 0 10px;
+        }
+
+      }
+
+    }
+
+    // Action
+    .form--actions {
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      flex-direction: row-reverse;
+
+      .submit--btn-primary {
+
+        font-weight: 500;
+        font-size: 1.2rem;
+        height: 40px;
+        padding-left: 2rem;
+        padding-right: 2rem;
+        background-color: $login-btn-bg;
+        border-width: 0;
+        margin-right: auto;
+        font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+
+        &:hover {
+          box-shadow: 0px 4px 16px 0px $login-btn-shadow !important;
+        }
+
+        &.dtx-spinner.dtx-spinner--left {
+          padding-left: 3.6rem;
+          padding-right: 2.5rem !important;
+        }
+
+      }
+
+      .dtx-link {
+        &:hover {
+          &:after {
+            border-bottom: 1px solid #5d78ff;
+            opacity: 0.3;
+            margin-bottom: -4px;
+          }
+        }
+      }
+
+    }
+
+    fieldset {
+      &.radio-group {
+        margin: 0;
+        top: unset;
+        position: relative;
+
+        > div {
+          display: flex;
+          flex-direction: row;
+        }
+      }
+    }
+
+    .text-button {
+      font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+      padding: .6rem 2rem;
+      font-size: 1.2rem;
+      margin: 0 1rem;
+    }
+
+  }
+
+  .img-thumnail-container {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .img-thumbnail {
+    display: none;
+  }
+
+}
+
+@media (max-width: 1024px) {
+
+}
+
+@include dtx-desktop {
+
+}
+
+@include dtx-tablet-and-mobile {
+
+}
+
+.MuiMenu-list {
+  direction: rtl;
+  .MuiMenuItem-root {
+    font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+  }
+}

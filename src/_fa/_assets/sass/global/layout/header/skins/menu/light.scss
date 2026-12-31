@@ -1,0 +1,20 @@
+//
+// Header Menu light Skin
+//
+
+
+
+// Include global config
+@import "../../../../../config";
+
+// Include layout config
+@import "../../../config";
+
+// Include header config
+@import "../../config";
+
+// Build Desktop Header Menu Skin
+@include dtx-menu-hor-build-skin(dtx-get($dtx-header-config, menu, desktop), light);
+
+// Build Mobile Header Menu Skin
+@include dtx-menu-ver-build-skin(dtx-get($dtx-header-config, menu, tablet-and-mobile), light);

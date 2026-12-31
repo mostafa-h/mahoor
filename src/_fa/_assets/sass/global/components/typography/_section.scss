@@ -1,0 +1,108 @@
+//
+// Section
+//
+
+
+
+.dtx-section {
+    padding: 0;
+    margin: 0 0 2rem 0;
+
+    &.dtx-section--space-sm {
+        margin-bottom: 1rem;
+    }
+
+    &.dtx-section--space-md {
+        margin-bottom: 2rem;
+    }
+
+    &.dtx-section--space-lg {
+        margin-bottom: 2.5rem;
+    }
+
+    &.dtx-section--space-xl {
+        margin-bottom: 3rem;
+    }
+
+    .dtx-section__heading,
+    .dtx-section__title {
+        display: block;
+        font-size: 1.3rem;
+        font-weight: 500;
+        padding: 0;
+        margin: 0 0 1.75rem 0;
+        color: dtx-base-color(label, 4);
+
+        &.dtx-section__title-sm {
+            font-size: 1.1rem;
+        }
+
+        &.dtx-section__title-md {
+            font-size: 1.4rem;
+        }
+
+        &.dtx-section__title-lg {
+            font-size: 1.5rem;
+        }
+    }
+
+    .dtx-section__desc {
+        display: block;
+        font-size: 1rem;
+        font-weight: 400;
+        padding: 0;
+        margin: 0 0 1rem 0;
+        color: dtx-base-color(label, 3);
+    }
+
+    .dtx-section__info {
+        display: block;
+        font-size: 1rem;
+        padding: 0;
+        margin: 0 0 1rem 0;
+        color: dtx-base-color(label, 3);
+    }
+
+    .dtx-section__content {
+        display: block;
+        padding: 0;
+        margin: 0;
+
+        &.dtx-section__content--border {
+            padding: 1.5rem;
+            border: 3px solid dtx-base-color(grey, 2);
+
+            @include dtx-rounded {
+                border-radius: $dtx-border-radius;
+            }
+        }
+        
+        &.dtx-section__content--solid {
+            padding: 1.5rem;
+            border-left: 4px solid dtx-base-color(grey, 3);
+            background-color: dtx-base-color(grey, 1);
+
+            @include dtx-rounded {
+                border-radius-top-left: $dtx-border-radius;
+                border-radius-top-right: $dtx-border-radius;
+            }
+        }
+
+        &.dtx-section__content--x-fit {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        &.dtx-section__content--fit {
+            padding: 0;
+        }
+    }
+
+    &.dtx-section--last {
+        margin-bottom: 0;
+    }
+
+    &.dtx-section--first {
+        margin-top: 0;
+    }
+}

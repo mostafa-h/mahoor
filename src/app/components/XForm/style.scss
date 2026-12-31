@@ -1,0 +1,350 @@
+@import "../../../sass/_variables";
+
+.modal-dialog {
+  .modal-content {
+
+    .modal-body {
+
+      display: flex;
+      flex-flow: column;
+
+      .form-field {
+
+        position: relative;
+        height: 30px;
+        padding: 0;
+        margin: 7px 0 !important;
+
+        transition: all;
+        transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transition-duration: 300ms;
+
+        .advanced-input,
+        .numeric-input {
+
+          input {
+            font-size: 10px !important;
+          }
+
+          &.file-input {
+
+            background-color: $white-color;
+
+            label {
+              height: 26px !important;
+              line-height: 26px !important;
+              direction: rtl;
+              width: 100%;
+              height: 25px;
+              border-radius: 3px;
+              border: 1px solid #ccc;
+              padding: 0 5px;
+              cursor: pointer;
+
+              &:hover,
+              &:focus {
+                border-color: $instruments-select-border;
+              }
+
+            }
+
+            input,
+            button {
+              display: none;
+            }
+
+          }
+
+        }
+
+        .Select {
+
+          height: 26px;
+
+          &.is-open {
+            > .Select-control {
+              .Select-arrow {
+                top: auto;
+                border: none;
+
+                &:before {
+                  content: "\f106" !important;
+                }
+
+              }
+            }
+          }
+
+          .Select-control {
+
+            .Select-arrow-zone {
+
+              position: absolute;
+              left: 0px;
+              top: calc(50% - 7px);
+
+              .Select-arrow {
+
+                border: none;
+                display: block;
+                position: relative;
+                font: normal normal normal 14px/1 FontAwesome;
+
+                &:before {
+                  content: "\f107";
+                }
+
+              }
+
+            }
+
+            .Select-input {
+
+              height: 26px;
+
+              input {
+                line-height: 26px;
+                padding: 0;
+              }
+
+            }
+
+            .Select-clear-zone {
+
+              position: absolute;
+              left: 25px;
+              top: 0;
+              line-height: 26px;
+
+              .Select-clear {
+                font-weight: normal;
+                line-height: 26px;
+                font-size: 13px;
+              }
+
+            }
+
+          }
+
+          .Select-menu-outer {
+            border: 1px solid $select-menu-boder !important;
+            border-radius: 2px;
+            top: calc(100% + 2px);
+
+            .Select-noresults {
+              padding: 0px 10px;
+              font-size: 10px;
+              line-height: 26px;
+            }
+
+            .Select-menu {
+              .Select-option {
+                &:nth-child(even) {
+                  background-color: #fafafa;
+                  &.is-focused {
+                    background-color: rgba(0, 126, 255, 0.08);
+                  }
+                }
+              }
+            }
+
+          }
+
+        }
+
+        .date-picker-wrapper {
+
+          width: 70%;
+          position: relative;
+          max-height: 26px;
+
+          .datepicker-input {
+            border-radius: 3px;
+            border: 1px solid #ddd;
+            padding: 0px 5px;
+            height: 26px !important;
+            font-size: 10px;
+          }
+
+          .clear-input-btn {
+
+            border: none;
+            padding: 0;
+            position: absolute;
+            left: 4px;
+            top: 4px;
+            font-size: 12px;
+            margin: 0;
+
+            i {
+              font-size: 10px;
+              font-weight: normal;
+            }
+
+            &:active,
+            &:focus {
+              color: $dark-gray;
+              background-color: transparent !important;
+            }
+
+          }
+
+        }
+
+        .mandatory-field-text {
+
+          font-size: 9px;
+          color: $color-red;
+
+          display: inline-block;
+          position: absolute;
+          left: 6px;
+          top: 6px;
+          height: 17px;
+          margin-bottom: 3px;
+          transition: all;
+          transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+          transition-duration: 300ms;
+        }
+
+        &.hide-field {
+          //display: none;
+          overflow: hidden;
+          height: 0;
+          margin: 0 !important;
+
+        }
+
+        &.error {
+
+          .mandatory-field-text {
+            top: -12px;
+          }
+
+          input,
+          .Select-control,
+          .advanced-input.file-input label {
+            border-color: $color-red !important;
+          }
+
+        }
+
+        &.new-pass {
+          height: 70px;
+        }
+
+      }
+    }
+
+    .modal-header {
+
+      .block {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+
+        .btn {
+
+          margin-right: 10px;
+
+        }
+
+      }
+
+      .btn-pin {
+
+        font-size: 12px;
+
+        .fa-thumb-tack {
+
+          transition: all;
+
+          &.unpinned {
+            transform: rotate(45deg);
+          }
+
+        }
+
+      }
+
+      /* pin-switch checkbox */
+
+
+      .pin-switch {
+
+        display: block;
+        width: 26px;
+        height: 14px;
+        margin: 3px 8px;
+        transform: translateY(50%);
+        position: relative;
+        cursor: pointer;
+
+        input {
+
+          display: none;
+
+          &:checked + .slider {
+
+            box-shadow: 0 0 0 1px $switch-slider-bg, 0 0 1px $switch-slider-bg;
+
+            &:before {
+              transform: translateX(35px);
+              background: $switch-slider-bg;
+            }
+
+            &:after {
+              transform: translateX(28px) translateY(0px) rotate(0);
+            }
+
+          }
+
+        }
+
+        .slider {
+
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          border-radius: 30px;
+          box-shadow: 0 0 0 1px #888, 0 0 1px #888;
+          cursor: default;
+          border: 1px solid transparent;
+          overflow: hidden;
+          transition: .2s;
+
+          &:before {
+            position: absolute;
+            content: "";
+            font-size: 10px;
+            width: 100%;
+            height: 100%;
+            background: #888;
+            border-radius: 30px;
+            transform: translateX(12px);
+            transition: .4s;
+          }
+
+          &:after {
+            position: absolute;
+            content: "\F08D";
+            font-family: FontAwesome;
+            font-size: 8px;
+            width: 50%;
+            height: 100%;
+            color: #fff;
+            border-radius: 30px;
+            transform: translateX(14px) translateY(2px) rotate(45deg);
+            transition: .4s;
+          }
+
+        }
+
+      }
+
+    }
+
+  }
+}

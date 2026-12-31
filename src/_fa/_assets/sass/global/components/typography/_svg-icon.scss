@@ -1,0 +1,48 @@
+//
+// SVG Icon
+//
+
+
+
+// Base
+.dtx-svg-icon {
+    height: 23px;
+    width: 23px;
+
+    g {
+        [fill] {
+            fill: dtx-brand-color();
+        }
+    }
+
+    @each $name, $color in $dtx-state-colors {
+        &.dtx-svg-icon--#{$name} {
+            g {
+                [fill] {
+                    fill: dtx-get($color, base) !important;
+                }
+            }
+        }
+    }
+
+    // Sizing
+    &.dtx-svg-icon--sm {
+        height: 20px;
+        width: 20px;
+    }
+
+    &.dtx-svg-icon--md {
+        height: 30px;
+        width: 30px;
+    }
+
+    &.dtx-svg-icon--lg {
+        height: 40px;
+        width: 40px;
+    }
+
+    &.dtx-svg-icon--xl {
+        height: 50px;
+        width: 50px;
+    }
+}

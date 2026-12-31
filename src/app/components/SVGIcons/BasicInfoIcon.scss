@@ -1,0 +1,18 @@
+@import "../../../_fa/_assets/sass/vars";
+
+#basicInfo {
+
+  .cls-1 {
+    fill: none;
+  }
+
+  .cls-2 {
+    clip-path: url(#clip-path);
+  }
+
+  .cls-3 {
+    fill: $s1-icon-fill-bg;
+    //fill: #fbc33c;
+  }
+
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>سامانه ثبت نام غیرحضوری کارگزاری حافظ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="cache-control" content="max-age=0"/>
+    <meta http-equiv="cache-control" content="no-cache"/>
+    <meta http-equiv="expires" content="0"/>
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT"/>
+    <meta http-equiv="pragma" content="no-cache"/>
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link
+      rel="stylesheet"
+      id="layout-styles-anchor"
+      href="%PUBLIC_URL%/css/splash-screen.css"
+    />
+    <style type="text/css">
+      #splash-screen {
+        background-color: #008c44;
+      }
+      .loader {
+        background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA4RpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTM4IDc5LjE1OTgyNCwgMjAxNi8wOS8xNC0wMTowOTowMSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1NDdkYjk1MC0yMzFkLTUyNDMtYTgwNi04MDUzNDVhMjJhMGUiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6MjJGMkVCQTBBMTlDMTFFQjg5QjE4NjdBMjVFREM1N0MiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MjJGMkVCOUZBMTlDMTFFQjg5QjE4NjdBMjVFREM1N0MiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTcgKFdpbmRvd3MpIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6OTYxODYxYmYtMzA3OS1kYzRiLWFjZGItYWRjMDE4NTI2NTJlIiBzdFJlZjpkb2N1bWVudElEPSJhZG9iZTpkb2NpZDpwaG90b3Nob3A6NzEyYjg3MjctODBhZS0xMWViLWJiNmUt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);
+        display: inline-block;
+        width: 60px;
+        height: 60px;
+        position: relative;
+        animation: loader 2s infinite ease;
+      }
+      .loader-inner {
+        vertical-align: top;
+        display: inline-block;
+        width: 100%;
+        background-color: rgba(0,140,68,0.75);
+        animation: loader-inner 2s infinite ease-in;
+      }
+      @keyframes loader {
+        0% { transform: rotate(0deg); }
+        25% { transform: rotate(180deg); }
+        50% { transform: rotate(180deg); }
+        75% { transform: rotate(360deg); }
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes loader-inner {
+        0% { height: 0%; }
+        25% { height: 0%; }
+        50% { height: 100%; }
+        75% { height: 100%; }
+        100% { height: 0%; }
+      }
+    </style>
+    <script
+      crossorigin="anonymous"
+      src="js/polyfill.min.js?features=es2017%2Cdefault%2Ces2015%2Ces2016%2CIntl"
+    ></script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <div id="splash-screen" class="dtx-splash-screen">
+      <span class="loader"><span class="loader-inner"></span></span>
+    </div>
+    <div id="layout-scripts-anchor"></div>
+  </body>
+  <!---start GOFTINO code--->
+  <script type="text/javascript">
+    !function(){var i="T0NZwU",a=window,d=document;function g(){var g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino_"+i);g.async=!0,g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}"complete"===d.readyState?g():a.attachEvent?a.attachEvent("onload",g):a.addEventListener("load",g,!1);}();
+  </script>
+  <!---end GOFTINO code--->
+</html>

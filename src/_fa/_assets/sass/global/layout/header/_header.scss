@@ -1,0 +1,76 @@
+//
+// Header
+//
+
+
+@import "../../../vars";
+
+#dtx_header {
+	background-color: $header-background;
+}
+
+.dtx-header {
+
+	.dtx-login__logo {
+
+		padding: 5px 25px 5px 25px;
+		height: 70px;
+		display: block;
+		background-color: #fff;
+		border-radius: 3px;
+		margin: 16px 0 0 0px;
+
+		img {
+			height: 100%;
+		}
+
+	}
+}
+
+// Desktop mode
+@include dtx-desktop {
+	.dtx-header {
+
+		display: flex;
+		justify-content: space-between;
+		height: dtx-get($dtx-header-config, base, desktop, default, height);
+		transition: dtx-get($dtx-aside-config, base, minimize, transition);
+		position: relative;
+		z-index: 2;
+
+		// Fixed
+		&.dtx-header--fixed {
+			position: fixed;
+			top: 0;
+			right: 0;
+			left: 0;
+			z-index: dtx-get($dtx-header-config, base, desktop, fixed, zindex);
+		}
+
+		// Aside enabled
+		.dtx-aside--enabled & {
+			&.dtx-header--fixed {
+				left: dtx-get($dtx-aside-config, base, default, width);
+			}
+		}
+
+		// Fixed and minimized header
+		.dtx-header--fixed.dtx-header--minimize & {
+			height: dtx-get($dtx-header-config, base, desktop, fixed, minimizeHeight);
+			transition: height 0.3s ease;
+		}
+
+		// Minimize Aside
+		.dtx-header--fixed.dtx-aside--minimize & {
+			left: dtx-get($dtx-aside-config, base, minimize, width);
+			transition: dtx-get($dtx-aside-config, base, minimize, transition);
+		}
+	}
+}
+
+@include dtx-tablet-and-mobile {
+	.dtx-login__logo {
+		margin-top: 0 !important;
+		border-radius: 0 !important;
+	}
+}

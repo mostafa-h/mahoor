@@ -1,0 +1,1136 @@
+//
+// Page - User Login 1
+// Pages SASS files are compiled into separate css files
+//
+
+// Global config
+@import "../../../_fa/_assets/sass/config";
+@import "../../../_fa/_assets/sass/vars";
+
+// Layout config
+//@import "../../global/layout/config.scss";
+
+.MuiAlert-root {
+
+  .MuiAlert-icon {
+    margin-right: 0;
+    margin-left: 12px;
+  }
+
+  .MuiAlert-message {
+    font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+  }
+
+}
+
+.oas-basic-info {
+
+  display: flex;
+  height: 100%;
+  z-index: 1;
+  min-height: 400px;
+  direction: rtl;
+  margin-top: 0;
+  flex: 1 1;
+  flex-direction: column;
+  padding: 0;
+
+  .datepickr-input input {
+    font-family: IRANSansFaNum !important;
+  }
+
+  // Form Wrapper
+  .form-container {
+
+    width: 100%;
+    z-index: 1;
+    border-radius: 5px;
+    flex: 1;
+    flex-grow: 1;
+    display: flex;
+
+    .dtx-login__title {
+      display: block;
+      text-align: center;
+      margin-bottom: 2rem;
+      text-decoration: none;
+
+      h3 {
+        margin-top: 4rem;
+      }
+
+      > h3 {
+        font-size: 2rem;
+        color: #67666e;
+      }
+
+      .dtx-login__logo {
+        img {
+          width: 100%;
+          transform: $logo-scale;
+        }
+      }
+
+    }
+
+    .dtx-login-tabs {
+      display: flex;
+
+      span {
+        text-align: center;
+        padding: 0;
+        flex: 1;
+        border-bottom: 2px solid $header-background;
+        border-radius: 0 3px 0 0;
+        overflow: hidden;
+
+        &:last-child {
+          border-radius: 3px 0 0 0;
+        }
+
+        a {
+          display: block;
+          padding: 1rem;
+          background-color: #eee;
+          color: #888;
+        }
+
+        &.active-tab {
+          a {
+            display: block;
+            padding: 1rem;
+            background-color: $header-background;
+            color: #fff;
+          }
+        }
+
+      }
+
+    }
+
+    // Form
+    .dtx-form {
+
+      font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+      padding: 0;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+
+      #basic-info--submit {
+        margin-right: auto;
+        font-size: 1.2rem;
+      }
+
+      .form-block {
+
+        display: flex;
+        direction: rtl;
+        padding-bottom: 5px;
+        /*padding: 1rem;
+        margin: 0 0 1rem;*/
+
+        .form-block--header {
+
+          width: 166px;
+          text-align: right;
+          display: flex;
+          flex-direction: column;
+          align-items: right;
+          padding: 1rem;
+          position: relative;
+          background-color: #e2e2e2;
+
+          &:before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: calc(100% + 5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #41aca2;
+          }
+
+          h2 {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            font-weight: bold;
+            padding: 0 1rem;
+          }
+
+          .block-header--icon {
+            margin: 0 -3.8rem 0 0;
+          }
+
+        }
+
+        &:last-child {
+          .form-block--header {
+            //overflow: hidden;
+          }
+        }
+
+        .form-block--body {
+
+          display: flex;
+          flex-wrap: wrap;
+          padding: 1rem;
+          background-color: #e2e2e2;
+
+          .natural-legal-block {
+
+            display: flex;
+            flex-direction: column;
+            border-left: 5px solid #f0f0f0;
+            flex: 1;
+
+            .natural-block,
+            .legal-block {
+              display: flex;
+              flex-direction: row;
+              padding: 1rem;
+            }
+
+            .natural-block {
+              border-bottom: 5px solid #f0f0f0;
+            }
+
+            .natural-block--header,
+            .legal-block--header {
+
+              display: flex;
+              align-items: center;
+
+              h4 {
+                font-size: 1rem;
+                font-weight: bold;
+              }
+
+            }
+
+            .natural-block--body,
+            .legal-block--body {
+              display: flex;
+              flex-direction: row;
+              flex-wrap: wrap;
+            }
+
+          }
+
+          .other-info-block {
+
+            display: flex;
+            flex-direction: row;
+            padding: 1rem;
+            justify-content: right;
+            align-items: center;
+            flex: 1;
+            flex-wrap: wrap;
+            align-content: flex-start;
+
+            .proof-doc {
+              .dtx-form-error {
+                bottom: 0 !important;
+              }
+            }
+
+          }
+
+        }
+
+        &.representative-terms {
+          .form-block--body {
+            flex-direction: row;
+            padding: 0;
+          }
+        }
+
+      }
+
+      .form-block-container {
+
+        max-height: calc(100vh - 12rem - 110px);
+        min-height: 400px;
+        overflow-x: hidden;
+        overflow-y: scroll;
+        direction: rtl;
+        padding-right: 5rem;
+        margin-right: -5rem;
+
+        & > .form-block {
+          .form-block--body {
+            width: calc(100% - 166px);
+          }
+        }
+      }
+
+      .form-group {
+
+        padding: 0 1rem 1rem;
+        margin: 0;
+        position: relative;
+        direction: rtl;
+        height: 90px;
+
+        &.postal-code {
+          .dtx-form-error {
+            width: 180px;
+          }
+        }
+
+        &.legal-person-id,
+        &.natural-person-id {
+          .dtx-form-error {
+            width: 200px;
+          }
+        }
+
+        &.address-street {
+          .dtx-form-error {
+            width: 240px;
+          }
+        }
+
+        .MuiInputBase-input {
+          font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+        }
+
+        legend {
+          display: none;
+        }
+
+        label {
+
+          font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+          direction: rtl;
+          text-align: right;
+          box-shadow: 0 0 transparent;
+          transition: all 200ms;
+          z-index: 4;
+
+          &.MuiInputLabel-formControl {
+            position: relative;
+            right: unset;
+            left: unset;
+            transform: none !important;
+          }
+
+          &.Mui-focused,
+          &.MuiFormLabel-filled {
+            /*transform: translate(-5px, -10px) scale(0.75);
+            background-color: #fff;
+            border-radius: 3px;
+            box-shadow: 8px 0 #fff, -8px 0 #fff;*/
+
+            transform: translate(-20px, -10px);
+            background-color: #fff;
+            border-radius: 3px;
+            box-shadow: 8px 0 #fff, -8px 0 #fff;
+            font-size: .75rem;
+
+          }
+
+        }
+
+        &.birth-cert {
+          display: flex;
+
+          .bc-seiral {
+            width: 140px;
+          }
+
+          .birth-certificate-chars-select {
+
+            z-index: 9;
+            direction: rtl;
+            text-align: right;
+            width: 100px;
+            height: 25px;
+            margin: 19px 10px 10px;
+
+            .select__option {
+              font-size: 1rem;
+              font-weight: normal;
+              padding: 2px 10px;
+            }
+
+            .select__indicator {
+              padding: 4px;
+            }
+
+            .select__control {
+              min-height: 25px;
+              border: none;
+              margin-top: 15px;
+            }
+
+            .select__menu {
+              margin-top: 20px;
+            }
+
+          }
+
+          .bc-serie {
+            width: 60px;
+            margin-top: 35px;
+          }
+
+        }
+
+        &.mobile-number {
+          .dtx-form-error {
+            //width: 200px;
+          }
+        }
+
+        .section-select,
+        .city-select,
+        .province-select,
+        .country-select {
+
+          z-index: 9;
+          direction: rtl;
+          text-align: right;
+          width: 140px;
+          height: 25px;
+          margin: 0 0 10px;
+
+          .MuiInputBase-input {
+            direction: rtl !important;
+          }
+
+          .select__option {
+            font-size: 1rem;
+            font-weight: normal;
+            padding: 2px 10px;
+          }
+
+          .select__indicator {
+            padding: 4px;
+          }
+
+          .select__control {
+            min-height: 25px;
+            border: none;
+          }
+
+        }
+
+        .form-control {
+
+          border: none;
+          height: 50px;
+          margin-top: 1.25rem;
+          background-color: rgba(#f7f7f9, 0.7);
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+          transition: background-color 0.3s ease;
+
+          &:focus {
+            transition: background-color 0.3s ease;
+            background-color: #f7f7f9;
+          }
+        }
+
+        .MuiInputBase-root {
+          z-index: 2;
+
+          .MuiInputBase-input {
+            z-index: 1;
+            text-align: right;
+            direction: ltr;
+          }
+
+        }
+
+        /*.Mui-focused {
+            .MuiOutlinedInput-notchedOutline {
+                border-color: #ffc220;
+            }
+        }*/
+
+        &.telephone-group {
+          display: flex;
+          flex-direction: row;
+
+          .phone-number {
+            width: 140px;
+            margin-right: 10px;
+          }
+
+          .city-prefix {
+            width: 70px;
+            margin-right: 10px;
+          }
+
+          .form-group--part {
+            position: relative;
+
+            .dtx-form-error,
+            .dtx-form-info {
+              transform: translate(0, 8px);
+              bottom: 0;
+              width: 200px;
+            }
+          }
+
+        }
+
+        &.stock-code-group {
+          display: flex;
+          flex-direction: row;
+
+          .stock-code {
+            width: 140px;
+            margin-right: 10px;
+          }
+
+          .stock-code-char {
+            width: 70px;
+            margin-right: 10px;
+          }
+
+        }
+
+        .MuiInput-underline {
+          &:after {
+            border-bottom: 2px solid $header-background;
+          }
+        }
+
+        .MuiInput-underline:focus:not(.Mui-focused):before,
+        .MuiInput-underline:active:not(.Mui-focused):before,
+        .MuiInput-underline:hover:not(.Mui-disabled):before {
+          border-bottom: 1px solid $header-background !important;
+        }
+
+        .MuiInputBase-input {
+          //padding: 10px 15px 15px;
+        }
+
+        &.captcha-container {
+
+          position: relative;
+
+          img {
+            position: absolute;
+            left: -7px;
+            bottom: 7px;
+            border-radius: 3px;
+            transform: scale(0.8);
+            z-index: 3;
+          }
+
+          .MuiInputBase-input {
+            padding-left: 100px;
+          }
+
+          .MuiIconButton-root {
+            position: absolute;
+            left: -30px;
+            top: calc(50% - 15px);
+            font-size: 1rem;
+            z-index: 9;
+            padding: 10px;
+          }
+
+          .dtx-captcha-loader {
+            display: block;
+            width: 20px;
+            height: calc(100% - 25px);
+            position: absolute;
+            left: 0;
+            z-index: 9;
+            top: 15px;
+            background-color: rgba($header-background, 0.6);
+            padding: 0 45px;
+          }
+
+          .dtx-spinner:before {
+            left: calc(50% - 15px);
+          }
+
+        }
+
+        .dtx-form-error {
+          position: absolute;
+          right: 0;
+          bottom: 10px;
+          transform: translate(0, 4px);
+          font-size: .8rem;
+          color: #fd397a;
+          z-index: 1;
+          animation: slide-up-8 200ms ease-in;
+          text-align: right;
+          flex: 1;
+          padding: 0 1rem;
+        }
+
+
+        .dtx-form-info {
+          position: absolute;
+          right: 0;
+          bottom: 10px;
+          //transform: translate(0, 8px);
+          font-size: .8rem;
+          font-weight: bold;
+          color: dtx-base-color(shape, 4);
+          z-index: 1;
+          animation: slide-up-8 200ms ease-in;
+          text-align: right;
+          flex: 1;
+          padding: 0 1rem;
+        }
+
+        &.mobile-number,
+        &.email-container {
+          display: flex;
+          max-width: 500px;
+
+          .MuiFormControl-root {
+            flex: 1;
+          }
+
+          .dtx-form-info {
+            position: relative;
+            font-size: .9rem;
+          }
+
+          .Mui-error {
+            input {
+              background-color: $email-error-color;
+              border: 1px solid $email-error-color;
+              box-shadow: 0 0 0 2px $email-error-color;
+              border-radius: 2px;
+            }
+          }
+
+        }
+
+        @keyframes slide-up-8 {
+          0% {
+            transform: translate(0, 0);
+          }
+          100% {
+            transform: translate(0, 8px);
+          }
+        }
+
+        .MuiFormControl-marginNormal {
+          margin: .9rem 0;
+        }
+
+        .MuiFormControlLabel-root {
+
+          padding: 0;
+          margin: 0;
+
+          .MuiTypography-body1 {
+            font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+          }
+
+        }
+
+      }
+
+      .Mui-error {
+        font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+      }
+
+    }
+
+    &.dtx-forgot-password {
+      overflow: visible;
+      .dtx-form {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        overflow: visible;
+        margin: 1px;
+      }
+    }
+
+    // Action
+    .form--actions {
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      flex-direction: row-reverse;
+
+      .dtx-login-link {
+        color: #fff;
+        background-color: #5867dd;
+        padding: 8px 15px;
+        border-radius: 3px;
+        font-size: 1.2rem;
+
+        &:hover {
+          opacity: .7;
+        }
+      }
+
+      .dtx-login__link-forgot {
+        font-weight: 400;
+        @include dtx-link-color(dtx-base-color(label, 2), dtx-brand-color());
+      }
+
+      .dtx-login__btn-secondary,
+      .submit--btn-primary {
+
+        font-weight: 500;
+        font-size: 1.2rem;
+        height: 40px;
+        padding-left: 2rem;
+        padding-right: 2rem;
+        background-color: $login-btn-bg;
+        border-width: 0;
+        margin-right: auto;
+        font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+
+        &:hover {
+          box-shadow: 0px 4px 16px 0px $login-btn-shadow !important;
+        }
+
+        &.dtx-spinner.dtx-spinner--left {
+          padding-left: 3.6rem;
+          padding-right: 2.5rem !important;
+        }
+
+      }
+
+      .dtx-link {
+        &:hover {
+          &:after {
+            border-bottom: 1px solid #5d78ff;
+            opacity: 0.3;
+            margin-bottom: -4px;
+          }
+        }
+      }
+
+    }
+
+    .dtx-reg-success {
+      margin: 2rem auto;
+      width: fit-content;
+
+      background: rgba(10, 187, 135, .2);
+      color: rgba(10, 187, 135, 1);
+      border: 1px solid transparent;
+
+      .alert-text {
+        color: #009a6d;
+      }
+
+    }
+
+    .dtx-reg-step-4 {
+
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+
+      span {
+        padding: 1rem 0;
+        margin: 1rem 0;
+      }
+
+      .dtx-login-link {
+        color: #fff;
+        background-color: #5867dd;
+        padding: 1rem 2rem;
+        border-radius: 3px;
+        font-size: 1.1rem;
+        transition: background-color 400ms;
+        &:hover {
+          background-color: rgba(#5867dd, .7);
+        }
+      }
+
+    }
+
+    // Divider
+    .dtx-login__divider {
+      margin: 1rem 0 2rem 0;
+
+      &:not(:first-child):not(:last-child) {
+        font-weight: 400;
+        color: #b5b2c3;
+        font-size: 1rem;
+      }
+    }
+
+    // Options
+    .dtx-login__options {
+      display: flex;
+      justify-content: center;
+      justify-content: space-between;
+      max-width: 100%;
+
+      > a {
+        text-decoration: none;
+        flex: 1;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+
+        &:not(:last-child) {
+          margin: 0 1.5rem 0 0;
+        }
+      }
+    }
+  }
+}
+
+// Login Base
+.dtx-login.dtx-login--v1 {
+
+
+  @include dtx-desktop {
+    // Aside
+    .dtx-login__aside {
+      flex: 1;
+    }
+  }
+
+  @include dtx-tablet-and-mobile() {
+    // Aside
+    .dtx-login__aside {
+      width: 100%;
+      height: auto;
+      padding: 2rem 1.5rem;
+
+      .dtx-login__logo {
+        margin-bottom: 2.5rem;
+      }
+
+      .dtx-login__info {
+        margin-top: 2rem;
+      }
+
+      .dtx-login__subtitle {
+        margin: 2rem 0;
+      }
+    }
+
+    // Wrapper
+    .dtx-login__wrapper {
+      padding: 1.5rem;
+
+      .dtx-login__logo {
+        margin-top: 0 !important;
+      }
+
+      .dtx-login__head {
+        padding-left: 2rem;
+        right: 2rem;
+      }
+
+      .dtx-login__body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 5rem;
+
+        .dtx-login__form {
+          .dtx-login__options {
+            > a {
+              &:not(:first-child):not(:last-child) {
+                margin: 0 0.8rem;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .dtx-login.dtx-login--v1 {
+
+    & > div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dtx-login__aside {
+
+      padding: 1rem 1.5rem;
+
+      .dtx-grid__item--middle {
+
+        display: flex;
+        flex-direction: column;
+
+        .dtx-login__title {
+          font-size: 1rem;
+        }
+
+        h2 {
+          //padding-right: 10px;
+        }
+
+        .dtx-login__reg-link {
+          position: absolute;
+          left: 15px;
+          top: 15px;
+
+          .dtx-login__signup-link {
+            padding: 8px 15px;
+          }
+
+        }
+
+        .dtx-login__subtitle {
+          display: none;
+        }
+      }
+
+      .dtx-login__info {
+        position: absolute;
+        bottom: 10px;
+        left: 15px;
+
+        .dtx-dotx {
+          padding-right: 20px;
+          position: relative;
+          color: #aaa;
+
+          &:before {
+            background-color: #aaa;
+            box-shadow: 3px 0 #aaa, 6px 0 #aaa, 3px 3px #aaa, 6px 3px #aaa, 6px 6px #aaa, 3px -3px #aaa, 6px -3px #aaa, 6px -6px #aaa;
+            animation-name: dtx-animate-logo-o;
+          }
+
+          &:hover {
+            color: #f99d1b;
+          }
+
+        }
+
+      }
+
+    }
+
+    .dtx-login__wrapper {
+
+      flex-grow: 1;
+
+      .dtx-login__body {
+        margin-top: 0;
+
+        .dtx-login__title {
+          margin: 0 0 2rem!important;
+
+          h4 {
+            margin-top: 3rem;
+          }
+        }
+
+        .dtx-form {
+          margin-top: 0rem !important;
+          margin-bottom: 0rem !important;
+        }
+
+      }
+    }
+
+  }
+
+}
+
+@include dtx-desktop {
+  .dtx-login__info {
+    display: flex;
+  }
+  .dtx-login__wrapper {
+    .dtx-login__copyright {
+      display: none !important;
+    }
+  }
+}
+
+@include dtx-tablet-and-mobile {
+  .dtx-login__info {
+    display: none !important;
+  }
+  .dtx-login__copyright {
+    display: flex !important;
+    padding: 1rem 0;
+    .dtx-dotx {
+      color: #fab14a !important;
+    }
+  }
+}
+
+.oas-basic-info {
+
+  .basic-info-skeleton {
+
+  }
+
+  .MuiFormControl-root {
+
+    margin: 0;
+
+    .MuiFormLabel-root {
+
+      transform: none !important;
+      font-family: IRANSans, tahoma, arial, verdana, sans-serif !important;
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: .8rem;
+
+      &.Mui-focused,
+      &.MuiFormLabel-filled {
+        transform: none !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        font-size: 1rem !important;
+      }
+
+    }
+
+    .MuiOutlinedInput-root {
+
+      .MuiOutlinedInput-input {
+        padding: 5px;
+      }
+
+      fieldset {
+        top: 0;
+        border-color: transparent !important;
+      }
+
+    }
+
+    &.radio-group {
+
+      background-color: transparent !important;
+      margin: .9rem 0 !important;
+
+      .MuiFormLabel-root {
+        display: block !important;
+        transform: translate(0) !important;
+        direction: rtl;
+        text-align: right;
+      }
+
+      .MuiFormGroup-row {
+        background-color: #fff;
+        padding: 0 10px 0 5px;
+        border-radius: 4px;
+      }
+
+      .MuiRadio-root {
+        padding: 5px !important;
+        transform: scale(.8);
+      }
+
+    }
+
+    &.datepickr-input {
+      .MuiInputBase-root {
+        &:before,
+        &:after {
+          content: none;
+        }
+        background-color: #fff;
+        border-radius: 4px;
+        height: 26px;
+        padding: 0 10px;
+      }
+      input {
+        padding: 0 !important;
+      }
+    }
+
+  }
+
+  .text-field {
+
+    min-width: 160px;
+
+    & > div {
+      padding: 0 0 0 60px !important;
+      z-index: 1;
+    }
+
+    div {
+      div {
+        z-index: 1;
+        right: unset !important;
+        left: 0;
+        top: calc(50% - 12px) !important;
+      }
+    }
+
+    &.birth-place-field,
+    &.issue-place-field {
+      width: 220px;
+    }
+
+    &.stock-code-char,
+    &.agentDesc-field,
+    &.legalPersonLastName-field,
+    &.legalPersonFirstName-field,
+    &.naturalPersonLastName-field,
+    &.naturalPersonFirstName-field,
+    &.alley-field,
+    &.street-field,
+    &.father-name-field,
+    &.lastname-field,
+    &.name-field {
+      input {
+        direction: rtl !important;
+      }
+    }
+
+    &.name-field {
+      min-width: 200px;
+      .MuiInputBase-root {
+        padding: 0 !important;
+      }
+    }
+
+  }
+
+  .legal-block--body {
+    .dtx-form-error {
+      width: 200px;
+      transform: translate(0, 4px) !important;
+    }
+  }
+
+  .text-button {
+    font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+    padding: .6rem 2rem;
+    font-size: 1.2rem;
+    margin: 0 1rem;
+  }
+
+}
+
+.MuiAutocomplete-popper {
+  direction: rtl;
+}
+
+.form-block-container {
+  .skeleton {
+    height: 100%
+  }
+}
+
+.MuiMenu-list {
+  .item-none {
+    color: red;
+  }
+}

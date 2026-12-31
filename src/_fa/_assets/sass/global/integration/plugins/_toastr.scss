@@ -1,0 +1,63 @@
+//
+// Toastr
+//
+
+
+
+
+// Base
+@mixin dtx-toastr-base() {
+    .toast {
+        background-position: 15px center #{'/*rtl:calc(100% - 15px) center*/'} !important;
+		box-shadow: $dtx-dropdown-shadow;
+		border: 0;
+
+    	.toast-close-button {
+			@include dtx-close-icon();
+       		outline: none !important;
+    	    font-size: 0;
+    	    content: " ";
+            &:before {
+            	font-size: 0.9rem;
+            }
+		}
+		
+		// Title
+		.toast-title {
+			font-size: 1rem;
+			font-weight: 500;
+			margin-bottom: 0.25rem;
+		}
+
+		// Message
+		.toast-message {
+			font-size: 0.9rem;
+		}
+    }
+}
+
+@mixin dtx-toastr-state($name, $color) {
+	.toast-#{$name} {
+	    background-color: dtx-get($color, base);
+	    color: dtx-get($color, inverse);
+	    box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.1);
+	}
+
+    #toast-container > div:hover {
+    	box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.125);
+    }
+}
+
+@mixin dtx-toastr-skin() {
+	@include dtx-toastr-state(success, dtx-get($dtx-state-colors, success));
+	@include dtx-toastr-state(warning, dtx-get($dtx-state-colors, warning));
+	@include dtx-toastr-state(info, dtx-get($dtx-state-colors, info));
+	@include dtx-toastr-state(error, dtx-get($dtx-state-colors, danger));
+}
+
+// Build
+// Base
+@include dtx-toastr-base();
+
+// Skin
+@include dtx-toastr-skin();

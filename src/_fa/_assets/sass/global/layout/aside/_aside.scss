@@ -1,0 +1,149 @@
+//
+// Aside
+//
+
+
+
+
+// Aside
+.dtx-aside {
+	width: dtx-get($dtx-aside-config, base, default, width);
+	transition: dtx-get($dtx-aside-config, base, minimize, transition);
+
+	// Menu
+	.dtx-aside-menu {
+		margin: 15px 0;
+
+		.ps__rail-y {
+			right: 3px;
+		}
+	}
+
+	// Footer
+	.dtx-aside__footer {
+		.dtx-aside__footer-nav {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 7px 30px;
+		}
+
+		.dtx-aside__footer-item {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.btn {
+			height: 45px;
+	    	width: 45px;
+			background-color: #f0f0f6;
+			border-radius: 50%;
+
+			i {
+				@include dtx-transition();
+				font-size: 1.4rem;
+				color: dtx-brand-color();
+			}
+
+			&:hover {
+				background-color: dtx-brand-color();
+
+				i {
+					@include dtx-transition();
+					color: dtx-brand-color(inverse);
+				}
+			}
+		}
+
+		// Minimize
+		.dtx-aside--minimize & {
+			.dropdown.dropdown-inline,
+			.btn {
+				display: none;
+
+				&:last-child {
+					display: inline-block;
+					opacity: 0;
+				}
+			}
+		}
+	}
+}
+
+// Desktop Mode
+@include dtx-desktop {
+	.dtx-aside {
+		// Fixed
+		.dtx-aside--fixed & {
+			position: fixed;
+			top: 0;
+			bottom: 0;
+			left: 0;
+			z-index: dtx-get($dtx-aside-config, base, fixed, zindex);
+		}
+
+		.dtx-aside--static & {
+			position: relative;
+			z-index: 1;
+		}
+
+		.dtx-header--fixed.dtx-aside--static & {
+			padding-top: dtx-get($dtx-header-config, base, default, height);
+		}
+
+		// Minimize
+		.dtx-aside--minimize & {
+			width: dtx-get($dtx-aside-config, base, minimize, width);
+			transition: dtx-get($dtx-aside-config, base, minimize, transition);
+		}
+
+		.dtx-aside--minimizing & {
+			overflow: hidden;
+
+			.dtx-aside-menu {
+				.dtx-menu__nav  {
+					width: dtx-get($dtx-aside-config, base, default, width);
+					overflow: hidden;
+				}
+			}
+		}
+
+		// Scroll
+		@include dtx-perfect-scrollbar-ver-size( dtx-get($dtx-aside-config, base, fixed, scroll, width) );
+	}
+
+	// Fixed & Minimize Aside hover
+	.dtx-aside--fixed.dtx-aside--minimize-hover {
+		.dtx-aside {
+			width: dtx-get($dtx-aside-config, base, default, width);
+			transition: dtx-get($dtx-aside-config, base, minimize, transition);
+		}
+
+		.dtx-header {
+			transition: dtx-get($dtx-aside-config, base, minimize, transition);
+			left: dtx-get($dtx-aside-config, base, minimize, width);
+		}
+
+		.dtx-wrapper {
+			transition: dtx-get($dtx-aside-config, base, minimize, transition);
+			padding-left: dtx-get($dtx-aside-config, base, minimize, width);
+		}
+	}
+}
+
+/* Push mobile aside down the mobile header when it's toggled
+@include dtx-tablet-and-mobile {
+	.dtx-aside {
+		.dtx-aside--fixed & {
+			top: dtx-get($dtx-header-config, base, mobile, self, default, height);
+		}
+	}
+}
+*/
+
+// Build aside menu
+@include dtx-menu-ver-build-layout(dtx-get($dtx-aside-config, menu));
+
+// Aside offcanvas panel for mobile mode
+@include dtx-offcanvas-build(dtx-aside, tablet-and-mobile, dtx-get($dtx-aside-config, base, offcanvas-mobile));

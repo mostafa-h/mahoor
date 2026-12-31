@@ -1,0 +1,101 @@
+
+
+// Global config
+@import "../../config";
+@import "../../vars";
+
+// Layout config
+@import "../../global/layout/config.scss";
+
+.MuiAlert-root {
+
+    .MuiAlert-icon {
+        margin-right: 0;
+        margin-left: 12px;
+    }
+
+    .MuiAlert-message {
+        font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+    }
+
+}
+
+
+// Authentication Base
+#authPage {
+
+    direction: rtl;
+    font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+    text-align: right;
+
+    .dtx-pasargad-logo {
+        position: absolute;
+        bottom: 15px;
+        left: 7rem;
+    }
+
+    .dtx-rights {
+        position: absolute;
+        bottom: 15px;
+        right: 7rem;
+        height: 2.5em;
+    }
+
+    input {
+        font-family: IRANSans, tahoma, arial, verdana, sans-serif;
+    }
+
+    // Wrapper
+    .dtx-login--wrapper {
+        padding: 7rem;
+        position: relative;
+    }
+
+    @include dtx-desktop {
+        // Aside
+        .dtx-login__aside {
+            flex: 1;
+        }
+    }
+
+    @include dtx-tablet-and-mobile() {
+        // Aside
+        .dtx-login__aside {
+            width: 100%;
+            height: auto;
+            padding: 2rem 1.5rem;
+
+            .dtx-login__logo {
+                margin-bottom: 2.5rem;
+            }
+
+            .dtx-login__info {
+                margin-top: 2rem;
+            }
+
+            .dtx-login__subtitle {
+                margin: 2rem 0;
+            }
+        }
+
+        // Wrapper
+        .dtx-login__wrapper {
+            padding: 1.5rem;
+        }
+    }
+}
+
+@media (max-width: 1024px) {}
+
+@include dtx-desktop {}
+
+@include dtx-tablet-and-mobile {}
+@include dtx-mobile {
+    .dtx-login--wrapper {
+        padding: 0;
+    }
+
+    .oas-anim {
+        transition: unset;
+    }
+}

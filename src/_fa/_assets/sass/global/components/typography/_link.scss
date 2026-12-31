@@ -1,0 +1,39 @@
+//
+// Link
+//
+
+
+
+
+.dtx-link {
+    text-decoration: none;
+  	position: relative;
+  	display: inline-block;
+
+    &:after {
+    	display: block;
+    	content: '';
+		position: absolute;
+		bottom: 0;
+        top: 1rem;  
+		left: 0;
+		width: 0%;
+		transition: width 0.3s ease;
+    }
+
+    &:hover {
+    	text-decoration: none !important;
+
+    	&:after {				
+    		width: 100%;
+    	}
+    }
+
+    @include dtx-link-color(dtx-get($dtx-font-color, link, default), dtx-get($dtx-font-color, link, hover));
+
+    @each $name, $color in $dtx-state-colors {
+        &.dtx-link--#{$name} {
+            @include dtx-link-color(dtx-get($color, base), darken(dtx-get($color, base), 10%));
+        }
+    }
+}

@@ -1,0 +1,47 @@
+//
+// Content
+//
+
+
+
+@include dtx-desktop {
+	// Content
+	.dtx-content {
+		padding: dtx-get($dtx-page-padding, desktop) 0;
+
+		// Content fit
+		&.dtx-content--fit-top {
+			padding-top: 0;
+		}
+
+		&.dtx-content--fit-bottom {
+			padding-bottom: 0;
+		}
+
+		// Footer fixed
+		.dtx-footer--fixed & {
+			padding-bottom: dtx-get($dtx-footer-config, self, fixed, height);
+		}
+	}
+}
+
+@include dtx-tablet-and-mobile {
+	// Content
+	.dtx-content {
+		padding: dtx-get($dtx-page-padding, mobile) 0;
+
+		// Content fit
+		&.dtx-content--fit-top {
+			padding-top: 0;
+		}
+
+		&.dtx-content--fit-bottom {
+			padding-bottom: 0;
+		}
+
+		// Subheader enabled
+		.dtx-subheader--enabled.dtx-subheader--transparent & {
+			padding-top: 0;
+		}
+	}
+}

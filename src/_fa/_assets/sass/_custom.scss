@@ -1,0 +1,479 @@
+//
+// Custom Example 1 Style
+// Here you can put your custom sass code, use global SASS mixings and variables to override the theme or add new styles according to your requirements.
+// Most of the changes can be achieved via global or layout level sass variable changes.
+//
+
+
+.my-custom-style {
+    padding: 1rem 0.5rem;
+    color: dtx-brand-color();
+
+    .my-custom-element {
+        margin-left: 1rem;
+    }
+}
+
+a {
+    text-decoration: unset;
+}
+
+@include dtx-tablet-and-mobile {
+    .my-custom-style {
+        padding: 0.5rem 0.25rem;
+
+        .my-custom-element {
+            margin-left: 0.5rem;
+        }
+    }
+}
+
+
+.notifications-bl{
+    direction: rtl;
+    width: 450px!important;
+    padding: 0 15px 20px!important;
+    .notification{
+        //color: $black1!important;
+        text-align: right!important;
+        font-size: 12px!important;
+
+        .notification-dismiss{
+            left: 5px;
+            right: auto!important;
+        }
+        .notification-message{
+            text-align: right;
+        }
+    }
+}
+
+@include dtx-mobile {
+    .notifications-bl {
+        width: 100% !important;
+    }
+}
+
+$defaultWidth: 320px; // Used for calculations
+$defaultShadowOpacity: 0.9;
+$successColor: #0abb87;
+$successColorDark: #336600;
+$warningColor: #ffa800;
+$warningColorDark: #aa8811;
+$errorColor: #ec3d3d;
+$errorColorDark: #880000;
+$infoColor: #3699ff;
+$infoColorDark: #006699;
+$white-color: #fff;
+
+
+@mixin box-sizing(){
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+@mixin default-styles(){
+    @include box-sizing();
+    font-family: inherit;
+    position: fixed;
+    width: $defaultWidth;
+    padding: 0 10px 10px 10px;
+    z-index: 9998;
+    height: auto;
+}
+
+.notifications-tl {
+    @include default-styles();
+    top: 0;
+    bottom: auto;
+    left: 0;
+    right: auto;
+}
+
+.notifications-tr {
+    @include default-styles();
+    top: 0;
+    bottom: auto;
+    left: auto;
+    right: 0;
+}
+
+.notifications-tc {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;font-family: inherit;
+    position: fixed;
+    padding: 0 10px 10px 10px;
+    z-index: 9998;
+    height: auto;
+
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.6);
+
+    direction: rtl;
+
+    .notification {
+        text-align: right !important;
+        font-size: 14px !important;
+        width: 520px !important;
+        padding: 15px !important;
+
+        .notification-dismiss {
+            left: 5px;
+            right: auto!important;
+        }
+        .notification-message {
+            text-align: right;
+            max-height: 380px;
+            min-height: 130px;
+            overflow: auto;
+            line-height: 24px;
+            font-size: 13px !important;
+        }
+
+        .sejam-link {
+            padding: 5px 10px;
+            border-radius: 3px;
+            border: none;
+            background-color: #fff;
+            color: blue;
+            margin: 0 0 10px;
+            transition: all 400ms;
+
+            &:hover {
+                background-color: blue;
+                color: #fff;
+            }
+        }
+    }
+}
+
+.notifications-tl {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;font-family: inherit;
+    position: fixed;
+    padding: 0 10px 10px 10px;
+    z-index: 9998;
+    height: auto;
+
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.6);
+
+    direction: rtl;
+
+    .notification {
+        text-align: right !important;
+        font-size: 14px !important;
+        width: 520px !important;
+        padding: 15px !important;
+
+        .notification-dismiss {
+            left: 5px;
+            right: auto!important;
+        }
+        .notification-message {
+            text-align: right;
+            max-height: 380px;
+            overflow: auto;
+            line-height: 24px;
+            font-size: 13px !important;
+        }
+
+        .sejam-link {
+            padding: 5px 10px;
+            border-radius: 3px;
+            border: none;
+            background-color: #fff;
+            color: blue;
+            margin: 0 0 10px;
+            transition: all 400ms;
+
+            &:hover {
+                background-color: blue;
+                color: #fff;
+            }
+        }
+    }
+}
+
+.notifications-bl {
+    @include default-styles();
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: auto;
+}
+
+.notifications-br {
+    @include default-styles();
+    top: auto;
+    bottom: 0;
+    left: auto;
+    right: 0;
+}
+
+.notifications-bc {
+    @include default-styles();
+    top: auto;
+    margin: 0 auto;
+
+    width: 440px !important;
+    bottom: 155px !important;
+    left: 5px !important;
+
+    direction: rtl;
+
+    .notification {
+
+        text-align: right!important;
+        font-size: 14px!important;
+        padding: 20px;
+
+        .notification-dismiss {
+            left: 5px;
+            right: auto!important;
+        }
+        .notification-message {
+            text-align: right;
+        }
+    }
+
+}
+
+.notification {
+    @include box-sizing();
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 2px;
+    font-size: 13px;
+    margin: 10px 0 0;
+    padding: 10px;
+    display: block;
+    opacity: 0;
+    transition: 0.3s ease-in-out;
+    &.notification-hidden {
+        opacity: 0;
+    }
+    &.notification-visible {
+        opacity: 1;
+    }
+
+    &.notification-success {
+
+        border-top: 0 solid $successColor;
+        background-color: #f0f5ea;
+        background-color: rgba($successColor, .9);
+        color: $white-color !important;
+        -webkit-box-shadow: 0 0 1px lighten($successColor, $defaultShadowOpacity);
+        -moz-box-shadow: 0 0 1px lighten($successColor, $defaultShadowOpacity);
+        box-shadow: 0 0 1px lighten($successColor, $defaultShadowOpacity);
+
+        .notification-message {
+            max-height: 300px;
+            overflow: auto;
+        }
+
+    }
+    &.notification-error {
+        border-top: 0 solid $errorColor;
+        background-color: #f4e9e9;
+        background-color: rgba($errorColor, .9);
+        color: $white-color !important;
+        -webkit-box-shadow: 0 0 1px lighten($errorColor, $defaultShadowOpacity);
+        -moz-box-shadow: 0 0 1px lighten($errorColor, $defaultShadowOpacity);
+        box-shadow: 0 0 1px lighten($errorColor, $defaultShadowOpacity);
+
+        .notification-message {
+            max-height: 300px;
+            overflow: auto;
+        }
+
+        .notification-dismiss {
+            background-color: #ee5050;
+        }
+
+    }
+
+    &.notification-warning {
+
+        border-top: 0 solid $warningColor;
+        background-color: #f9f6f0;
+        background-color: rgba($warningColor, .9);
+        color: $white-color !important;
+        -webkit-box-shadow: 0 0 1px lighten($warningColor, $defaultShadowOpacity);
+        -moz-box-shadow: 0 0 1px lighten($warningColor, $defaultShadowOpacity);
+        box-shadow: 0 0 1px lighten($warningColor, $defaultShadowOpacity);
+
+        .notification-message {
+            max-height: 300px;
+            overflow: auto;
+        }
+
+    }
+
+    &.notification-info {
+
+        border-top: 0 solid  $infoColor;
+        background-color: #e8f0f4;
+        background-color: rgba($infoColor, .9);
+        color: $white-color !important;
+        -webkit-box-shadow: 0 0 1px lighten($infoColor, $defaultShadowOpacity);
+        -moz-box-shadow: 0 0 1px lighten($infoColor, $defaultShadowOpacity);
+        box-shadow: 0 0 1px lighten($infoColor, $defaultShadowOpacity);
+
+        .notification-message {
+            max-height: 300px;
+            overflow: auto;
+        }
+
+    }
+
+    a {
+        color: #ffffff;
+        border-bottom: white solid 1px;
+    }
+
+}
+
+.notification-title {
+    font-size: 14px;
+    margin: 0 0 5px 0;
+    padding: 0;
+    font-weight: bold;
+    .notification-success & {
+        color: $successColor;
+    }
+    .notification-error & {
+        color: $errorColor;
+    }
+    .notification-warning & {
+        color: $warningColor;
+    }
+    .notification-info & {
+        color: $infoColor;
+    }
+}
+
+.notification-message {
+    margin: 0;
+    padding: 0;
+}
+
+.notification-dismiss {
+
+    font-family: Arial;
+    font-size: 17px;
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    line-height: 15px;
+    //background-color: $default-color;
+    color: #fff;
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    font-weight: bold;
+    text-align: center;
+
+    .notification-success & {
+        color: rgba($successColorDark, .8);
+        background-color: transparent;
+    }
+
+    .notification-error & {
+        color: rgba($errorColorDark, .8);
+        background-color: transparent;
+    }
+
+    .notification-warning & {
+        color: rgba($warningColorDark, .8);
+        background-color: transparent;
+    }
+
+    .notification-info & {
+        color: rgba($infoColorDark, .8);
+        background-color: transparent;
+    }
+
+}
+
+.notification-action-button {
+    background: #fff;
+    border-radius: 2px;
+    padding: 6px 20px;
+    font-weight: bold;
+    margin: 10px 0 0 0;
+    border: 0;
+    .notification-success & {
+        background-color: $successColor;
+        color: #fff;
+    }
+    .notification-error & {
+        background-color: $errorColor;
+        color: #fff;
+    }
+    .notification-warning & {
+        background-color: $warningColor;
+        color: #fff;
+    }
+    .notification-info & {
+        background-color: $infoColor;
+        color: #fff;
+    }
+}
+
+.notification-action-wrapper {
+    margin: 0;
+    padding: 0;
+}
+
+.notification-not-dismissible {
+    cursor: default;
+}
+
+.dtx-grid-container {
+    flex-direction: row-reverse;
+}
+
+.MuiTypography-h6,
+.MuiAutocomplete-loading,
+.MuiChip-root,
+.MuiTooltip-tooltip {
+    font-family: IRANSans, tahoma, arial, verdana, sans-serif !important;
+}
+
+.MuiTooltip-tooltip {
+    font-size: 12px !important;
+    text-align: right;
+}
+
+.MuiAutocomplete-loading {
+    direction: rtl;
+    text-align: right;
+}
+
+.MuiPickersBasePicker-container {
+    direction: rtl;
+
+    .MuiTypography-root {
+        font-family: IRANSans, tahoma, arial, verdana, sans-serif !important;
+    }
+
+}

@@ -1,0 +1,81 @@
+//
+// Heading
+//
+
+
+
+.dtx-heading {
+	font-size: 1.3rem;
+	font-weight: 500;
+	padding: 0;
+	margin: 1.75rem 0;
+	color: dtx-base-color(label, 4);
+
+	&.dtx-heading--center {
+		text-align: center;
+	}
+
+	&.dtx-heading--right {
+		text-align: right;
+	}
+
+	&.dtx-heading--space-sm {
+		margin-top: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	&.dtx-heading--space-md {
+		margin-top: 2rem;
+		margin-bottom: 2rem;
+	}
+
+	&.dtx-heading--space-lg {
+		margin-top: 2.5rem;
+		margin-bottom: 2.5rem;
+	}
+
+	&.dtx-heading--space-xl {
+		margin-top: 3rem;
+		margin-bottom: 3rem;
+	}
+
+	&.dtx-heading--sm {
+		font-size: 1.2rem;
+	}
+
+	&.dtx-heading--md {
+		font-size: 1.4rem;
+	}
+
+	&.dtx-heading--lg {
+		font-size: 1.6rem;
+	}
+
+	&.dtx-heading--xl {
+		font-size: 2rem;
+	}
+
+	&.dtx-heading--xxl {
+		font-size: 3rem;
+	}
+
+	&.dtx-heading--medium{
+		font-weight: 600;
+	}
+	&.dtx-heading--bold{
+		font-weight: 700;
+	}
+	&.dtx-heading--bolder{
+		font-weight: 900;
+	}
+	&.dtx-heading--thin{
+		font-weight: 300;
+	}
+
+	&.dtx-heading--no-top-margin{
+		margin-top: 0;
+	}
+	&.dtx-heading--no-bottok-margin{
+		margin-bottom: 0;
+	}
+}

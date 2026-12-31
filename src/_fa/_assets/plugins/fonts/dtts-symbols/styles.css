@@ -1,0 +1,119 @@
+@charset "UTF-8";
+
+@font-face {
+  font-family: 'dtts-symbols';
+  src:  url('fonts/dtts-symbols.eot?ty19ai');
+  src:  url('fonts/dtts-symbols.eot?ty19ai#iefix') format('embedded-opentype'),
+    url('fonts/dtts-symbols.ttf?ty19ai') format('truetype'),
+    url('fonts/dtts-symbols.woff?ty19ai') format('woff'),
+    url('fonts/dtts-symbols.svg?ty19ai#dtts-symbols') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+[data-icon]:before {
+  font-family: "dtts-symbols" !important;
+  content: attr(data-icon);
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+  speak: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[class^="icon-"]:before,
+[class*=" icon-"]:before {
+  font-family: "dtts-symbols" !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+  speak: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-trade:before {
+  content: "\e900";
+}
+.icon-buy:before {
+  content: "\42";
+}
+.icon-delete-over:before {
+  content: "\43";
+}
+.icon-delete:before {
+  content: "\44";
+}
+.icon-batch-delete:before {
+  content: "\45";
+}
+.icon-security:before {
+  content: "\46";
+}
+.icon-person:before {
+  content: "\50";
+}
+.icon-sell:before {
+  content: "\53";
+}
+.icon-trend:before {
+  content: "\54";
+}
+.icon-message:before {
+  content: "\61";
+}
+.icon-done:before {
+  content: "\62";
+}
+.icon-tik:before {
+  content: "\63";
+}
+.icon-message-seen:before {
+  content: "\64";
+}
+.icon-message-unseen:before {
+  content: "\65";
+}
+.icon-message-1:before {
+  content: "\66";
+}
+.icon-message-2:before {
+  content: "\67";
+}
+.icon-portfolio:before {
+  content: "\68";
+}
+.icon-tik-1:before {
+  content: "\69";
+}
+.icon-circle:before {
+  content: "\6a";
+}
+.icon-circle-tik:before {
+  content: "\6b";
+}
+.icon-circle-tik-1:before {
+  content: "\6c";
+}
+.icon-circle-1:before {
+  content: "\6d";
+}
+.icon-angle-right:before {
+  content: "\6e";
+}
+.icon-property:before {
+  content: "\6f";
+}
+.icon-codal:before {
+  content: "\e901";
+}
+.icon-tsetmc:before {
+  content: "\e902";
+}

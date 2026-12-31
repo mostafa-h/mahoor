@@ -1,0 +1,105 @@
+//
+// Header Menu
+//
+
+
+
+
+// Desktop Mode
+@include dtx-menu-hor-build-layout(dtx-get($dtx-header-config, menu, desktop));
+
+// Tablet & Mobile Mode
+@include dtx-menu-ver-build-layout(dtx-get($dtx-header-config, menu, tablet-and-mobile));
+//@include dtx-menu-ver-build-skin(dtx-get($dtx-header-config, menu, tablet-and-mobile), default);
+
+// Header Menu Mobile Offcanvas
+@include dtx-offcanvas-build(dtx-header-menu-wrapper, tablet-and-mobile, dtx-get($dtx-header-config, menu, offcanvas-mobile));
+
+@include dtx-desktop {
+	.dtx-header-menu-wrapper {
+		body:not(.dtx-aside--enabled) & {
+			display: flex;
+			flex-direction: row;
+			align-items: stretch;
+
+			.dtx-header-logo {
+				padding: 0 dtx-get($dtx-page-padding, desktop);
+				display: flex;
+				align-items: center;
+				margin-right: 25px;
+			}
+		}
+	}
+
+	.dtx-header-menu {
+		.dtx-menu__nav {
+			> .dtx-menu__item {
+				&:first-child {
+					padding-left: 0;
+				}
+
+				> .dtx-menu__submenu {
+					border-top-left-radius: 0;
+					border-top-right-radius: 0;
+				}
+			}
+		}
+
+		// Layouts
+		&.dtx-header-menu--layout-default {
+			.dtx-menu__nav {
+				> .dtx-menu__item {
+					> .dtx-menu__link {
+						padding: 0.65rem 1.1rem;
+
+						@include dtx-not-rounded {
+							border-radius: 0 !important;
+						}
+					}
+				}
+			}
+		}
+
+		&.dtx-header-menu--layout-tab {
+			.dtx-menu__nav {
+				> .dtx-menu__item {
+					margin: 0 1rem;
+					align-items: stretch;
+
+					> .dtx-menu__link {
+						align-items: stretch;
+						background-color: transparent !important;
+						padding: 0 !important;
+						border-bottom: 1px solid transparent;
+						margin-bottom: -1px;
+
+						@include dtx-rounded {
+							border-radius: 0 !important;
+						}
+					}
+
+					&:first-child {
+						margin-left: 0 !important;
+					}
+
+					&.dtx-menu__item--here,
+					&.dtx-menu__item--active {
+						> .dtx-menu__link {
+							background-color: transparent !important;
+							border-bottom: 1px solid dtx-brand-color() !important;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+@include dtx-tablet-and-mobile {
+	.dtx-header-menu-wrapper {
+
+		.dtx-header-logo {
+			display: none;
+		}
+	}
+}

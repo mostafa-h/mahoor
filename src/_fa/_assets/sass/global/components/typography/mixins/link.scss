@@ -1,0 +1,50 @@
+//
+// Link Mixins
+// 
+
+
+
+@mixin dtx-link-color($default, $hover) {
+   	color: $default;
+
+    &:hover {
+    	color: $hover;
+
+    	&:after {
+    		border-bottom: 1px solid $hover; 
+    		opacity: 0.3;
+    	} 
+    }    
+}
+
+@mixin dtx-bg-linear($deg, $color1, $color2) {
+	background-image: linear-gradient($deg, $color1, $color2);
+}
+
+
+$sidebar-background1: #ffbe4d;
+$sidebar-background2: #b39500;
+
+$broker: '@BROKER_NAME';
+//$broker: 'pasargad';
+
+@if $broker == 'pasargad' {
+
+	$sidebar-background1: #ffbe4d;
+	$sidebar-background2: #b39500;
+	$body-background: #ffc57b;
+
+} @else if $broker == 'aftab' {
+
+	$sidebar-background1: #004cac;
+	$sidebar-background2: #004cac;
+	$body-background: rgba(24, 181, 61, 0.45);
+
+} @else if $broker == 'sepehr' {
+
+	$sidebar-background1: #ffbe4d;
+	$sidebar-background2: #b39500;
+	$body-background: rgba(24, 181, 61, 0.45);
+
+}
+

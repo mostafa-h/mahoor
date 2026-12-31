@@ -1,0 +1,60 @@
+@import "../../../sass/variables";
+
+.numeric-input {
+
+  width: 100%;
+
+  input.form-control[type=text] {
+    padding: 0 5px 0 40px !important;
+  }
+
+  .numeric-input-spinner {
+
+    position: absolute;
+    left: 7px;
+    top: 0;
+
+    display: flex;
+    flex-flow: column;
+    flex-wrap: wrap;
+    height: 100%;
+    padding: 0px 0 6px;
+
+    color: $order-form-advanced-section-numeric-input-spinner;
+
+    .btn {
+
+      height: 50%;
+
+      i {
+        display: block;
+      }
+
+    }
+
+  }
+
+  .clear-input-btn {
+
+    border: none;
+    padding: 0;
+    position: absolute;
+    left: 31px !important;
+    top: 0;
+    margin: 0;
+
+    font-weight: normal;
+    line-height: 26px;
+    font-size: 13px;
+
+    &.disabled {
+      color: $placeholder-gray;
+    }
+
+    &:active {
+      color: $pasargad-dark-orange;
+    }
+
+  }
+
+}

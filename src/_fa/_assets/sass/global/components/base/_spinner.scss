@@ -1,0 +1,97 @@
+//
+// Spinner
+//
+
+
+
+
+// Config
+$dtx-spinner-config: (
+	size: (
+		sm: 16px,
+		md: 20px,
+		lg: 24px
+	)
+);
+
+// Spinner Default
+.dtx-spinner {
+	position: relative;
+
+	&:before {
+        content: '';
+        box-sizing: border-box;
+        position: absolute;
+        top: 50%;
+        left: 0;  		
+        border-radius: 50%;
+    }
+
+  	// Sizes  	
+  	&.dtx-spinner--sm {
+  		@include dtx-spinner-size(sm);
+  	}
+  	
+  	@include dtx-spinner-size(md);
+  	
+  	&.dtx-spinner--lg {
+  		@include dtx-spinner-size(lg);
+  	}
+
+  	// Default Style
+  	&:before {
+        animation: dtx-spinner .5s linear infinite;
+    }
+
+  	// State Colors 
+    @each $name, $color in $dtx-state-colors {
+        &.dtx-spinner--#{$name} {
+            &:before {
+                border: 2px solid dtx-get($color, base);
+                border-right: 2px solid transparent;
+            }
+        }
+    }
+
+    // Input mode
+    &.dtx-spinner--input {
+        &.dtx-spinner--right {
+            &:before {
+                left: auto;
+                right: $input-btn-padding-x;
+            }
+        }
+
+        &.dtx-spinner--left {
+            &:before {
+                right: auto;
+                left: $input-btn-padding-x;
+            }
+        }
+    }
+
+    // Spinner Default
+    &.dtx-spinner--v2 {
+      	// Default Style
+      	&:before {
+           animation: dtx-spinner .5s linear infinite;
+       }
+
+      	// State Colors 
+        @each $name, $color in $dtx-state-colors {
+            &.dtx-spinner--#{$name} {
+                &:before {
+                    border: 2px solid lighten(dtx-get($color, base), 30%);
+                    border-top-color: darken(dtx-get($color, base), 3%);
+                }
+            }
+        }
+    }
+}
+
+// Animations
+@keyframes dtx-spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}

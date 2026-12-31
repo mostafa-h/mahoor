@@ -1,0 +1,74 @@
+//
+//  Bootstrap Timepicker
+//
+
+
+
+
+// Base
+@mixin dtx-bootstrap-timepicker-base() {
+    .bootstrap-timepicker-widget {
+        left: auto;
+        width: 175px;
+
+        @include dtx-not-rounded {
+            border-radius: 0;
+        }
+
+        .bootstrap-timepicker-hour,
+        .bootstrap-timepicker-minute,
+        .bootstrap-timepicker-meridian,
+        .bootstrap-timepicker-second {
+            @include dtx-input-reset();
+        }
+
+        table td {
+        
+            @include dtx-not-rounded {
+                border-radius: 0 !important;
+            }
+
+            > a {
+                border: 0;   	
+
+                @include dtx-not-rounded {
+                    border-radius: 0 !important;
+                }			
+
+                i {
+                    font-size: 1.1rem;
+                }
+            }
+        }
+    }
+}
+
+// Component Skin
+@mixin dtx-bootstrap-timepicker-skin() {
+    .bootstrap-timepicker-widget {
+        .bootstrap-timepicker-hour,
+        .bootstrap-timepicker-minute,
+        .bootstrap-timepicker-meridian,
+        .bootstrap-timepicker-second {
+            color: dtx-base-color(label, 3);
+        }
+
+        table td > a {
+            .la {
+                font-size: 1.2rem;
+                color: dtx-base-color(label, 2);
+            }
+
+            &:hover {
+                background: dtx-base-color(grey, 1);
+            }              
+        }
+    }
+}
+
+
+// Base
+@include dtx-bootstrap-timepicker-base();
+
+// Skin
+@include dtx-bootstrap-timepicker-skin();

@@ -1,0 +1,42 @@
+//
+// Container
+//
+
+
+
+// Base
+.dtx-container {
+
+    display: flex;
+    flex: 1;
+    flex-grow: 1 !important;
+
+    &,
+    &.dtx-container--fluid {
+        width: 100%;
+        margin: 0;
+    }
+
+    &.dtx-container--fit {
+        padding: 0 !important;
+    }
+
+    &.dtx-container--fit-left {
+        padding-left: 0 !important;
+    }
+
+    &.dtx-container--fit-right {
+        padding-right: 0 !important;
+    }
+}
+@media (min-width: #{$dtx-page-container-width + (2 * dtx-get($dtx-page-padding, desktop)) - 1px}) {
+    .dtx-container {
+        width: $dtx-page-container-width;
+        margin: 0 auto;
+
+        &.dtx-container--fluid {
+            width: 100%;
+            margin: 0;
+        }
+    }
+}

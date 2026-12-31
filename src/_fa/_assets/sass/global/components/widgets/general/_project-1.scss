@@ -1,0 +1,328 @@
+//
+// Project 1
+//
+
+
+
+.dtx-widget.dtx-widget--project-1 {
+    display: flex;     
+    flex-direction: column;
+    height: calc(100% + 20px);     
+
+    .dtx-widget__head {
+        display: flex;     
+        justify-content: space-between;  
+        flex-wrap: wrap;  
+        padding: dtx-get($dtx-portlet, space, desktop);
+
+        .dtx-widget__label {
+            display: flex; 
+
+            .dtx-widget__media {
+                .dtx-media {
+                    .dtx-widget__icon {
+                        max-width: 62px;
+                        height: 62px;
+                        margin-top: -0.5rem;
+                        margin-left: -0.5rem;                                                        
+                    }                 
+                    
+                    img {
+                        width: 65px;
+                    }
+                }
+    
+                &.dtx-widget__media--m {
+                    margin-top: 1.5px;
+                }
+            }
+    
+            .dtx-widget__info {
+                padding: 0.25rem 0 0 1rem;                
+    
+                .dtx-widget__title {
+                    font-size: 1.3rem;
+                    color: dtx-base-color(label, 4);
+                    font-weight: 600;
+    
+                    &:hover {
+                        color: dtx-brand-color();
+                        transition: color 0.3s ease;
+                    }
+                }
+    
+                .dtx-widget__desc {
+                    padding-top: 0.4rem;
+                    color: dtx-base-color(label, 3);
+                    font-weight: 500;
+                    display: block;
+                }
+            }
+        }
+        
+        .dtx-widget__toolbar {
+            display: flex;
+            align-items: flex-start;
+        }
+    }
+
+    .dtx-widget__body {
+        padding: dtx-get($dtx-portlet, space, desktop);
+        height: 100%;
+        padding-top: 0 !important;
+
+        .dtx-widget__stats {
+            display: flex;   
+            flex-wrap: wrap;
+
+            .dtx-widget__item {
+                padding-top: 1rem;   
+
+                .dtx-widget__date {
+                    color: dtx-base-color(label, 3);
+                    font-weight: 500;
+                    padding-bottom: 1rem;
+                    display: block;
+                }             
+
+                .dtx-widget__subtitel {
+                    color: dtx-base-color(label, 3);
+                    font-weight: 500;
+                    display: block;
+                }
+
+                .dtx-widget__progress {
+                    width: 100%;
+                    margin: 1.4rem 0 0.5rem 0;                 
+
+                    .dtx-widget__stat {
+                        padding-left: 0.7rem;
+                        color: dtx-base-color(label, 4);
+                        font-weight: 600;
+                    }
+                } 
+                
+                &:not(:first-child):not(:last-child) {
+                    margin: 0 2.2rem
+                }
+
+                &:last-child {
+                    padding-left: 1rem;
+                }
+            }             
+        }
+
+        .dtx-widget__container {
+            display: flex; 
+            align-items: center;
+            margin: 2.7rem 0 1.2rem 0;
+
+            .dtx-widget__subtitel {
+                color: dtx-base-color(label, 3);
+                font-weight: 500;                
+            }
+
+            .dtx-widget__progress {
+                width: 100%;
+                margin: 0 1rem;                            
+
+                .dtx-widget__stat {
+                    padding-left: 0.7rem;
+                    color: dtx-base-color(label, 4);
+                    font-weight: 600;
+                }
+            } 
+        }
+
+        .dtx-widget__text {
+            color: dtx-base-color(label, 3);
+            font-weight: 500;
+            margin-top: 2.7rem;            
+            display: block;
+        }
+
+        .dtx-widget__content {
+            padding: 1rem 0 1.3rem 0;
+            display: flex;   
+            flex-wrap: wrap;  
+            //align-items: center;
+
+            .dtx-widget__details {
+                margin-right: 3.7rem;
+                padding-top: 1rem;
+                display: flex;
+                flex-direction: column;
+
+                .dtx-widget__subtitle {
+                    color: dtx-base-color(label, 3);
+                    font-weight: 600;
+                    padding-bottom: 1.1rem;                                      
+                }
+
+                .dtx-widget__value {
+                    color: dtx-base-color(label, 4);
+                    font-weight: 600;
+                    font-size: 1.2rem;
+
+                    span {
+                        color: dtx-base-color(label, 2);
+                    }
+                }
+
+                .dtx-badge {
+                    margin: 0.3rem 0 0 7px;
+                }
+
+                &:last-child {
+                    margin-right: 0;
+
+                    .dtx-widget__subtitle {
+                        margin-top: 0rem;                   
+                    }
+                }
+
+                .dtx-media-group {
+                    margin-top: -0.5rem
+                }
+            }
+        }
+    }
+
+    .dtx-widget__footer {
+        border-top: 1px solid dtx-base-color(grey, 2);
+        width: 100%;
+
+        .dtx-widget__wrapper {
+            padding: dtx-get($dtx-portlet, space, desktop);
+            display: flex;
+            justify-content: space-between;  
+            flex-wrap: wrap;
+            align-items: center;
+
+            .dtx-widget__section {
+                display: flex;
+                align-items: center;
+
+                .dtx-widget__blog {
+                    display: flex;
+                    align-items: center;
+
+                    i {
+                        font-size: 1.3rem;
+                        color: #d2d8e8;
+                    }
+
+                    .dtx-widget__value {
+                        font-weight: 700;  
+                        padding-left: 0.6rem;
+                                      
+                    }
+
+                    &:last-child {
+                        padding-left: 1.7rem;
+                    }
+                }
+            }             
+        }            
+    }
+}
+
+
+@include dtx-tablet-and-mobile {
+    .dtx-widget.dtx-widget--project-1 {
+        .dtx-widget__head {
+            padding-bottom: 1rem;
+            padding: dtx-get($dtx-portlet, space, mobile);
+            
+            .dtx-widget__media {
+                .dtx-media {
+                    @include dtx-media-size(50px, 1.2rem);
+                    
+                    img {
+                        width: 50px;
+                    }
+
+                    &.dtx-media--md {
+                        @include dtx-media-size(45px, 1rem);
+                        
+                        img {
+                            width: 47px;
+                        }
+                    }
+
+                    .dtx-widget__icon {
+                        margin-top: -0.7rem;   
+                        width: 62px;                                                                                                
+                    }     
+                }
+
+                &.dtx-widget__media--m {
+                    margin-top: 1px;                
+                }
+            }
+
+            .dtx-widget__info {
+                padding: 0.2rem 0 0 1rem;             
+            }
+        }
+
+        .dtx-widget__body {
+            padding: dtx-get($dtx-portlet, space, mobile);
+            
+            .dtx-widget__stats {
+                .dtx-widget__item {
+                    &:not(:first-child):not(:last-child) {
+                        margin: 0 1.5rem
+                    } 
+                    
+                    &:last-child {
+                        padding-left: 0;
+                    }
+                }             
+            }
+
+            .dtx-widget__text {
+                margin-top: 1.5rem;
+                margin-bottom: 1rem;          
+            }
+
+            .dtx-widget__content {
+                padding: 0.5rem 0 1rem 0;                
+
+                .dtx-widget__details {
+                    margin-right: 1.2rem;                
+
+                    &:last-child {
+                        margin-right: 0;  
+                        
+                        .dtx-widget__subtitle {
+                            margin-top: 0rem;                   
+                        }
+                    }
+                }
+            }
+        }
+
+        .dtx-widget__footer {
+            .dtx-widget__wrapper  {
+                padding: dtx-get($dtx-portlet, space, mobile);
+
+                .dtx-widget__section {
+                    padding-right: 1rem;
+                    
+                    .dtx-widget__blog {
+                        .dtx-widget__value {
+                            padding-left: 0.4rem;                  
+                        }
+
+                        &:last-child {
+                            padding-left: 1.2rem;
+                        }
+                    }
+                }               
+            }                
+        }
+    }    
+}
+
+ 

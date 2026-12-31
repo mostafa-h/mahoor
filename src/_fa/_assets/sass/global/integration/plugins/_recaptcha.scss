@@ -1,0 +1,55 @@
+//
+// Recaptcha
+//
+
+
+
+
+// Base
+@mixin dtx-recaptcha-base() {
+    .recaptcha {
+        padding: 15px;
+        
+        @include dtx-rounded {
+            border-radius: $dtx-border-radius;
+        }
+
+        .recaptcha-img {
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            .btn {
+                i {
+                    padding-right: 0;
+                }
+            }
+            
+            .form-control {
+                @include dtx-rounded {
+                    border-top-left-radius: $dtx-border-radius !important;
+                    border-bottom-left-radius: $dtx-border-radius !important;
+                }
+            }
+        }
+    }
+}
+
+// Component Skin
+@mixin dtx-recaptcha-skin() {
+    .recaptcha {
+        border: 1px solid dtx-base-color(grey, 2);
+
+        .recaptcha_only_if_incorrect_sol {
+            color: dtx-state-color(danger, base);
+        }
+    }
+}
+
+// Generate Component ====//
+
+// Component Base
+@include dtx-recaptcha-base();
+
+// Component Skin - Light
+@include dtx-recaptcha-skin();

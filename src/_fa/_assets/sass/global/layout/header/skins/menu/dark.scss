@@ -1,0 +1,29 @@
+//
+// Header Menu Dark Skin
+//
+
+
+
+// Include global config
+@import "../../../../../config";
+
+// Include layout config
+@import "../../../config";
+
+// Include header config
+@import "../../config";
+
+// Build Desktop Header Menu Skin
+@include dtx-menu-hor-build-skin(dtx-get($dtx-header-config, menu, desktop), dark);
+
+// Build Mobile Header Menu Skin
+@include dtx-menu-ver-build-skin(dtx-get($dtx-header-config, menu, tablet-and-mobile), dark);
+
+@include dtx-tablet-and-mobile {
+	.dtx-header-menu-wrapper {
+        background-color: dtx-get($dtx-layout-skins, dark);
+
+    	// Scrollbar
+    	@include dtx-perfect-scrollbar-skin(#637099);
+	}
+}

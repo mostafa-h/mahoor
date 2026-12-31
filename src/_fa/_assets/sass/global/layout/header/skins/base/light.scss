@@ -1,0 +1,207 @@
+//
+// Header Light Skin
+//
+
+
+
+
+// Include global config
+@import "../../../../../config";
+
+// Include layout config
+@import "../../../config";
+
+// Font settings
+$dtx-header-item-icon-color: #c8cad5;
+$dtx-header-item-hover-bg: rgba(#4d5995, 0.06);
+
+// Desktop mode
+@include dtx-desktop {
+	.dtx-header {
+		background-color: dtx-get($dtx-layout-skins, light);
+		border-bottom: 0px solid #eff0f6;
+
+		// Minimize
+		.dtx-header--fixed:not(.dtx-subheader--fixed) & {
+			border-bottom: 0;
+			box-shadow: 0px 0px 40px 0px rgba(82,63,105,0.1);
+		}
+
+		// Menu
+		.dtx-header-menu {
+			.dtx-menu__nav {
+				> .dtx-menu__item {
+					> .dtx-menu__link {
+						@include dtx-rounded {
+							border-radius: $dtx-border-radius;
+						}
+
+						.dtx-menu__link-text {
+							color: #6c7293;
+							font-weight: 500;
+						}
+
+						.dtx-menu__hor-arrow {
+							color: #c8cde8;
+						}
+
+						.dtx-menu__hor-icon {
+							color: #c8cde8;
+						}
+					}
+
+					&.dtx-menu__item--here,
+					&.dtx-menu__item--active,
+					&:hover {
+						> .dtx-menu__link {
+							background-color: $dtx-header-item-hover-bg;
+
+							.dtx-menu__link-text {
+								color: dtx-brand-color();
+							}
+
+							.dtx-menu__hor-arrow {
+								color: dtx-brand-color();
+							}
+
+							.dtx-menu__hor-icon {
+								color: dtx-brand-color();
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// General mode
+.dtx-header {
+	.dtx-header__topbar {
+		.dtx-aside-secondary--enabled & {
+			padding-right: 0;
+		}
+
+		.dtx-header__topbar-item {
+			.dtx-header__topbar-icon {
+				i {
+					@include dtx-transition();
+					color: $dtx-header-item-icon-color;
+				}
+
+				svg {
+					g {
+						[fill] {
+							fill: dtx-brand-color();
+						}
+					}
+				}
+			}
+
+			// User profile
+			&.dtx-header__topbar-item--user {
+				.dtx-header__topbar-user {
+					.dtx-header__topbar-welcome {
+						@include dtx-transition();
+						color: #959cb6;
+					}
+
+					.dtx-header__topbar-username {
+						@include dtx-transition();
+						color: #6c7293;
+					}
+
+					.dtx-badge.dtx-badge--username {
+						height: 35px;
+						width: 35px;
+						font-size: 1.4rem;
+						font-weight: 600;
+					}
+				}
+			}
+
+			// Quick panel
+			&.dtx-header__topbar-item--quick-panel {
+				.dtx-header__topbar-icon {
+					i {
+						color: $dtx-header-item-icon-color;
+					}
+				}
+			}
+
+			&:hover,
+			&.show {
+				.dtx-header__topbar-icon {
+					@include dtx-transition();
+					background-color: $dtx-header-item-hover-bg;
+
+					i {
+						@include dtx-transition();
+						color: dtx-brand-color();
+					}
+				}
+
+				&.dtx-header__topbar-item--user {
+					.dtx-header__topbar-user {
+						@include dtx-transition();
+						background-color: $dtx-header-item-hover-bg;
+					}
+				}
+
+				&.dtx-header__topbar-item--quick-panel {
+					.dtx-aside-secondary--enabled & {
+						@include dtx-transition();
+						background-color: dtx-brand-color();
+
+						.dtx-header__topbar-icon {
+							@include dtx-transition();
+							background-color: transparent !important;
+
+							i {
+								@include dtx-transition();
+								color: dtx-brand-color(inverse);
+							}
+						}
+					}
+				}
+			}
+
+			// Search
+			&.dtx-header__topbar-item--search {
+				.dtx-input-icon {
+					.dtx-input-icon__icon {
+						i {
+							color: dtx-base-color(label, 2);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// Mobile mode
+@include dtx-tablet-and-mobile {
+	// Mobile header
+	.dtx-header-mobile {
+		box-shadow: 0px 0px 40px 0px rgba(82,63,105,0.1);
+	}
+
+	// Topbar
+	.dtx-header__topbar {
+		background-color: transparent;
+		box-shadow: none;
+	}
+
+	.dtx-header__topbar--mobile-on {
+		.dtx-header-mobile {
+			box-shadow: none;
+			border-bottom-color: transparent;
+		}
+
+		.dtx-header__topbar {
+			box-shadow: 0px 0px 40px 0px rgba(82,63,105,0.1);
+			border-top: 1px solid dtx-base-color(grey, 2);
+		}
+	}
+}

@@ -1,0 +1,986 @@
+//
+// Horizontal Menu Mixins
+//
+
+
+
+
+// Helpers
+@mixin dtx-menu-hor-item-base($item) {
+	// item
+	@include dtx-attr(margin, dtx-get($item, self, margin));
+	@include dtx-attr(padding, dtx-get($item, self, padding));
+
+	// link
+	> .dtx-menu__link {
+		transition: all 0.3s ease;
+		cursor: pointer;
+		@include dtx-attr(padding, dtx-get($item, link, self, padding));
+		@include dtx-attr(margin, dtx-get($item, link, self, margin));
+
+		&:hover {
+			transition: all 0.3s ease;
+		}
+
+		// link icon
+		.dtx-menu__link-icon {
+			font-size: dtx-get($item, link, icon, font-size);
+			width: dtx-get($item, link, icon, width);
+			padding: dtx-get($item, link, icon, padding);
+			line-height: 0;
+
+			// duo-tone svg icon
+			svg {
+				@include dtx-attr(height, dtx-get($item, link, icon, svg-width));
+				@include dtx-attr(width, dtx-get($item, link, icon, svg-width));
+				margin-left: -2px;
+			}
+		}	
+
+		// link bullet
+		.dtx-menu__link-bullet {
+			width: dtx-get($item, link, bullet, self, width);
+
+			@if dtx-has($item, link, bullet, padding) {
+				padding: dtx-get($item, link, bullet, padding);
+			}
+
+			> span {
+				vertical-align: middle;
+				display: inline-block;
+			}
+
+			&.dtx-menu__link-bullet--dot {
+				> span {
+					width: dtx-get($item, link, bullet, dot, size);
+					height: dtx-get($item, link, bullet, dot, size);
+					border-radius: 100%;
+				}
+			}
+
+			&.dtx-menu__link-bullet--line {
+				> span {
+					width: dtx-get($item, link, bullet, line, width);
+					height: dtx-get($item, link, bullet, line, height);
+				}
+			}
+		}
+
+		// link text
+		.dtx-menu__link-text {
+			font-weight: dtx-get($item, link, text, font-weight);
+			font-size: dtx-get($item, link, text, font-size);
+			text-transform: dtx-get($item, link, text, font-transform);
+
+			@if dtx-has($item, link, text, padding) {
+				padding: dtx-get($item, link, text, padding);
+			}
+		}
+
+		// link badge
+		.dtx-menu__link-badge {
+			padding: dtx-get($item, link, badge, padding);
+			justify-content: dtx-get($item, link, badge, align);
+		}
+
+		// link arrow icon
+		.dtx-menu__hor-arrow {
+			font-size: dtx-get($item, link, arrow, font-size);
+			width: dtx-get($item, link, arrow, width);
+			justify-content: flex-end;
+
+			@if dtx-has($item, link, arrow, padding) {
+				padding: dtx-get($item, link, arrow, padding);
+			}
+		}
+
+		// link border radius
+		@include dtx-rounded {
+			@include dtx-attr(border-radius, dtx-get($item, link, self, border-radius));
+		}
+
+		// menu root level "here" arrow
+		.dtx-menu__item-here {
+			display: none;
+		}
+	}
+}
+
+@mixin dtx-menu-hor-item-skin($item) {
+	// link
+	> .dtx-menu__link {
+		background-color: dtx-get($item, link, self, bg-color, default);
+
+		// link icon
+		.dtx-menu__link-icon {
+			color: dtx-get($item, link, icon, font-color, default);
+
+			// Due-tone icon
+			svg {
+				@include dtx-svg-icon-color(dtx-get($item, link, icon, font-color, default));
+			}
+		}	
+
+		// link bullet
+		.dtx-menu__link-bullet {
+			&.dtx-menu__link-bullet--dot {
+				> span {
+					background-color: dtx-get($item, link, bullet, dot, bg-color, default);
+				}
+			}
+
+			&.dtx-menu__link-bullet--line {
+				> span {
+					background-color: dtx-get($item, link, bullet, line, bg-color, default);
+				}
+			}
+		}
+
+		// link text
+		.dtx-menu__link-text {
+			color: dtx-get($item, link, text, font-color, default);
+
+			@if dtx-has($item, link, text, font-weight) {
+				font-weight: dtx-get($item, link, text, font-weight);
+			}
+		}
+
+		// link arrow icon
+		.dtx-menu__hor-arrow {
+			color: dtx-get($item, link, arrow, font-color, default);
+		}
+	}
+
+	// active state
+	&.dtx-menu__item--active {
+		> .dtx-menu__link {
+			// link bg color
+			background-color: dtx-get($item, link, self, bg-color, active);
+
+			// link icon
+			.dtx-menu__link-icon {
+				color: dtx-get($item, link, icon, font-color, active);
+
+				// Due-tone icon
+				svg {
+					@include dtx-svg-icon-color(dtx-get($item, link, icon, font-color, active));
+				}
+			}	
+
+			// link bullet
+			.dtx-menu__link-bullet {
+				&.dtx-menu__link-bullet--dot {
+					> span {
+						background-color: dtx-get($item, link, bullet, dot, bg-color, active);
+					}
+				}
+
+				&.dtx-menu__link-bullet--line {
+					> span {
+						background-color: dtx-get($item, link, bullet, line, bg-color, active);
+					}
+				}
+			}
+
+			.dtx-menu__link-text {
+				color: dtx-get($item, link, text, font-color, active);
+			}
+
+			// link arrow icon
+			> .dtx-menu__hor-arrow {
+				color: dtx-get($item, link, arrow, font-color, active);
+			}
+		}
+	}
+
+	// here state
+	&.dtx-menu__item--here {
+		> .dtx-menu__link {
+			// link bg color
+			background-color: dtx-get($item, link, self, bg-color, here);
+
+			// link icon
+			.dtx-menu__link-icon {
+				color: dtx-get($item, link, icon, font-color, here);
+
+				// Due-tone icon
+				svg {
+					@include dtx-svg-icon-color(dtx-get($item, link, icon, font-color, here));
+				}
+			}	
+
+			// link bullet
+			.dtx-menu__link-bullet {
+				&.dtx-menu__link-bullet--dot {
+					> span {
+						background-color: dtx-get($item, link, bullet, dot, bg-color, here);
+					}
+				}
+
+				&.dtx-menu__link-bullet--line {
+					> span {
+						background-color: dtx-get($item, link, bullet, line, bg-color, here);
+					}
+				}
+			}
+
+			.dtx-menu__link-text {
+				color: dtx-get($item, link, text, font-color, here);
+			}
+
+			// link arrow icon
+			> .dtx-menu__hor-arrow {
+				color: dtx-get($item, link, arrow, font-color, here);
+			}
+		}
+	}
+
+	// hover state
+	&:hover:not(.dtx-menu__item--here):not(.dtx-menu__item--active),
+	&.dtx-menu__item--hover:not(.dtx-menu__item--here):not(.dtx-menu__item--active) {
+		> .dtx-menu__link {
+			// link bg color
+			background-color: dtx-get($item, link, self, bg-color, hover);
+			
+			// link icon
+			.dtx-menu__link-icon {
+				color: dtx-get($item, link, icon, font-color, hover);
+
+				// Due-tone icon
+				svg {
+					@include dtx-svg-icon-color(dtx-get($item, link, icon, font-color, hover));
+				}
+			}	
+
+			// link bullet
+			.dtx-menu__link-bullet {
+				&.dtx-menu__link-bullet--dot {
+					> span {
+						background-color: dtx-get($item, link, bullet, dot, bg-color, hover);
+					}
+				}
+
+				&.dtx-menu__link-bullet--line {
+					> span {
+						background-color: dtx-get($item, link, bullet, line, bg-color, hover);
+					}
+				}
+			}
+
+			// link text
+			.dtx-menu__link-text {
+				color: dtx-get($item, link, text, font-color, hover);
+			}
+
+			// link arrow icon
+			> .dtx-menu__hor-arrow {
+				color: dtx-get($item, link, arrow, font-color, hover);
+			}
+		}
+	}	
+}
+
+@mixin dtx-menu-hor-item-heading-base($item) {
+	// heading
+	padding: dtx-get($item, self, padding);
+
+	// text
+	> .dtx-menu__link-text {
+		font-weight: dtx-get($item, caption, text, font-weight);
+		font-size: dtx-get($item, caption, text, font-size);
+		text-transform: dtx-get($item, caption, text, font-transform);
+	}
+
+	// icon
+	> .dtx-menu__link-icon {
+		font-size: dtx-get($item, caption, icon, font-size);
+		flex: 0 0 dtx-get($item, caption, icon, width);
+		justify-content: dtx-get($item, caption, icon, align);
+		padding: dtx-get($item, caption, icon, padding);
+	}	
+
+	// badge
+	.dtx-menu__link-badge {
+		padding: dtx-get($item, caption, badge, padding);
+		text-align: dtx-get($item, caption, badge, align);
+	}
+}
+
+@mixin dtx-menu-hor-item-heading-skin($item) {
+	// text
+	> .dtx-menu__link-text {
+		color: dtx-get($item, caption, text, font-color);
+	}
+
+	// icon
+	> .dtx-menu__link-icon {
+		color: dtx-get($item, caption, icon, font-color);
+	}
+}
+
+@mixin dtx-menu-hor-submenu-width($config) {
+	@include dtx-media-range(lg, xl) {
+		.#{dtx-get($config, base, class)} {
+			.dtx-menu__nav {
+				// menu root item
+				> .dtx-menu__item {
+					// general submenu
+					.dtx-menu__submenu {
+						&.dtx-menu__submenu--full,
+						&.dtx-menu__submenu--fixed,
+						&.dtx-menu__submenu--auto,
+						&.dtx-menu__submenu--auto.dtx-menu__submenu--mimimal-desktop-wide,
+						&.dtx-menu__submenu--fixed-xl,
+						&.dtx-menu__submenu--fixed-xxl {
+							margin: 0 auto;
+							width: auto;
+							left: 20px;
+							right: 20px;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// Responsive container widths
+	@each $breakpoint, $breakpoint-width in $dtx-media-breakpoints {
+	    @media (min-width: $breakpoint-width) {
+	    	.#{dtx-get($config, base, class)} {
+				.dtx-menu__nav {
+					// menu root item
+					> .dtx-menu__item {
+						// general submenu
+						.dtx-menu__submenu.dtx-menu__submenu--fixed-#{$breakpoint} {
+					        width: map-get($dtx-media-breakpoints, $breakpoint) - 60px;
+					    }
+					}
+				}
+			}
+	    }
+	}
+}
+
+@mixin dtx-menu-hor-base($config) {
+	.#{dtx-get($config, base, class)} {
+		display: flex;
+		align-items: stretch;
+		height: 100%;
+	    margin: dtx-get($config, build, layout, self, margin);
+    
+    	// general menu
+		.dtx-menu__nav {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: flex;
+			align-items: stretch;
+
+			// menu root item
+			> .dtx-menu__item {
+				// general link
+				.dtx-menu__link {
+					display: flex;
+					text-decoration: none;
+					position: relative;
+					vertical-align: middle;
+					align-items: stretch;
+					outline: none !important;
+					text-decoration: none;
+					cursor: pointer;  				
+					
+					.dtx-menu__link-text {
+						display: flex;
+						align-items: center;
+						flex-grow: 1;
+						padding: 0;
+					}
+
+					.dtx-menu__link-badge {
+						display: flex;
+						align-items: center;
+						line-height: 0;	
+						white-space: nowrap;				
+					}
+
+					// link icon
+					.dtx-menu__link-icon {
+						display: flex;
+						align-items: center;
+					}	
+
+					// sub menu link arrow icon
+					.dtx-menu__hor-arrow {
+						display: flex;
+						align-items: center;
+					}
+
+					// hide sidebar sub menu link arrow icon
+					.dtx-menu__ver-arrow {
+						display: none;
+					}
+
+					&:hover,
+					&:active,
+					&:focus {
+						text-decoration: none;
+					}
+				}
+
+				// primary link
+				> .dtx-menu__link {
+					> .dtx-menu__link-text {
+						width: auto;
+					}
+				}
+
+				// icon only menu item
+				&.dtx-menu__item--icon-only {
+					> .dtx-menu__link {
+						justify-content: center;
+
+						> .dtx-menu__link-icon {
+							justify-content: center;
+						}
+					}
+				}
+
+				// general submenu
+				.dtx-menu__submenu {
+					@include dtx-fix-animation-lags();
+					display: none;
+					z-index: dtx-get($config, build, layout, item, submenu, self, zindex);
+					position: absolute;
+					top: 100%;
+
+					@include dtx-rounded {
+						border-radius: dtx-get($config, build, layout, item, submenu, self, border-radius);
+					}
+					
+					@include dtx-attr(margin, dtx-get($config, build, layout, item, submenu, self, margin));
+					@include dtx-attr(padding, dtx-get($config, build, layout, item, submenu, self, padding, classic));
+
+					.dtx-menu__scroll {
+						position: relative;
+						overflow: hidden;
+						display: flex;
+						flex-direction: column; 
+						flex-grow: 1;
+					}
+
+					.dtx-menu__subnav {
+						list-style: none !important;
+						padding: 0;
+						margin: 0;
+					}
+
+					// classic submenu
+					& {
+						width: dtx-get($config, build, layout, item, submenu, self, width, classic);
+						margin: 0 auto;
+						left: auto;
+		    			right: auto;
+					}
+
+					// full width
+					&.dtx-menu__submenu--full {
+						margin: 0 auto;
+						width: auto;
+						left: dtx-get($config, build, layout, item, submenu, self, width, full, offset);
+						right: dtx-get($config, build, layout, item, submenu, self, width, full, offset);
+					}
+
+					// fixed width options
+					&.dtx-menu__submenu--fixed {
+						left: auto;
+						right: auto;
+						width: auto;
+					}		
+
+					// alignment right
+					&.dtx-menu__submenu--right {
+						right: 0;
+						left: auto;
+
+						&.dtx-menu__submenu--pull {
+							margin-right: -40px;
+						}
+					}
+
+					// alignment left
+					&.dtx-menu__submenu--left {
+						right: auto;
+						left: 0;
+
+						&.dtx-menu__submenu--pull {
+							margin-left: -40px;
+						}
+					}
+
+					// alignment center
+					&.dtx-menu__submenu--center {
+						margin: 0 auto;
+						left: 0;
+		    			right: 0;
+					}
+
+					// sub menu dropdown
+					> .dtx-menu__subnav {
+						> .dtx-menu__item.dtx-menu__item--submenu {
+							position: relative;
+							padding: 0;
+							margin: 0;
+
+							> .dtx-menu__submenu {
+								top:0;
+								display: none;
+								margin-top: 0;
+
+								&.dtx-menu__submenu--left {
+									right: 100%;
+									left: auto;
+								}
+
+								&.dtx-menu__submenu--right {
+									left: 100%;		
+									right: auto;			
+								}
+							}
+						}
+					}
+
+					// mega menu content
+					.dtx-menu__content {
+						display: flex;
+						list-style: none;
+						padding: 0;
+						margin: 0;
+
+						> .dtx-menu__item {
+							padding: 0;
+							margin: 0;
+							display: flex;
+							flex-direction: column;
+					    	flex-grow: 1;
+
+					    	&:last-child {
+					    		border-right: 0;
+					    	}
+						}
+					}			
+
+					// mega heading
+					.dtx-menu__heading {
+						display: flex;
+						align-items: center;
+						padding: 0;
+						margin: 0;
+						text-decoration: none;
+						position: relative;
+								
+						.dtx-menu__link-text {
+							display: flex;
+							align-items: center;
+							flex-grow: 1
+						}
+
+						.dtx-menu__link-badge {
+							display: flex;
+							align-items: center;
+							white-space: nowrap;				
+						}
+
+						// link icon
+						.dtx-menu__link-icon {
+							display: flex;
+							align-items: center;
+							font-size: 18px;
+							padding: 0 10px 0 0;
+						}	
+
+						// sub menu link arrow icon
+						.dtx-menu__hor-arrow {
+							display: flex;
+							align-items: center;
+							padding: 0 0 0 10px;
+						}
+
+						// hide sidebar sub menu link arrow icon
+						.dtx-menu__ver-arrow {
+							display: none;
+						}
+					}
+				}
+				
+				.dtx-menu__inner,
+				.dtx-menu__subnav {
+					list-style: none;
+					margin: 0;
+					padding: 0;
+			 
+					> .dtx-menu__item {
+						display: flex;
+						flex-grow: 1;
+						margin: 0; 
+						padding: 10px 20px;
+
+						.dtx-menu__link {
+							display: flex;
+							align-items: center;
+							flex-grow: 1;
+							text-decoration: none;
+							position: relative;
+
+							&:hover,
+							&:active,
+							&:focus {
+								outline: none;
+								text-decoration: none;
+							}							
+								
+							.dtx-menu__link-text {
+								display: flex;
+								align-items: center;
+								font-weight: dtx-get($config, build, layout, item, submenu, item, link, text, font-weight);
+								color: dtx-get($config, build, layout, item, submenu, item, link, text, font-color, default);
+								font-size: dtx-get($config, build, layout, item, submenu, item, link, text, font-size);
+								text-transform: dtx-get($config, build, layout, item, submenu, item, link, text, font-transform);
+							}
+
+							.dtx-menu__link-badge {
+								display: flex;
+								align-items: center;	
+								white-space: nowrap;				
+								padding: dtx-get($config, build, layout, item, submenu, item, link, badge, padding);
+								text-align: dtx-get($config, build, layout, item, submenu, item, link, badge, align);
+							}
+
+							// link icon
+							.dtx-menu__link-icon {
+								display: flex;
+								align-items: center;
+								flex: 0 0 dtx-get($config, build, layout, item, submenu, item, link, icon, width);
+								padding: dtx-get($config, build, layout, item, submenu, item, link, icon, padding);
+								color: dtx-get($config, build, layout, item, submenu, item, link, icon, font-color, default);
+								font-size: dtx-get($config, build, layout, item, submenu, item, link, icon, font-size);
+								text-align: dtx-get($config, build, layout, item, submenu, item, link, icon, align);
+							}	
+
+							// menu item link's icon part
+							.dtx-menu__link-bullet {
+								display: flex;
+								align-items: center;
+								line-height: 0;
+							}
+
+							// sub menu link arrow icon
+							.dtx-menu__hor-arrow {
+								display: flex;
+								align-items: center;
+								padding: dtx-get($config, build, layout, item, submenu, item, link, arrow, padding);
+							}
+
+							// hide sidebar sub menu link arrow icon
+							.dtx-menu__ver-arrow {
+								display: none;
+							}
+						}
+					}
+				}
+
+				.dtx-menu__inner {
+					padding: 0;
+				}	
+
+				// sub dropdown menu space
+				@if dtx-has($config, build, layout, item, submenu, self, space) {
+					.dtx-menu__submenu {
+						.dtx-menu__submenu {
+							margin-left: dtx-get($config, build, layout, item, submenu, self, space);
+
+							&.dtx-menu__submenu--left {
+								margin-right: dtx-get($config, build, layout, item, submenu, self, space);
+							}
+						}
+					}	
+				}							
+
+				// tabs integration
+				&.dtx-menu__item--submenu.dtx-menu__item--tabs > .dtx-menu__submenu > .dtx-menu__subnav > .dtx-menu__item.dtx-menu__item--submenu {
+					> .dtx-menu__submenu {
+						top:100%;
+
+						&.dtx-menu__submenu--left {
+							right: 100%;
+							left: 0;
+						}
+
+						&.dtx-menu__submenu--right {
+							left: 100%;		
+							right: 0;			
+						}
+					}
+				}
+			}	
+		}
+
+		// root menu
+		.dtx-menu__nav {
+			> .dtx-menu__item {
+				display: flex;
+				align-items: center;
+				padding: dtx-get($config, build, layout, item, self, padding);
+				
+				// used for classic submenus
+				&.dtx-menu__item--rel {
+					position: relative;			
+				}
+
+				@include dtx-menu-hor-item-base( dtx-get($config, build, layout, item) );
+
+				// submenu
+				.dtx-menu__submenu {
+					padding: dtx-get($config, build, layout, item, submenu, self, padding, megamenu);
+					@include dtx-rounded {
+						border-radius: dtx-get($config, build, layout, item, submenu, self, border-radius);
+					}
+
+					> .dtx-menu__subnav {
+						> .dtx-menu__item {
+							@include dtx-menu-hor-item-base(dtx-get($config, build, layout, item, submenu, item));
+						}
+
+						// mega submenu
+						.dtx-menu__content {
+							align-items: stretch;
+							// separator
+							> .dtx-menu__item {
+								flex-grow: 1;
+								flex-basis: 0;
+
+								&:last-child {
+									border-right:0 !important;  
+								}
+							}	
+
+							// heading
+							.dtx-menu__heading {
+								@include dtx-menu-hor-item-heading-base(dtx-get($config, build, layout, item, submenu, item, column, heading));
+							}
+
+							// mega menu 
+							.dtx-menu__inner {
+								padding: dtx-get($config, build, layout, item, submenu, item, column, self, padding);
+
+								> .dtx-menu__item {
+									@include dtx-menu-hor-item-base(dtx-get($config, build, layout, item, submenu, item));
+								}
+							}
+						}
+					}
+					
+					&.dtx-menu__submenu--classic {
+						padding: dtx-get($config, build, layout, item, submenu, self, padding, classic);
+						> .dtx-menu__subnav {
+							
+						}
+					}
+
+					// inline submenu
+					&.dtx-menu__submenu--inline {
+						display: flex;
+						flex: 0 0 auto;
+
+						> .dtx-menu__subnav {
+							> .dtx-menu__item {
+								display: flex;
+								padding: 5px 0;
+							}
+						}						
+					}					
+				}		
+			}
+
+			// general submenu hover effect
+			.dtx-menu__item {
+				// menu resize item
+				&.dtx-menu__item--resize {
+					display: none;
+				}
+
+				// menu item hover
+				&.dtx-menu__item--active-tab,
+				&.dtx-menu__item--hover {
+					.dtx-menu__submenu {
+						display: block;
+						animation: #{dtx-get($config, base, class)}-submenu-fade-in .3s ease 1, #{dtx-get($config, base, class)}-submenu-move-down .3s ease-out 1;
+						
+						// ie8-11 versions hack
+                    	@include dtx-hack-ie {
+                        	animation: none;
+                    	}
+
+						> .dtx-menu__subnav > .dtx-menu__item.dtx-menu__item--hover {
+							> .dtx-menu__submenu {
+								display: block;
+								animation: #{dtx-get($config, base, class)}-submenu-fade-in .3s ease 1, #{dtx-get($config, base, class)}-submenu-move-up .3s ease-out 1;
+							
+								// ie8-11 versions hack
+                    			@include dtx-hack-ie {
+                        			animation: none;
+                    			}
+							}
+						}
+					}
+				}			
+			}
+		}
+
+		.dtx-menu__subnav .dtx-menu__hor-arrow:before {
+			[direction="rtl"] & {
+				content: "#{dtx-get($dtx-action-icons, left)}" !important;
+			}
+		}
+	}
+}
+
+@mixin dtx-menu-hor-skin($base-class, $config) {
+	.#{$base-class} {
+		// root level items
+		@if dtx-has($config, item, link) {
+			.dtx-menu__nav {
+				> .dtx-menu__item {
+					@if dtx-get($config, item, self) {
+						&.dtx-menu__item--hover,
+						&:hover {
+							background-color: dtx-get($config, item, self, bg-color, hover);
+						}
+
+						&.dtx-menu__item--here {
+							background-color: dtx-get($config, item, self, bg-color, here);
+						}
+
+						&.dtx-menu__item--open,
+						&.dtx-menu__item--active {
+							background-color: dtx-get($config, item, self, bg-color, active);
+						}
+					}
+
+					@include dtx-menu-hor-item-skin(dtx-get($config, item));
+				}
+			}
+		}
+	
+		// submenu level items
+		.dtx-menu__nav {
+			> .dtx-menu__item {
+				// classic submenu
+				.dtx-menu__submenu {
+					background-color: dtx-get($config, item, submenu, self, bg-color);
+					box-shadow: dtx-get($config, item, submenu, self, box-shadow);
+
+					> .dtx-menu__subnav {
+						// submenu item
+						> .dtx-menu__item {
+							@include dtx-menu-hor-item-skin(dtx-get($config, item, submenu, item));
+						}
+
+						// mega submenu
+						.dtx-menu__content {
+							// separator
+							> .dtx-menu__item {
+								border-right: dtx-get($config, item, submenu, item, column, separator, border);
+							}		
+
+							// heading
+							.dtx-menu__heading {
+								@include dtx-menu-hor-item-heading-skin(dtx-get($config, item, submenu, item, column, heading));
+							}
+
+							// mega menu 
+							.dtx-menu__inner {
+								> .dtx-menu__item {
+									@include dtx-menu-hor-item-skin(dtx-get($config, item, submenu, item));
+								}
+							}
+						}
+					}
+				}				
+			}
+		}
+	}
+}
+
+// Build
+// Build Skin
+@mixin dtx-menu-hor-build-skin($config, $skin) {
+	$skin-config: ();
+
+	@if ($skin == default) {
+		$skin-config: dtx-get($config, build, skin);
+	} @else {
+		$skin-config: dtx-get($config, build, skins, $skin);
+	}
+	
+	// Base vertical menu
+	@if (dtx-get($config, base, mode) == general) {
+		
+		@include dtx-menu-hor-skin(dtx-get($config, base, class), $skin-config);
+
+	} @else if (dtx-get($config, base, mode) == desktop) {
+
+		@include dtx-desktop {
+			@include dtx-menu-hor-skin(dtx-get($config, base, class), $skin-config);
+		}
+
+	} @else if (dtx-get($config, base, mode) == desktop-and-tablet) {
+
+		@include dtx-desktop-and-tablet {
+			@include dtx-menu-hor-skin(dtx-get($config, base, class), $skin-config);
+		}			
+	}	
+}
+
+// Build Layout
+@mixin dtx-menu-hor-build-layout($config) {
+	// Base vertical menu
+	@if (dtx-get($config, base, mode) == general) {
+		
+		@include dtx-menu-hor-base($config);
+
+	} @else if (dtx-get($config, base, mode) == desktop) {
+
+		@include dtx-desktop {
+			@include dtx-menu-hor-base($config);
+		}
+
+		@include dtx-menu-hor-submenu-width($config);
+
+	} @else if (dtx-get($config, base, mode) == desktop-and-tablet) {
+
+		@include dtx-desktop-and-tablet {
+			@include dtx-menu-hor-base($config);
+		}			
+	}	
+	
+	// Horizontal Menu Hoverable Submenu Animations
+	@keyframes #{dtx-get($config, base, class)}-submenu-fade-out {
+	    from   { opacity: 1; }
+	    to { opacity: 0; }
+	}
+
+	@keyframes #{dtx-get($config, base, class)}-submenu-fade-in {
+	    from   { opacity: 0; }
+	    to { opacity: 1; }
+	}
+
+	@keyframes #{dtx-get($config, base, class)}-submenu-move-up {
+	    from   { margin-top: dtx-get($config, build, layout, item, submenu, self, animation, offset); }
+	    to { margin-top: 0; }
+	}
+
+	@keyframes #{dtx-get($config, base, class)}-submenu-move-down {
+	    from   { margin-top: -(dtx-get($config, build, layout, item, submenu, self, animation, offset)); }
+	    to { margin-top: 0; }
+	}
+}

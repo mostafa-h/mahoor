@@ -1,0 +1,40 @@
+#mahoorIcon {
+
+  @keyframes checkmark {
+    0% {
+      stroke-dashoffset: 100px
+    }
+
+    100% {
+      stroke-dashoffset: 0px
+    }
+  }
+
+  .st0 {
+    fill: #41AB8C;
+    animation: checkmark 800ms ease-in-out 800ms backwards;
+
+    stroke-dasharray: 480px, 480px;
+    stroke-dashoffset: 960px;
+
+  }
+
+  .st1 {
+    fill: #F39200;
+  }
+
+  .st2 {
+    fill: #706F6F;
+  }
+
+  .st3 {
+    fill: #878787;
+  }
+
+  .st4 {
+    opacity: 0.47;
+    fill: #FFFFFF;
+    enable-background: new;
+  }
+
+}

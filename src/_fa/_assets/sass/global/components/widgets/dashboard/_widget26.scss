@@ -1,0 +1,42 @@
+//
+// Widget 26
+//
+
+
+
+ 
+.dtx-widget26 {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+
+    .dtx-widget26__content {
+        display: flex;           
+        padding-bottom: 1rem;      
+        flex-grow: 1;     
+        display: flex;
+        flex-direction: column;
+
+        .dtx-widget26__number {
+            font-weight: 600;
+            font-size: 1.8rem;
+        } 
+
+        .dtx-widget26__desc {
+            color: dtx-base-color(label, 2);
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-top: 0.55rem;
+        }                           
+    }   
+
+    .dtx-widget26__chart {
+        position: relative;
+
+        canvas {
+            border-bottom-left-radius: $dtx-border-radius;
+            border-bottom-right-radius: $dtx-border-radius;
+        }
+    }
+}  

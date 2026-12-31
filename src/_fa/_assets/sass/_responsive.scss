@@ -1,0 +1,1818 @@
+
+.step-icon--container {
+
+  width: 100px;
+  height: 100px;
+
+  .step-icon {
+    font-size: 40px;
+  }
+
+  &.step-7 {
+    color: #d35400
+  }
+
+}
+
+.oas-documents,
+.oas-contract,
+.oas-exam,
+.oas-financial-info,
+.oas-basic-info {
+  .form-container {
+    .dtx-form {
+      .form-block-container {
+        .form-block--header {
+          .block-icon {
+            font-size: 80px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.dtx-grid-container {
+  margin: 7rem;
+  position: relative;
+}
+
+.stepper-label-container {
+  margin-top: -74px;
+}
+
+.figures-wrapper {
+  z-index: -1;
+}
+
+.the-end-step,
+.sejam-step,
+.oas-documents,
+.oas-contract,
+.get-info-step {
+  height: calc(100vh - 14rem - 74px);
+}
+
+.user-profile {
+  position: absolute;
+  bottom: -60px;
+  right: 0;
+  z-index: 99;
+}
+
+.form--actions {
+  bottom: -60px !important;
+}
+
+/*.stepper-container {
+  height: calc(100%);
+}*/
+
+@include dtx-mobile {
+
+  .dtx-grid-container {
+    z-index: 1;
+    padding: 0;
+    margin: 0;
+    position: relative;
+  }
+
+  .stepper-label-container {
+    margin-top: 0;
+  }
+
+  .user-profile {
+
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: #2c867f;
+    z-index: 99;
+
+    .dtx-badge--username {
+      border-radius: 0 !important;
+    }
+
+    .dtx-header__topbar-user {
+      display: flex;
+      direction: rtl;
+    }
+
+  }
+
+  .stepper-container {
+    height: calc(100% - 60px);
+    background:
+      linear-gradient(
+          180deg,
+          rgba(240, 240, 240, 0) 0px,
+          rgba(240, 240, 240, 0) 40px,
+          #f0f0f0 40px,
+          #f0f0f0 100000px
+      );
+  }
+
+  .form--actions {
+    z-index: 999;
+    justify-content: flex-start !important;
+    align-items: flex-end;
+    width: calc(100% - 40px);
+    background-color: #2c867f;
+    bottom: 0 !important;
+
+    .submit--btn-primary {
+      margin-right: 0 !important;
+      border-radius: 0 !important;
+      height: 40px !important;
+    }
+
+    .text-button {
+      background-color: #30948d;
+      margin-left: 0 !important;
+      margin-right: auto;
+      color: #fff;
+      border-radius: 0;
+      height: 40px !important;
+    }
+  }
+
+  #root {
+
+    height: auto;
+
+    /*.dtx-grid--root {
+      margin-top: 4rem !important;
+
+      .dtx-page {
+        margin-top: -4rem !important;
+      }
+
+    }*/
+
+  }
+
+  .step-icon--container {
+
+    width: 32px;
+    height: 32px;
+
+    .step-icon {
+      font-size: 14px;
+    }
+
+    .label-container {
+      font-size: .6rem;
+    }
+
+  }
+
+  .step-container {
+
+    .MuiStepConnector-horizontal {
+      top: 50%;
+    }
+
+  }
+
+  .stepper-container {
+
+    .MuiStepper-root {
+      padding: 24px 10px;
+    }
+  }
+
+  .x-select {
+    margin: 0 0 1.8rem 0 !important;
+  }
+
+  // step -1
+  .get-info-step {
+
+    align-items: flex-start;
+    max-height: calc(100%);
+    flex: 1;
+
+
+
+    .form-container {
+
+      width: calc(100% - 4rem);
+
+      .dtx-form {
+        min-height: unset;
+
+        .get-info-action {
+          position: relative;
+          bottom: unset;
+          left: unset;
+          margin-top: 10px;
+          width: 100%;
+          .submit--btn-primary {
+            border-radius: 5px;
+          }
+        }
+
+      }
+
+      .form-block--header {
+        display: none;
+      }
+
+      .form-block--body {
+
+        .body-part {
+          padding: 1.5rem !important;
+        }
+
+        .no-sejam {
+          .sejam-text {
+            h5 {
+              font-size: 1rem;
+              text-align: justify;
+            }
+          }
+        }
+
+        &.get-sejam-block {
+          flex-direction: column;
+
+          .get-info-sejam {
+            border: none !important;
+          }
+
+          .sejam-text {
+            h5 {
+              line-height: 1.8;
+              text-align: center;
+              font-size: 1.2rem;
+            }
+          }
+        }
+
+
+        .get-info-bank {
+
+          width: 100% !important;
+          border: none !important;
+          padding: 1.5rem 1.5rem 0rem !important;
+
+          h5 {
+            font-size: 1rem;
+            text-align: justify;
+          }
+
+        }
+
+        .bank-account-action {
+          width: 100% !important;
+          padding: 0rem 1.5rem 1.5rem !important;
+        }
+
+        .claim-special-account {
+          font-size: 1rem !important;
+          margin-bottom: 1rem !important;
+          padding: .7rem 1.2rem !important;
+        }
+
+      }
+
+    }
+
+  }
+
+
+  // step 0
+  .oas-basic-info {
+
+    margin-top: 0;
+    display: block;
+    flex: unset;
+
+    .form-container {
+
+      width: calc(100%);
+      height: 100%;
+      display: block;
+      flex: unset;
+
+      .dtx-form {
+
+        height: 100%;
+        display: block;
+        flex: unset;
+
+        .form-block-container {
+
+          height: 100%;
+          max-height: calc(100% - 1px);
+          min-height: calc(200px);
+          width: calc(100%);
+          padding: 0 1rem;
+          margin: 0;
+          overflow-x: hidden;
+
+          .form-block--header {
+
+            width: 80px;
+
+            h2 {
+              font-size: .8rem;
+              padding: 0;
+            }
+
+            .block-header--icon {
+              margin: 0;
+            }
+
+            .block-icon {
+              font-size: 40px;
+              margin-right: -30px;
+            }
+
+          }
+
+          .form-block--body {
+            width: calc(100% - 80px) !important;
+
+            .form-group {
+
+              &.birth-cert {
+
+                flex-wrap: wrap;
+
+                .bc-seiral {
+                  flex-basis: 100%;
+                }
+
+                .bcc-select,
+                .bc-serie {
+                  flex-basis: calc(50% - 5px);
+                  margin: 0;
+                }
+
+                .bcc-select {
+                  margin-left: 10px;
+
+                  .MuiSelect-select {
+                    padding: 0 5px;
+                    line-height: 18px;
+                  }
+
+                  .MuiSelect-nativeInput {
+                    height: 26px;
+                    padding: 0 5px;
+                  }
+
+                  fieldset {
+                    top: 0;
+                    height: 26px;
+                    border: none !important;
+                  }
+
+                  .MuiSelect-icon {
+                    right: unset;
+                    z-index: 1;
+                    left: 7px;
+                    top: calc(50% - 7px);
+                  }
+
+                }
+
+                .dtx-form-error {
+                  transform: translate(0, 16px) !important;
+                }
+
+              }
+
+              .radio-group {
+
+                width: 100%;
+
+                label {
+                  direction: ltr;
+                  width: 50%;
+                }
+
+              }
+
+              .education-level {
+                padding: 0;
+              }
+
+              .text-field {
+                width: 100% !important;
+              }
+
+              &.email-container {
+                flex-direction: column;
+
+                .dtx-form-info {
+                  padding: 0 0 10px;
+                  text-align: justify;
+                  max-width: 100%;
+                }
+
+              }
+
+              &.telephone-group {
+                .phone-number {
+                  margin-right: 0;
+                }
+              }
+
+            }
+
+            .natural-legal-block {
+
+              width: 100%;
+              border: none;
+
+              .legal-block,
+              .natural-block {
+
+                flex-direction: column;
+
+                .legal-block--body,
+                .natural-block--body {
+                  flex-direction: column;
+                }
+              }
+            }
+
+            .other-info-block {
+
+              width: 100%;
+              border-top: 5px solid #f0f0f0;
+
+              .apd-select {
+                min-width: 100% !important;
+              }
+
+            }
+
+            .stock-code-group {
+              flex-direction: column;
+
+              .stock-code,
+              .stock-code-char {
+                width: 100%;
+                padding: 0;
+                margin: .9rem 0;
+              }
+
+            }
+
+          }
+
+        }
+      }
+    }
+
+  }
+
+
+  // step 1
+  .oas-financial-info {
+
+    margin-top: 0;
+    display: block;
+    flex: unset;
+
+    .form-container {
+
+      width: calc(100%);
+      height: 100%;
+      display: block;
+      flex: unset;
+
+      .dtx-form {
+        height: 100%;
+        display: block;
+        flex: unset;
+
+        .form-block-container {
+          height: 100%;
+          max-height: calc(100% - 1px);
+          min-height: calc(200px);
+          width: calc(100%);
+          padding: 0 1rem;
+          margin: 0;
+          display: block;
+          flex: unset;
+          overflow-x: hidden;
+
+          .form-block--header {
+
+            width: 80px;
+
+            h2 {
+              font-size: .8rem;
+              padding: 0;
+            }
+
+            .block-header--icon {
+              margin: 0;
+            }
+
+            .block-icon {
+              font-size: 40px;
+              margin-right: -30px;
+            }
+
+          }
+
+          .form-block--body {
+
+            width: calc(100% - 80px) !important;
+
+            .block-header--v2 {
+
+              display: flex !important;
+              flex-direction: row !important;
+              align-items: center !important;
+              position: relative !important;
+              top: unset !important;
+              left: unset !important;
+              right: unset !important;
+              padding: 5px 10px !important;
+              border: 0 solid #41aca2 !important;
+              border-radius: 3px 3px 0 0 !important;
+              //min-height: 125px !important;
+              //width: 40px !important;
+              transform: none !important;
+              margin-bottom: 1rem;
+
+              h4 {
+                font-size: 1rem;
+                font-weight: bold;
+                color: #7a3794;
+                //writing-mode: vertical-rl;
+                //text-orientation: mixed;
+                text-align: center;
+                //width: 200px;
+                padding: 0;
+                margin: 0;
+              }
+
+            }
+
+            .form-group {
+
+              .dtx-form-error {
+                text-align: right;
+              }
+
+              &.telephone-group {
+                .phone-number {
+                  margin-right: 0;
+                }
+              }
+
+              &.company-address {
+                .dtx-form-error {
+                  bottom: 0px;
+                }
+              }
+
+              &.trading-knowledge-level {
+                flex-direction: column;
+
+                label {
+                  line-height: 18px;
+                  padding: 0 0 5px;
+                  text-align: justify;
+                }
+
+              }
+
+              &.transaction-level {
+                flex-direction: column;
+                margin: 10px 0;
+                padding: 0;
+
+                label {
+                  line-height: 18px;
+                  padding: 0 0 5px;
+                  text-align: justify;
+                }
+
+                .dtx-form-error {
+                  bottom: -10px;
+                }
+
+              }
+
+              .average-income {
+                flex-direction: column;
+                margin: 10px 0;
+                padding: 0;
+
+                label {
+                  line-height: 18px;
+                  padding: 0 0 5px;
+                  text-align: justify;
+                }
+
+                .MuiOutlinedInput-root {
+                  width: 100%;
+                }
+
+              }
+
+              .radio-group {
+
+                width: 100%;
+
+                label {
+                  direction: ltr;
+                  width: 50%;
+                }
+
+              }
+
+              .text-field {
+                width: 100% !important;
+
+                &.company-address-field {
+                  min-width: 100% !important;
+                }
+
+                &.assets-value-field {
+
+                  label {
+                    line-height: 18px;
+                    padding: 0 0 5px;
+                    text-align: justify;
+                  }
+
+                  .MuiOutlinedInput-root {
+                    width: 100% !important;
+                  }
+                }
+
+              }
+
+              &.exchange-trades-value {
+                padding-top: 1rem;
+
+                .inline-group {
+                  padding-right: 0;
+                  padding-left: 0;
+
+                  .MuiInputLabel-root {
+                    padding-bottom: 5px !important;
+                  }
+
+                  .MuiOutlinedInput-root {
+                    width: 100%;
+                  }
+                }
+
+              }
+
+              .iranian-brokers-field {
+
+                flex-direction: column;
+
+                label {
+                  padding-bottom: 5px;
+                }
+
+              }
+
+            }
+
+            .special-account {
+              width: 100%;
+
+              .block-body {
+
+                width: 100%;
+
+                label {
+                  padding: 0 1rem;
+                }
+
+                .sba-number-container {
+                  width: 100%;
+                }
+
+                .sba-number-field {
+                  flex-direction: column;
+
+                  .MuiOutlinedInput-root {
+                    width: 100%;
+                    min-width: 100%;
+                  }
+
+                }
+
+                .sba-number-group {
+                  flex-direction: column;
+                  align-items: flex-start;
+                }
+
+              }
+            }
+
+            .bank-accounts-container {
+              width: 100%;
+              flex-direction: column !important;
+
+              .block-body {
+                width: 100%;
+                flex-direction: column !important;
+
+                .form-group {
+                  width: auto;
+                }
+
+              }
+
+            }
+
+          }
+
+        }
+
+      }
+    }
+
+  }
+
+  #bankAccountFrom {
+
+    .block-body {
+      min-width: 260px;
+    }
+
+    .form-group {
+      &.inline-group {
+        .MuiFormControl-root {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          margin: 0 0 10px;
+        }
+      }
+
+      .MuiInputBase-root {
+        width: 100%;
+      }
+
+      .dtx-form-info {
+        max-width: 100%;
+      }
+
+    }
+  }
+
+  // step 2
+  .oas-contract {
+
+    margin-top: 0;
+    display: block;
+    flex: unset;
+    flex-direction: unset;
+
+    .form-container {
+
+      width: calc(100%);
+      display: block;
+      flex: unset;
+
+      .dtx-form {
+
+        height: 100%;
+        display: block;
+        flex: unset;
+
+        .form-block-container {
+
+          height: 100%;
+          max-height: calc(100% - 1px);
+          min-height: calc(200px);
+          width: calc(100%);
+          padding: 0 1rem;
+          margin: 0;
+          display: block;
+          flex: unset;
+
+          .form-block {
+            display: block;
+            flex: unset;
+            direction: rtl;
+            padding-bottom: 5px;
+            height: 100%;
+            position: relative;
+          }
+
+          .form-block--header {
+
+            box-shadow: 0 0 5px #ddd;
+            border: 1px solid #ddd;
+            background-color: #7a3894;
+            border-radius: 3px 3px 0 0;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            padding: 0 1rem;
+
+            &:before {
+              display: none;
+            }
+
+            h2 {
+              font-size: .8rem;
+              padding: 0;
+            }
+
+            .block-header--icon {
+              margin: 0;
+              display: flex;
+              align-items: center;
+            }
+
+            .block-icon {
+              font-size: 60px;
+              margin-right: 0px;
+            }
+
+            .block-header--v3 {
+
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              position: relative;
+              top: unset;
+              right: unset;
+              left: unset;
+              padding: 10px 10px;
+              border: none;
+              border-radius: 3px 3px 0 0;
+              width: max-content;
+              transform: none;
+              text-align: right;
+
+              h4 {
+                font-size: 1rem;
+                font-weight: bold;
+                color: #fff;
+                text-align: right;
+                //width: 200px;
+                padding: 0;
+                margin: 0;
+              }
+
+              span {
+                /*font-size: 1rem;
+                font-weight: bold;*/
+                color: #ddd;
+                text-align: right;
+                //width: 200px;
+                padding: 0;
+                margin: 0;
+              }
+
+            }
+
+          }
+
+          .form-block--body {
+
+            width: calc(100%) !important;
+            max-height: calc(100% - 380px);
+            min-height: 200px;
+
+            .form-block-l2 {
+
+              padding: 0 !important;
+              width: 100%;
+
+              .block-body {
+
+                width: 100%;
+
+                .MuiAccordionSummary-root {
+                  min-height: 36px;
+
+                  .MuiAccordionSummary-content {
+                    margin: 0;
+                  }
+                }
+
+                .MuiAccordion-root.Mui-expanded {
+                  margin: 10px 0;
+                }
+
+                .MuiAccordionSummary-root.Mui-expanded {
+                  min-height: 40px;
+
+                  .MuiAccordionSummary-content.Mui-expanded {
+                    margin: 0;
+                  }
+
+                }
+
+                .panel-heading {
+
+                  padding: 0 !important;
+                  display: flex;
+
+                  p {
+                    font-size: 1rem;
+                  }
+
+                  #circleTickIcon {
+                    top: unset;
+                    right: unset;
+                    position: relative;
+                    font-size: 18px !important;
+                    margin-left: 10px;
+                  }
+
+                }
+
+                .MuiAccordionDetails-root {
+                  max-height: 300px;
+                }
+
+              }
+
+              .contract-block {
+
+                li, p {
+                  font-size: 11px;
+                  line-height: 18px;
+                }
+
+                .numeric-list {
+                  padding: 0;
+                  font-size: 11px;
+                }
+
+                h5 {
+                  font-size: 1rem;
+                }
+
+                ul,
+                .no-style-list {
+                  padding: 10px 0px;
+                }
+
+                li {
+                  ul {
+                    padding: 10px 15px 0 0;
+                  }
+                }
+
+              }
+
+            }
+
+            .form-group {
+
+              &.telephone-group {
+                .phone-number {
+                  margin-right: 0;
+                }
+              }
+
+              &.trading-knowledge-level {
+                flex-direction: column;
+
+                label {
+                  line-height: 18px;
+                  padding: 0 0 5px;
+                  text-align: justify;
+                }
+
+              }
+
+              &.transaction-level {
+                flex-direction: column;
+                margin: 10px 0;
+                padding: 0;
+
+                label {
+                  line-height: 18px;
+                  padding: 0 0 5px;
+                  text-align: justify;
+                }
+              }
+
+              .average-income {
+                flex-direction: column;
+                margin: 10px 0;
+                padding: 0;
+
+                label {
+                  line-height: 18px;
+                  padding: 0 0 5px;
+                  text-align: justify;
+                }
+
+                .MuiOutlinedInput-root {
+                  width: 100%;
+                }
+
+              }
+
+              .radio-group {
+
+                width: 100%;
+
+                label {
+                  direction: ltr;
+                  width: 50%;
+                }
+
+              }
+
+              .text-field {
+                width: 100% !important;
+
+                &.company-address-field {
+                  min-width: 100% !important;
+                }
+
+                &.assets-value-field {
+
+                  label {
+                    line-height: 18px;
+                    padding: 0 0 5px;
+                    text-align: justify;
+                  }
+
+                  .MuiOutlinedInput-root {
+                    width: 100% !important;
+                  }
+                }
+
+              }
+
+              &.exchange-trades-value {
+                padding-top: 1rem;
+
+                .inline-group {
+                  padding-right: 0;
+                  padding-left: 0;
+
+                  .MuiInputLabel-root {
+                    padding-bottom: 5px !important;
+                  }
+
+                  .MuiOutlinedInput-root {
+                    width: 100%;
+                  }
+                }
+
+              }
+
+              .iranian-brokers-field {
+
+                flex-direction: column;
+
+                label {
+                  padding-bottom: 5px;
+                }
+
+              }
+
+            }
+
+          }
+
+          .otp-code-text {
+            width: 100%;
+            display: block;
+            position: relative;
+            right: unset;
+            top: unset;
+            text-align: justify;
+            direction: rtl;
+            padding: 10px;
+          }
+
+          .form-group2 {
+            position: relative;
+            left: unset;
+            top: unset;
+            display: flex;
+            flex-direction: row-reverse;
+
+            .re-token-btn {
+              position: relative;
+              left: unset;
+              top: unset;
+              height: 35px;
+              padding: 0 10px;
+              display: block;
+              min-width: 40px;
+              background-color: #41aca4;
+              border-radius: 3px;
+              width: auto;
+              color: #fff;
+              margin-left: 10px;
+            }
+
+          }
+
+        }
+
+      }
+    }
+
+  }
+
+
+
+  // step 3
+  .oas-exam {
+
+    margin-top: 0;
+    display: block;
+    flex: unset;
+
+    .form-container {
+
+      width: calc(100%);
+      height: 100%;
+      display: block;
+      flex: unset;
+
+      .dtx-form {
+
+        height: 100%;
+        display: block;
+        flex: unset;
+
+        .form-block-container {
+
+          height: 100%;
+          min-height: calc(200px);
+          width: calc(100%);
+          padding: 0 1rem;
+          margin: 0;
+          flex: unset;
+          display: block;
+
+          .form-block {
+            flex: unset;
+            display: block;
+            padding-bottom: 0;
+            height: 100%;
+            position: relative;
+          }
+
+          .form-block--header {
+
+            width: 80px;
+            display: block;
+            flex: unset;
+            //height: 100%;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+
+            &:before {
+              height: calc(100%);
+            }
+
+            h2 {
+              font-size: .8rem;
+              padding: 0;
+            }
+
+            .block-header--icon {
+              margin: 0;
+            }
+
+            .block-icon {
+              font-size: 40px;
+              margin-right: -30px;
+            }
+
+          }
+
+          .form-block--body {
+
+            width: calc(100% - 80px) !important;
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: block;
+            flex: unset;
+
+            .form-group {
+
+              padding: 0 0 1rem !important;
+
+              .radio-group {
+
+                width: 100%;
+
+                label {
+                  direction: ltr;
+                  width: 100%;
+                  flex-direction: row-reverse;
+                  align-items: flex-start;
+
+                  .MuiTypography-root {
+                    direction: rtl;
+                  }
+
+                }
+
+                legend {
+                  line-height: 20px;
+                }
+
+                .MuiRadio-root {
+                  padding-top: 0px !important;
+                }
+
+              }
+
+            }
+
+          }
+
+        }
+
+      }
+    }
+
+  }
+
+  // step 4
+  .oas-documents {
+
+    margin-top: 0;
+    display: block;
+    flex: unset;
+
+    .form-container {
+
+      width: calc(100%);
+      height: 100%;
+      display: block;
+      flex: unset;
+
+      .dtx-form {
+
+        height: 100%;
+        display: block;
+        flex: unset;
+
+        .form-block-container {
+
+          width: calc(100%);
+          min-height: calc(200px);
+          padding: 0 1rem;
+          margin: 0;
+          display: block;
+          flex: unset;
+
+          .form-block {
+            flex: 1;
+            padding-bottom: 0;
+          }
+
+          .document-image {
+            padding-bottom: 5px;
+          }
+
+          .form-block--header {
+
+            width: 80px;
+
+            &:before {
+              height: calc(100%);
+            }
+
+            h2 {
+              font-size: .8rem;
+              padding: 0;
+            }
+
+            .block-header--icon {
+              margin: 0;
+            }
+
+            .block-icon {
+              font-size: 40px;
+              margin-right: -30px;
+            }
+
+          }
+
+          .form-block--body {
+
+            width: calc(100% - 80px) !important;
+
+            .form-group {
+
+              &.document-image--info {
+                width: 100%;
+                padding: 0;
+              }
+
+              &.document-image--forms {
+                width: 100%;
+                flex-direction: column;
+              }
+
+              .radio-group {
+
+                width: 100%;
+
+                label {
+                  direction: ltr;
+                  width: 100%;
+                  flex-direction: row-reverse;
+                  align-items: flex-start;
+
+                  .MuiTypography-root {
+                    direction: rtl;
+                  }
+
+                }
+
+                legend {
+                  line-height: 20px;
+                }
+
+                .MuiRadio-root {
+                  padding-top: 0px !important;
+                }
+
+              }
+
+            }
+
+            .authentication-centers {
+              .authentication-centers-field {
+                flex-direction: column;
+              }
+            }
+
+            .acquaintance-container {
+              border: none;
+            }
+
+          }
+
+        }
+
+      }
+    }
+
+  }
+
+  // step 5
+  .oas-confirmation {
+
+    margin-top: 0;
+    display: block;
+    flex: unset;
+
+    .form-container {
+
+      width: calc(100%);
+      height: calc(100%);
+      flex: unset;
+      flex-grow: unset;
+      display: block;
+      max-height: calc(100% - 1px);
+
+      .dtx-form {
+
+        height: calc(100%);
+        display: block;
+        flex: unset;
+
+        .form-block-container {
+
+          //max-height: calc(100% - 1px);
+          width: calc(100%);
+          min-height: calc(200px);
+          padding: 0 1rem;
+          margin: 0;
+          display: block;
+          flex: unset;
+
+          .form-block {
+            flex: 1;
+            padding-bottom: 0;
+          }
+
+          .form-block--header {
+
+            width: 80px;
+
+            &:before {
+              height: calc(100%);
+            }
+
+            h2 {
+              font-size: .8rem;
+              padding: 0;
+            }
+
+            .block-header--icon {
+              margin: 0;
+            }
+
+            .block-icon {
+              font-size: 40px;
+              margin-right: -30px;
+            }
+
+          }
+
+          .form-block--body {
+
+            width: calc(100% - 80px) !important;
+
+            .form-block-l2 {
+
+              padding: 1rem !important;
+
+              .block-body {
+                ul {
+
+                  flex-direction: column;
+
+                  li {
+                    padding-bottom: 5px;
+                    padding-left: 0 !important;
+                    flex-wrap: wrap;
+                  }
+
+                }
+              }
+
+              &.confirmation-list-block {
+
+                padding-bottom: 4rem !important;
+
+                &.bankaccount-info {
+                  border-bottom: none !important;
+                }
+
+                .edit-info-action {
+                  left: 1rem !important;
+                  bottom: 1rem !important;
+                }
+              }
+
+            }
+
+            .form-group {
+
+              &.document-image--info {
+                width: 100%;
+                padding: 0;
+              }
+
+              &.document-image--forms {
+                width: 100%;
+                flex-direction: column;
+              }
+
+              .radio-group {
+
+                width: 100%;
+
+                label {
+                  direction: ltr;
+                  width: 100%;
+                  flex-direction: row-reverse;
+                  align-items: flex-start;
+
+                  .MuiTypography-root {
+                    direction: rtl;
+                  }
+
+                }
+
+                legend {
+                  line-height: 20px;
+                }
+
+                .MuiRadio-root {
+                  padding-top: 0px !important;
+                }
+
+              }
+
+            }
+
+            .authentication-centers {
+              .authentication-centers-field {
+                flex-direction: column;
+              }
+            }
+
+            .acquaintance-container {
+              border: none;
+            }
+
+          }
+
+        }
+
+      }
+    }
+
+  }
+
+  // step 6
+  .sejam-step {
+
+    margin-top: 0;
+    height: 100%;
+    max-height: calc(100% - 1px);
+    min-height: 200px;
+
+    .form-container {
+
+      height: 100%;
+      max-height: calc(100% - 1px);
+      min-height: calc(200px);
+      padding: 2rem !important;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      justify-content: flex-start;
+
+      .dtx-form {
+
+        margin: 2rem auto !important;
+        min-height: auto;
+
+        .form-block-container {
+
+          max-height: unset;
+          min-height: calc(200px);
+          width: calc(100%);
+          padding: 0 !important;
+          margin: 0 !important;
+          flex: 1;
+
+          .form-block {
+            flex: 1;
+            padding-bottom: 0;
+          }
+
+          .form-block--header {
+
+            width: 80px;
+
+            &:before {
+              height: calc(100%);
+            }
+
+            h2 {
+              font-size: .8rem;
+              padding: 0;
+            }
+
+            .block-header--icon {
+              margin: 0;
+            }
+
+            .block-icon {
+              font-size: 40px;
+              margin-right: -30px;
+            }
+
+          }
+
+          .form-block--body {
+
+            width: calc(100%) !important;
+
+            &.no-sejam {
+
+              max-height: calc(100vh - 15rem);
+              overflow-y: scroll;
+              padding: 2rem;
+              margin: 0;
+
+              .body-part {
+                padding: 0 !important;
+              }
+
+            }
+
+            .get-info-sejam {
+              padding: 0;
+
+              .sejam-text {
+                h5 {
+                  text-align: right;
+                }
+              }
+
+            }
+
+            .otp-code {
+
+              flex-direction: column;
+              padding: 3rem 0 0;
+              width: 100%;
+
+              h5 {
+                padding: 0 !important;
+              }
+
+              .form-group {
+                flex-direction: column;
+
+                .otp-code-field {
+                  margin: 10px 0 !important;
+                }
+
+                .req-token {
+                  border-radius: 3px !important;
+                  margin-bottom: 10px;
+                }
+
+              }
+
+            }
+
+            .form-block-l2 {
+
+              padding: 1rem !important;
+
+              .block-body {
+                ul {
+
+                  flex-direction: column;
+
+                  li {
+                    padding-bottom: 5px;
+                    padding-left: 0 !important;
+                    flex-wrap: wrap;
+                  }
+
+                }
+              }
+
+            }
+
+            .end-message--action {
+              a,
+              .submit--btn-primary {
+                padding: 5px .8rem !important;
+                height: auto !important;
+                font-size: 1rem !important;
+                line-height: 2 !important;
+              }
+            }
+
+          }
+
+        }
+
+      }
+
+      .form--actions {
+        .claim-special-account {
+          padding: .62rem 1.5rem;
+        }
+      }
+
+    }
+
+  }
+
+  // step 7
+  .the-end-step {
+
+    margin-top: 0;
+    display: block;
+    flex: unset;
+    max-height: 100%;
+    height: 100%;
+
+    .form-container {
+
+      max-height: unset;
+      padding: 0 !important;
+      display: block;
+      flex: unset;
+      border-radius: 0;
+
+      .dtx-form {
+
+        margin: 0 auto !important;
+        display: block;
+        flex: unset;
+
+        .form-block-container {
+
+          max-height: unset;
+          min-height: calc(200px);
+          width: calc(100%);
+          padding: 0 !important;
+          margin: 0 !important;
+          display: block;
+          flex: unset;
+
+          .form-block {
+            flex: 1;
+            padding-bottom: 0;
+          }
+
+          .form-block--header {
+
+            width: 80px;
+
+            &:before {
+              height: calc(100%);
+            }
+
+            h2 {
+              font-size: .8rem;
+              padding: 0;
+            }
+
+            .block-header--icon {
+              margin: 0;
+            }
+
+            .block-icon {
+              font-size: 40px;
+              margin-right: -30px;
+            }
+
+          }
+
+          .form-block--body {
+
+            width: calc(100%) !important;
+
+            &.no-sejam {
+
+              max-height: calc(100vh - 15rem);
+              overflow-y: scroll;
+              padding: 2rem;
+              margin: 0;
+              border-radius: 0;
+
+              .body-part {
+                padding: 0 !important;
+              }
+
+              p {
+                font-size: .9rem;
+              }
+
+            }
+
+            .form-block-l2 {
+
+              padding: 1rem !important;
+
+              .block-body {
+                ul {
+
+                  flex-direction: column;
+
+                  li {
+                    padding-bottom: 5px;
+                    padding-left: 0 !important;
+                    flex-wrap: wrap;
+                  }
+
+                }
+              }
+
+            }
+
+            .end-message--action {
+              a,
+              .submit--btn-primary {
+                padding: 5px .8rem !important;
+                height: auto !important;
+                font-size: 1rem !important;
+                line-height: 2 !important;
+              }
+            }
+
+          }
+
+        }
+
+      }
+    }
+
+  }
+
+  .get-info-step {
+    height: unset;
+  }
+
+}

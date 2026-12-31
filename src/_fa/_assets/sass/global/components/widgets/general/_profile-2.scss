@@ -1,0 +1,199 @@
+//
+// User Profile 2
+//
+
+
+
+.dtx-widget {
+    &.dtx-widget--user-profile-2 {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        height: 100%;      
+
+        .dtx-widget__head {
+            display: flex;
+            align-items: center; 
+            margin-top: -45px;           
+
+            .dtx-widget__media {
+                .dtx-widget__img {
+                    max-width: 90px;                     
+
+                    @include dtx-rounded {
+                        border-radius: 50%;
+                    }                    
+                }                 
+                
+                .dtx-widget__pic {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 90px;                    
+                    height: 90px;                                
+                    font-size: 1.5rem;                
+                    
+                    @include dtx-rounded {
+                        border-radius: 50%;
+                    }
+
+                    @each $name, $color in $dtx-state-colors {
+                        &.dtx-widget__pic--#{$name} {
+                            background: rgba(dtx-get($color, base), 0.1);
+                        }
+                    } 
+                }
+            }
+
+            .dtx-widget__info {
+                padding-left: 1rem;
+
+                .dtx-widget__username {
+                    font-size: 1.4rem;
+                    color: dtx-base-color(label, 4);
+                    font-weight: 500;
+
+                    &:hover {
+                        color: dtx-brand-color();
+                        transition: color 0.3s ease;
+                    }
+                }
+
+                .dtx-widget__titel {
+                    font-size: 1.4rem;
+                    color: dtx-base-color(label, 4);
+                    font-weight: 500;
+
+                    &:hover {
+                        color: dtx-brand-color();
+                        transition: color 0.3s ease;
+                    }
+                }
+
+                .dtx-widget__desc {
+                    display: block;
+                    font-weight: 500;
+                    font-size: 1.1rem;
+                    padding-top: 0.4rem;       
+                    color: dtx-base-color(label, 2);
+                }
+            }     
+        }
+
+        .dtx-widget__body {
+            flex: 1;
+
+            .dtx-widget__section {
+                padding: 1rem 0 1rem 0;             
+                color: dtx-base-color(label, 3);
+                font-weight: 400;                     
+                    
+                a {               
+                    padding-right: 0.3rem;
+                }           
+            }
+
+            .dtx-widget__content {
+                display: flex;
+
+                .dtx-widget__stats {
+                    display: flex;
+                    align-items: center;
+                    flex-grow: 1;
+                    padding-bottom: 1.7rem;
+
+                    .dtx-widget__icon {
+
+                        i {
+                            font-size: 2.7rem;
+                            color: dtx-base-color(label, 1);
+                            font-weight: 400;
+                        }
+                    }
+
+                    .dtx-widget__details {
+                        padding-left: 1rem;
+
+                        .dtx-widget__title {
+                            display: block;
+                            color: dtx-base-color(label, 3);
+                            font-weight: 500;  
+                            font-size: 0.95rem;   
+                        }
+
+                        .dtx-widget__value {
+                            display: block;
+                            color: dtx-base-color(label, 4);
+                            font-weight: 600;
+                            font-size: 1.2rem;
+                        }
+                    }
+                }
+            }
+
+            .dtx-widget__item {
+                padding: 0.7rem 0;
+
+                .dtx-widget__contact {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding-bottom: 0.5rem;
+
+                    .dtx-widget__label {
+                        color: dtx-base-color(label, 4);
+                        font-weight: 600;
+                    }
+
+                    .dtx-widget__data {
+                        color: dtx-base-color(label, 2);
+                        font-weight: 400;                       
+                    }
+
+                    a.dtx-widget__data:hover {
+                        color: dtx-brand-color();
+                        transition: color 0.3s ease;                         
+                    }
+
+                    &:last-child {
+                        padding-bottom: 0;
+                    }
+                }                          
+            }
+        }
+
+        .dtx-widget__footer {
+            margin-top: 2rem;                        
+
+            .btn {
+                font-size: 1rem; 
+                font-weight: 600;
+                padding: 1.1rem 0;
+                width: 100%;                            
+            }
+        }
+    }
+}
+
+
+@include dtx-mobile {
+    .dtx-widget {
+        &.dtx-widget--user-profile-2 {
+            .dtx-widget__head{
+                margin-top: -30px;  
+
+                .dtx-widget__media {
+                    .dtx-widget__img {
+                        max-width: 60px;  
+                    } 
+                   
+                   .dtx-widget__pic {
+                        max-width: 60px;
+                        max-height: 60px;                     
+                        font-size: 1.2rem;
+                    }                    
+                }                
+            } 
+        } 
+    }
+}

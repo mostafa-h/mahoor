@@ -1,0 +1,197 @@
+//
+// Quick Panel
+//
+
+
+
+$dtx-quick-panel: (
+	self: (
+		padding: 0,
+		bg-color: #fff,
+		shadow: 0px 0px 28px 0px rgba(82,63,105,0.13),
+
+		offcanvas: (
+			layout: (
+				self: (
+					zindex: 1001,
+					direction: right,
+					transition:	all .3s ease,
+					width: 425px
+				),
+
+				close: (
+					size: 25px,
+					font-size: 1.4rem
+				)
+			),
+
+			skin: (
+				self: (
+					bg-color: #ffffff,
+					shadow: 0px 1px 9px -3px rgba(0,0,0,0.75)
+				),
+
+				overlay: (
+					bg-color: rgba(#000000, 0.1),
+				),
+
+				close: (
+					icon-color: (
+						default: #968ad4,
+						hover: #ffffff
+					),
+					bg-color: (
+						default: darken(#f8f8fb, 5%),
+						hover: dtx-brand-color()
+					)
+				)
+			)
+		)
+	)
+);
+
+// Base
+.dtx-quick-panel {
+	background-color: dtx-get($dtx-quick-panel, self, bg-color);
+	box-shadow: dtx-get($dtx-quick-panel, self, shadow);
+	padding: dtx-get($dtx-quick-panel, self, padding);
+
+	// Close
+	.dtx-quick-panel__close {
+		position: absolute;
+		z-index: 1;
+		right: 1.5rem;
+		top: 1rem;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 28px;
+		height: 28px;
+		background-color: dtx-base-color(grey, 1);
+		@include dtx-transition();
+
+		i {
+			@include dtx-transition();
+			font-size: 0.8rem;
+			color: dtx-base-color(label, 2);
+		}
+
+		@include dtx-rounded {
+			border-radius: $dtx-border-radius;
+		}
+
+		&:hover {
+			@include dtx-transition();
+			background-color: dtx-brand-color();
+
+			i {
+				@include dtx-transition();
+				color: dtx-brand-color(inverse);
+			}
+		}
+	}
+
+	// Nav
+	.dtx-quick-panel__nav {
+		display: flex;
+		position: relative;
+		padding: 1.5rem 0 0 0;
+		align-items: center;
+
+		.nav {
+			width: 100%;
+			padding: 0 1.5rem;
+			margin: 0;
+
+			.nav-item {
+				margin-right: 1.5rem;
+
+				.nav-link {
+					font-size: 1rem;
+					color: dtx-base-color(label, 2);
+				}
+
+				&:last-child {
+					margin-right: 0;
+				}
+			}
+		}
+	}	
+
+	// Content
+	.dtx-quick-panel__content {
+		padding: 1.5rem 0;
+
+		.ps {
+			> .ps__rail-y {
+    			right: 5px !important;
+    		}
+    	}
+	}
+
+	.dtx-quick-panel__content-padding-x  {
+		padding-left: 1.5rem;
+		padding-right: 1.5rem;
+	}
+}
+
+// Build offcanvas mode
+@include dtx-offcanvas-build(dtx-quick-panel, default, dtx-get($dtx-quick-panel, self, offcanvas) );
+
+// Mobile view
+@include dtx-tablet-and-mobile {
+	// Base
+	.dtx-quick-panel {
+
+		// Close
+		.dtx-quick-panel__close {
+			right: 0.5rem;
+			top: 0.5rem;
+			width: 24px;
+			height: 24px;
+
+			i {
+				font-size: 0.8rem;
+			}
+		}
+
+		// Nav
+		.dtx-quick-panel__nav {
+			padding: 1rem 0;
+
+			.nav {
+				.nav-item {
+					margin-right: 1rem;
+
+					&:last-child {
+						margin-right: 0;
+					}
+				}
+
+				.nav-link {
+					padding-top: 0.5rem;
+					padding-bottom: 0.5rem;
+					font-size: 0.9rem;
+					font-weight: 400;
+					text-transform: uppercase;
+				}
+			}
+
+			// Close
+			.dtx-quick-panel__close {
+				i {
+					font-size: 1.1rem;
+				}
+			}
+		}
+
+		// Content
+		.dtx-quick-panel__content {
+			padding: 1rem 0.5rem 1rem 1rem;
+
+			.tab-pane {
+				padding-right: 0.5rem;
+			}
+		}
+	}
+}

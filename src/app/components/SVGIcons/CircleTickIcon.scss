@@ -1,0 +1,63 @@
+#circleTickIcon {
+
+  @keyframes checkmark {
+    0% {
+      stroke-dashoffset: 100px
+    }
+
+    100% {
+      stroke-dashoffset: 0px
+    }
+  }
+
+  @keyframes checkmark-circle {
+    0% {
+      stroke-dashoffset: 480px
+    }
+
+    100% {
+      stroke-dashoffset: 960px
+    }
+  }
+
+  @keyframes colored-circle {
+    0% {
+      opacity:0
+    }
+
+    100% {
+      opacity:100
+    }
+  }
+
+  polyline {
+    animation: checkmark 400ms ease-in-out 400ms backwards
+  }
+
+  circle {
+    animation: checkmark-circle 200ms ease-in-out backwards;
+  }
+
+  circle {
+    &#colored {
+      animation: colored-circle 200ms ease-in-out 200ms backwards;
+    }
+  }
+
+  .circle1 {
+    stroke-dasharray: 480px, 480px;
+    stroke-dashoffset: 960px;
+  }
+
+  .circle2 {
+    stroke-dasharray: 480px, 480px;
+    stroke-dashoffset: 960px;
+  }
+
+  .st0 {
+    stroke-dasharray: 100px, 100px;
+    stroke-dashoffset: 200px;
+  }
+
+
+}

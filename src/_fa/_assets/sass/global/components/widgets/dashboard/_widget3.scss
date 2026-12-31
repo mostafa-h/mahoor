@@ -1,0 +1,77 @@
+//
+// Widget3
+//
+
+
+
+
+.dtx-widget3 {
+          
+    // widjet header
+    .dtx-widget3__item {
+        margin-bottom: 1rem;
+
+        .dtx-widget3__header {
+            margin-top: 1.5rem;
+            padding-bottom: 0.8rem; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+
+            .dtx-widget3__user-img {
+                .dtx-widget3__img {
+                    width: 3.2rem;                        
+                    border-radius: 50%;
+                }
+            }
+
+            // widget info
+            .dtx-widget3__info {
+                padding-left: 1rem;
+
+                .dtx-widget3__username {
+                    font-weight: 500;  
+                    color: dtx-base-color(label, 3);
+                    transition: color 0.3s ease;
+
+                    &:hover {
+                        color: dtx-brand-color();
+                        transition: color 0.3s ease;
+                    }
+                } 
+
+                .dtx-widget3__time {
+                    font-size: 0.9rem;
+                     font-weight: 400;  
+                    color: dtx-base-color(label, 2);
+                } 
+
+            }
+
+            // widget status
+            .dtx-widget3__status{
+                font-weight:  500;  
+                flex-grow: 1; 
+                text-align: right;                          
+            }                       
+        }
+
+        // widget body
+        .dtx-widget3__body {
+            .dtx-widget3__text {
+                color: dtx-base-color(label, 2);
+            }
+        }
+
+        border-bottom: 0.07rem dashed dtx-base-color(grey, 2);
+             
+        &:last-child {
+            border-bottom: 0;
+        } 
+
+        &:first-child .dtx-widget3__header {
+            margin-top: 0;
+        }  
+    }   
+}
+

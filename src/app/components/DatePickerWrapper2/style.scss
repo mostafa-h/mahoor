@@ -1,0 +1,137 @@
+
+
+.date-range-picker-wrapper {
+  width: 100%;
+  > div {
+    display: inline-block;
+    &.date-picker-wrapper {
+      width: 50%;
+      display: inline-block;
+      > div {
+        display: inline-block;
+        .datepicker-input {
+          width: 100%
+        }
+      }
+    }
+    &.arrow{
+      width: 10%;
+    }
+  }
+
+  .clear-input-btn {
+    border: none;
+    padding: 0;
+    position: absolute;
+    font-size: 12px;
+    margin: 5px -20px 0 0
+  }
+}
+
+.tether-element.tether-enabled {
+  top: -185px !important;
+  //bottom: calc(50% + 32px) !important;
+  left: 190px !important;
+}
+
+.calendarContainer {
+  font-size: 12px;
+  width: 215px;
+  padding: 0;
+  background-color: #f9f7f3;
+  .heading {
+    height: 32px;
+    background-color: #fff;
+    padding: 0;
+    margin: 0;
+    .title {
+      line-height: 27px !important;
+      height: 32px;
+      font-size: 12px;
+      width: calc(100% - 72px) !important;
+      border-width: 0;
+      margin: 0;
+      border-radius: 0 !important;
+    }
+    svg {
+      fill: #d28f1d;
+    }
+
+    & > button {
+
+      background: none;
+      margin: 0;
+      border: 0px solid #f7f7f7;
+      text-align: center;
+      line-height: 30px;
+      width: 36px !important;
+      height: 32px !important;
+      cursor: pointer;
+      border-radius: 0 !important;
+
+      &.prev {
+        border-left: 1px solid #f7f7f7;
+      }
+
+      &.next {
+        border-right: 1px solid #f7f7f7;
+      }
+
+    }
+  }
+  .dayPickerContainer {
+    padding: 2px 10px;
+    background-color: #fffef6;
+    //box-shadow: inset 0 2px 3px 0 #ccba98;
+  }
+  .dayWrapper {
+    height: 27px;
+    width: 27px;
+    button {
+      height: 100%;
+      width: 100%;
+      font-size: 11px;
+      line-height: 1;
+      &:hover {
+        background-color: #ffbe4d
+      }
+    }
+    &.selected {
+      button,
+      button:hover,
+      button:active,
+      button:focus {
+        background-color: #ffbe4d;
+        color: #000;
+      }
+    }
+    &.today {
+      button {
+        border: 2px solid #ffbe4d !important;
+      }
+    }
+  }
+  .daysOfWeek {
+    border-top: 1px solid #eee;
+    padding: 3px 10px 4px 15px;
+    margin-bottom: 0;
+    font-size: 10px;
+  }
+
+  .selectToday {
+    margin: 0;
+    padding: 5px 10px;
+    border-radius: 0;
+    background-color: #ffbe4d;
+    font-size: 12px;
+    color: #d28f1d;
+  }
+
+  .month-selector {
+    .monthsList{
+      .selected button {
+        background-color: #d28f1d
+      }
+    }
+  }
+}

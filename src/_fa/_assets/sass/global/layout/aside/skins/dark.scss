@@ -1,0 +1,87 @@
+//
+// Aside Dark Skin
+//
+
+
+
+// Include global config
+@import "../../../../config";
+
+// Include layout config
+@import "../../config";
+
+// Include header config
+@import "../../header/config";
+
+// Include aside config
+@import "../../aside/config";
+
+// Build Aside Skin
+.dtx-aside {
+	background-color: dtx-get($dtx-layout-skins, dark);
+
+	// Scrollbar
+	@include dtx-perfect-scrollbar-skin(#637099);
+
+	// Footer
+	.dtx-aside__footer {
+		background-color: #1f2231;
+
+		.btn {
+			@include dtx-transition();
+			background-color: transparent;
+
+			i {
+				@include dtx-transition();
+				color: #364b8b;
+			}
+		}
+
+		.show .btn,
+		.btn:hover {
+			@include dtx-transition();
+			background-color: #191b27;
+
+			i {
+				@include dtx-transition();
+				color: dtx-brand-color();
+			}
+		}
+	}
+}
+
+// Build Aside Menu Skin
+@include dtx-menu-ver-build-skin(dtx-get($dtx-aside-config, menu), dark);
+
+// Aside close button
+.dtx-aside-close {
+	background-color: rgba(#fff, 0.2);
+
+	i {
+		color: rgba(#fff, 0.7);
+	}
+
+	&:hover {
+		background-color: dtx-brand-color();
+
+		i {
+			color: dtx-brand-color(inverse);
+		}
+	}
+}
+
+// Modify icon color for flaticon2 icons
+.dtx-aside {
+	.dtx-aside-menu {
+		> .dtx-menu__nav {
+			.dtx-menu__item {
+				> .dtx-menu__link:not(.dtx-menu__link--active):not(.dtx-menu__link--here):not(.dtx-menu__link--hover) {
+					[class^="flaticon2-"],
+					[class*=" flaticon2-"] {
+						color: #434d6b;
+					}
+				}
+			}
+		}
+	}
+}

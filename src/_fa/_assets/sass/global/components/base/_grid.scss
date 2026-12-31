@@ -1,0 +1,32 @@
+//
+// Grid
+//
+
+
+
+
+@include dtx-grid-generate(general);
+
+@include dtx-desktop {
+	@include dtx-grid-generate(desktop);
+}
+
+@include dtx-desktop-xl {
+	@include dtx-grid-generate(desktop-xl);
+}
+
+@include dtx-desktop-and-tablet {
+	@include dtx-grid-generate(desktop-and-tablet);
+}
+
+@include dtx-tablet {
+	@include dtx-grid-generate(tablet);
+}
+
+@include dtx-tablet-and-mobile {
+	@include dtx-grid-generate(tablet-and-mobile);
+}
+
+@include dtx-mobile {
+	@include dtx-grid-generate(mobile);
+}

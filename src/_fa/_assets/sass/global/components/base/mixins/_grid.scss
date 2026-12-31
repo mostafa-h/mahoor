@@ -1,0 +1,119 @@
+//
+// Grid Mixins
+//
+
+
+
+
+@mixin dtx-grid-generate($mode) {
+	$mode-class: '';
+	$mode-dir: '';
+
+	// Grid mode
+	@if ($mode == general) {
+		$mode-class: ":not(.dtx-grid--desktop):not(.dtx-grid--desktop-and-tablet):not(.dtx-grid--tablet):not(.dtx-grid--tablet-and-mobile):not(.dtx-grid--mobile)";
+	} @else {
+		$mode-class: ".dtx-grid--" + $mode;
+		$mode-dir: "-" + $mode;
+	}
+
+	// Horizontal grid
+	.dtx-grid.dtx-grid--hor#{$mode-dir}#{$mode-class} {
+		display: flex;
+		flex-direction: column;
+
+		&.dtx-grid--root {
+			flex: 1;
+			-ms-flex: 1 0 0px; // IE10-11 fix
+		}
+		
+		> .dtx-grid__item {
+			flex: none;
+
+			&.dtx-grid__item--fluid,
+			&.dtx-grid__item--fluid#{$mode-dir} {
+				flex: 1 0 auto;
+				//-ms-flex: 1 0 0px;  // IE10-11 fix
+			}	
+		}
+
+		// flex ordering
+		@for $i from 1 through 12 {
+			> .dtx-grid__item.dtx-grid__item--order-#{$i}#{$mode-dir} {
+				order: $i;
+			}
+		}
+	}
+
+	// Vertical grid
+	.dtx-grid.dtx-grid--ver#{$mode-dir}#{$mode-class} {
+		display: flex;
+		flex-direction: row;
+
+		&.dtx-grid--root {
+			flex: 1;
+			-ms-flex: 1 0 0px;  // IE10-11 fix
+		}
+		 
+		> .dtx-grid__item {
+			flex: 0 0 auto;
+
+			&.dtx-grid__item--fluid,
+			&.dtx-grid__item--fluid#{$mode-dir} {
+				flex: 1 auto; 
+				-ms-flex: 1 0 0px;  // IE10-11 fix
+				min-width: 0;
+
+				@include dtx-hack-ie {
+					min-width: none;  // IE10-11 fix
+				}				
+			}			 
+		}
+
+		// flex ordering
+		@for $i from 1 through 12 {
+			> .dtx-grid__item.dtx-grid__item--order-#{$i}#{$mode-dir} {
+				order: $i;
+			}
+		}
+	}	 
+
+	// Grid item order
+	.dtx-grid {
+		z-index: 1;
+		/*overflow-y: scroll;*/
+		// horizontal items aligment
+		&.dtx-grid--center {
+			align-content: center;
+		}	
+
+		&.dtx-grid--stretch {
+			align-items: stretch;
+		}	
+
+		// vertical item alignment
+		> .dtx-grid__item {
+			max-width:100%;
+			
+			&.dtx-grid__item--top {
+				align-self: flex-start;
+			}
+
+			&.dtx-grid__item--middle {
+				align-self: center;
+			}
+		 
+
+			&.dtx-grid__item--bottom {
+				align-self: flex-end;
+			}
+		}
+
+		// flex ordering
+		@for $i from 1 through 12 {
+			> .dtx-grid__item.dtx-grid__item--order-#{$i} {
+				order: $i;
+			}
+		}
+	}
+}

@@ -1,0 +1,216 @@
+//
+// User Profile 1
+//
+
+
+
+.dtx-widget {
+    &.dtx-widget--user-profile-1 {
+        padding-bottom: 1.7rem;
+
+        .dtx-widget__head {
+            display: flex;
+            align-items: flex-start;
+
+            .dtx-widget__media {
+                img {
+                    width: 90px;
+                    max-width: 100%;
+
+                    @include dtx-rounded {
+                        border-radius: 8px;
+                    }  
+                }
+            }
+
+            .dtx-widget__content {
+                padding-left: 1.6rem;
+
+                .dtx-widget__section {
+                    .dtx-widget__username {
+                        font-size: 1.3rem;
+                        color: dtx-base-color(label, 4);
+                        font-weight: 500;
+
+                        &:hover {
+                            color: dtx-brand-color();
+                            transition: color 0.3s ease;
+                        }
+
+                        i {
+                            font-size: 1.1rem; 
+                            padding-left: 0.4rem;
+                        }                        
+                    }
+
+                    .dtx-widget__subtitle {
+                        font-size: 1;
+                        display: block;
+                        padding: 0.25rem 0 0 0;
+                        font-weight: 500;
+                        color: dtx-base-color(label, 2);
+                    }
+                }
+
+                .dtx-widget__action {
+                    margin-top: 1rem;
+
+                    .btn {
+                        margin-right: 0.4rem;
+                        font-weight: 600;
+                        padding: 0.3rem 1rem;
+                    }
+                }
+            }
+        }
+
+        .dtx-widget__body {
+            .dtx-widget__content {
+                padding: 1.9rem 0 2.1rem 0;
+
+                .dtx-widget__info {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding-bottom: 0.5rem;
+
+                    .dtx-widget__label {
+                        color: dtx-base-color(label, 4);
+                        font-weight: 500;
+                    }
+
+                    .dtx-widget__data {
+                        color: dtx-base-color(label, 2);
+                        font-weight: 400;                       
+                    }
+
+                    a.dtx-widget__data:hover {
+                        color: dtx-brand-color();
+                        transition: color 0.3s ease;                         
+                    }
+
+                    &:last-child {
+                        padding-bottom: 0;
+                    }
+                }                          
+            }
+
+            .dtx-widget__items {
+                .dtx-widget__item {
+                    display: flex;                  
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 0.9rem 1.05rem 0.9rem 0.6rem;
+                    margin: 0.4rem 0;
+
+                    &.dtx-widget__item--active {
+                        transition: color 0.3s ease;
+                        background: #f2f3f7;                       
+
+                        @include dtx-rounded {
+                            border-radius: $dtx-border-radius;
+                        }                       
+
+                        .dtx-widget__section {
+                            .dtx-widget__desc {
+                                color: dtx-brand-color();
+                            }
+
+                            .dtx-widget__icon {
+                                .dtx-svg-icon g [fill] {
+                                    fill: dtx-brand-color();
+                                }
+                            }
+                        }                        
+                    }
+
+                    .dtx-widget__section {
+                        .dtx-widget__icon {
+                            svg {
+                                width: 2rem;
+                                height: 1.5rem;                             
+                            } 
+                            
+                            .dtx-svg-icon g [fill] {
+                                fill: dtx-base-color(label, 2);
+                            }
+                        }
+
+                        .dtx-widget__desc {
+                            color: dtx-base-color(label, 2);
+                            font-weight: 500;
+                            padding-left: 0.3rem;                      
+                        } 
+                    }    
+
+                    &:hover {                        
+                        transition: color 0.3s ease;
+                        background: #f2f3f7;
+                        cursor: pointer;
+
+                        @include dtx-rounded {
+                            border-radius: $dtx-border-radius;
+                        }                          
+                        
+                        .dtx-widget__desc {
+                            color: dtx-brand-color();
+                        }
+
+                        .dtx-widget__icon {
+                            .dtx-svg-icon g [fill] {
+                                fill: dtx-brand-color();
+                            }
+                        }
+                    }                     
+                } 
+            }
+        }
+    }
+
+    .dtx-portlet__body.dtx-portlet__body--fit-y & {
+        margin-top: -10px;
+    }
+}    
+
+
+@include dtx-tablet-and-mobile {
+    .dtx-widget {
+        &.dtx-widget--user-profile-1 {
+            padding-bottom: 1.2rem;
+    
+            .dtx-widget__head {
+                .dtx-widget__media {
+                    img {
+                        max-width: 60px;                       
+                    }
+                }    
+                
+                .dtx-widget__content {
+                    .dtx-widget__section {
+                        .dtx-widget__username {
+                            font-size: 1.1rem;
+                            color: dtx-base-color(label, 4);
+                            font-weight: 500;        
+                        }
+                    }
+    
+                    .dtx-widget__action {
+                        margin-top: 0.5rem;
+    
+                        .btn {
+                            margin-right: 0.4rem;
+                            font-weight: 500;
+                            padding: 0.25rem 1.25rem;
+                        }
+                    }
+                }
+            }
+    
+            .dtx-widget__body {
+                .dtx-widget__content {
+                    padding-bottom: 2rem;         
+                }              
+            }
+        }
+    }    
+}

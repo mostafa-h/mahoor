@@ -1,0 +1,72 @@
+//
+// Brand Light Skin
+//
+
+
+
+// Include global config
+@import "../../../../config";
+
+// Include layout config
+@import "../../config";
+
+// Include header config
+@import "../../header/config";
+
+// Include aside config
+@import "../../aside/config";
+
+// Desktop mode
+@include dtx-desktop {
+	.dtx-aside__brand {
+	    background-color: dtx-get($dtx-layout-skins, light);
+    	box-shadow: none;
+
+    	.dtx-aside__brand-tools {
+			svg {
+				g {
+					[fill] {
+						fill: dtx-brand-color();
+					}
+				}
+			}
+			//@include dtx-burger-icon-skin(dtx-aside__brand-aside-toggler, (default: lighten(#b4b8ce, 10%), hover: dtx-brand-color(), active: dtx-brand-color()) );
+		}
+	}
+}
+
+// Tablet and mobile mode
+@include dtx-tablet-and-mobile {
+	.dtx-header-mobile {
+		background-color: dtx-get($dtx-layout-skins, light);
+		border-bottom: 1px solid #eff0f6;
+
+		// Minimize
+		.dtx-header-mobile--fixed.dtx-header--minimize & {
+			border-bottom: 0;
+			box-shadow: 0px 1px 9px -3px rgba(0,0,0,0.1);
+		}
+
+		.dtx-header__topbar--mobile-on & {
+			box-shadow: none;
+		}
+
+		// Toolbar
+		.dtx-header-mobile__toolbar {
+			@include dtx-burger-icon-skin(dtx-header-mobile__toggler, (default: #b4b8ce, hover: dtx-brand-color(), active: dtx-brand-color()) );
+
+			.dtx-header-mobile__topbar-toggler {
+				i {
+					color: #b4b8ce;
+				}
+
+				&.dtx-header-mobile__topbar-toggler--active,
+				&:hover {
+					i {
+						color: dtx-brand-color();
+					}
+				}
+			}
+		}
+	}
+}

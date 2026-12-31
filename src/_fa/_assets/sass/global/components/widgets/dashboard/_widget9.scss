@@ -1,0 +1,45 @@
+//
+// Widget9
+//
+
+
+
+
+.dtx-widget9 {
+    padding: 2.2rem;
+        
+    .dtx-widget9__header {
+        padding: 1.1rem 0;
+        margin-bottom: 0.5rem;
+
+        .dtx-widget9__title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0;
+            color: dtx-base-color(label, 3);
+        }
+
+        .dtx-widget9__desc {
+            display: inline-block;
+            margin-top: 0.2rem;
+            color: dtx-base-color(label, 2);
+        }  
+
+        .dtx-widget9__text {
+            color: dtx-base-color(label, 2);
+        }             
+    }        
+
+    .dtx-widget9__chart {
+        position: relative;
+        margin-top: 0.5rem;
+
+        .dtx-widget9__stat {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: dtx-base-color(label, 2);
+        }           
+    }     
+} 
+
+

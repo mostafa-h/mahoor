@@ -1,0 +1,77 @@
+//
+// Form
+//
+
+
+
+.dtx-form {
+	.dtx-form__group {
+		&.dtx-form__group--inline {
+			display: table;
+			padding: 0;
+
+			> .dtx-form__label {
+				display: table-cell;
+				vertical-align: middle;
+				margin: 0;
+				padding-right: 1rem;
+
+				&.dtx-form__label-no-wrap {
+					white-space:nowrap;
+				}
+
+				> label {
+					margin: 0;
+				}
+			}
+
+			> .dtx-form__control {
+				display: table-cell;
+				vertical-align: middle;
+				margin: 0;
+				width: 100%;
+			}
+		}
+	}
+
+	// Action bar
+	.dtx-form__actions {
+		&.dtx-form__actions--right {
+			text-align: right;
+		}
+
+		&.dtx-form__actions--center {
+			text-align: center;
+		}
+	}
+
+	&.dtx-form--center{
+		width: 60%;
+		margin: 0 auto;
+	}
+}
+
+// Validation feedback
+.is-valid {
+	.valid-feedback {
+		display: inline-block;
+	}
+}
+
+.is-invalid {
+	.invalid-feedback {
+		display: inline-block;
+	}
+}
+
+@include dtx-desktop {
+	.dtx-form {
+		&.dtx-form--label-right {
+			.form-group {
+				label:not(.dtx-checkbox):not(.dtx-radio):not(.dtx-option) {
+					text-align: right;
+				}
+			}
+		}
+	}
+}

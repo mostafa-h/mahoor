@@ -1,0 +1,220 @@
+//
+// Base
+//
+
+@import "../../../vars";
+
+// Body
+body {
+	//background: $dtx-content-bg-color;
+	//background-color: #ffc57b;
+	background-color: $body-background;
+	//background-image: url("../../../pages/assets/headerbg.png");
+}
+
+// Base
+.dtx-subheader {
+	&.dtx-subheader--clear {
+		margin-bottom: 0 !important;
+	}
+}
+
+.MuiSnackbar-root {
+	.MuiSnackbarContent-message {
+		padding: 8px 0;
+		width: 100%;
+		direction: rtl;
+		text-align: right;
+	}
+	.MuiSnackbarContent-action {
+
+		left: -20px !important;
+		top: -13px !important;
+
+		.MuiIconButton-root {
+			background-color: #ffa000;
+			padding: 4px;
+			box-shadow: 0 0 5px rgba(68, 68, 68, .4);
+		}
+	}
+}
+
+// Desktop mode
+@include dtx-desktop {
+	// Page
+	.dtx-wrapper {
+
+		transition: dtx-get($dtx-aside-config, base, minimize, transition);
+
+
+		// Fixed Header
+		.dtx-header--fixed & {
+			//padding-top: dtx-get($dtx-header-config, base, desktop, default, height);
+			padding: 7rem 7rem 5rem 7rem;
+		}
+
+		// Fixed Content Head
+		.dtx-header--fixed.dtx-subheader--fixed.dtx-subheader--enabled & {
+			padding-top: dtx-get($dtx-header-config, base, desktop, default, height) + dtx-get($dtx-subheader-config, fixed, height);
+		}
+
+		// Fixed Aside
+		.dtx-aside--fixed & {
+			padding-left: dtx-get($dtx-aside-config, base, default, width);
+		}
+
+		// Minimize Aside
+		.dtx-aside--fixed.dtx-aside--minimize & {
+			padding-left: dtx-get($dtx-aside-config, base, minimize, width);
+			transition: dtx-get($dtx-aside-config, base, minimize, transition);
+		}
+	}
+
+	// Subheader
+	.dtx-subheader {
+		// Fixed subheader mode
+		.dtx-header--fixed.dtx-subheader--fixed & {
+			position: fixed;			
+			height: dtx-get($dtx-subheader-config, fixed, height);
+			top: dtx-get($dtx-header-config, base, desktop, default, height);
+			left: 0;
+			right: 0;
+			transition: all 0.3s ease;
+			z-index: dtx-get($dtx-header-config, base, desktop, fixed, zindex) - 3;
+			background-color: #fff;
+			box-shadow: 0px 10px 30px 0px rgba(82,63,105,0.08);
+			margin: 0;
+		}
+
+		// Fixed header, minimized header and fixed subheader
+		.dtx-header--fixed.dtx-header--minimize.dtx-subheader--fixed & {
+			top: dtx-get($dtx-header-config, base, desktop, fixed, minimizeHeight);
+			transition: top 0.3s ease;
+		}
+
+		.dtx-aside--enabled.dtx-subheader--fixed & {
+			left: dtx-get($dtx-aside-config, base, default, width);
+		}
+		
+		.dtx-subheader--fixed.dtx-aside--minimize-hover &,
+		.dtx-subheader--fixed.dtx-aside--minimize & {
+			left: dtx-get($dtx-aside-config, base, minimize, width);
+			transition: dtx-get($dtx-aside-config, base, minimize, transition);
+		}
+	}
+
+	// Container 
+	.dtx-container {
+		padding: 0;// dtx-get($dtx-page-padding, desktop);
+	}
+
+	// Content & fixed subheader mode
+	.dtx-subheader--enabled:not(.dtx-subheader--fixed) {
+		.dtx-content {
+			padding-top: 0;
+		}
+	}
+}
+
+//
+// Fixed container width change to fluid
+// Aside removed
+body:not(.dtx-aside--enabled) {
+	@include dtx-media-range( lg, $dtx-page-container-width + (2 * dtx-get($dtx-page-padding, desktop)) ) {
+		.dtx-container:not(.dtx-container--fluid) {
+			width: 100%;
+		}
+	}
+}
+
+// Default Aside
+.dtx-aside--enabled:not(.dtx-aside--minimize) {
+	@include dtx-media-range( lg, $dtx-page-container-width + $dtx-aside-default-width + (2 * dtx-get($dtx-page-padding, desktop)) ) {
+		.dtx-container:not(.dtx-container--fluid) {
+			width: 100%;
+		}
+	}
+}
+
+// Minimized Aside
+.dtx-aside--enabled.dtx-aside--minimize {
+	@include dtx-media-range( lg, $dtx-page-container-width + $dtx-aside-minimize-width + (2 * dtx-get($dtx-page-padding, desktop)) ) {
+		.dtx-container:not(.dtx-container--fluid) {
+			width: 100%;
+		}
+	}
+}
+
+// Tablet & mobile
+@include dtx-tablet-and-mobile {
+	// Page
+	.dtx-wrapper {
+		// Fixed Header
+		.dtx-header-mobile--fixed & {
+			padding-top: dtx-get($dtx-header-config, base, mobile, self, default, height);
+		}
+	}
+
+	// Container 
+	.dtx-container {
+		padding: 0; // dtx-get($dtx-page-padding, mobile)
+	}
+
+	// Content & fixed subheader mode
+	.dtx-subheader--enabled {
+		.dtx-content {
+			padding-top: 0;
+		}
+	}
+
+	.dtx-subheader--enabled.dtx-subheader--solid {
+		.dtx-subheader {
+			margin-bottom: dtx-get($dtx-page-padding, mobile);
+		}
+	}
+}
+
+
+.figures-wrapper {
+
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 0;
+
+	.stage__figure {
+
+		position: absolute;
+		//background-color: rgba(253, 244, 189, 1);
+		-webkit-box-sizing: border-box;
+		box-sizing: border-box;
+
+		&.first {
+			width: 0;
+			height: 0;
+			border-top: 15rem solid transparent;
+			border-bottom: 15rem solid transparent;
+			border-left: 30rem solid #eac1c5;
+			top: -5rem;
+			right: -8rem;
+			background-color: transparent;
+			-webkit-transform: rotate(-46deg);
+			transform: rotate(165deg);
+		}
+
+		&.second {
+			width: 35rem;
+			height: 35rem;
+			border-radius: 100%;
+			bottom: -12rem;
+			left: -14rem;
+			background-color: rgba(253, 244, 189, 1);
+		}
+
+	}
+
+}
