@@ -648,7 +648,8 @@ class ContractSignedStep extends Component {
                                   !this.state.contractAttorneyPower ||
                                   !this.state.contractUsage ||
                                   !this.state.contractSupplement ||
-                                  !this.state.contractCommitmentLetter
+                                  !this.state.contractCommitmentLetter ||
+                                  !this.state.contractBrokerCustomer
                                 }
                                 className={`submit--btn-primary ${clsx(
                                   {

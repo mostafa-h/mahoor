@@ -50,10 +50,12 @@
         100% { height: 0%; }
       }
     </style>
-    <script
-      crossorigin="anonymous"
-      src="js/polyfill.min.js?features=es2017%2Cdefault%2Ces2015%2Ces2016%2CIntl"
-    ></script>
+    <script>
+      // Internet Explorer only: this old polyfill bundle crashes modern browsers.
+      if (document.documentMode) {
+        document.write('<script src="%PUBLIC_URL%/js/polyfill.min.js"><\/script>');
+      }
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
@@ -65,7 +67,7 @@
   </body>
   <!---start GOFTINO code--->
   <script type="text/javascript">
-    !function(){var i="T0NZwU",a=window,d=document;function g(){var g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino_"+i);g.async=!0,g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}"complete"===d.readyState?g():a.attachEvent?a.attachEvent("onload",g):a.addEventListener("load",g,!1);}();
+    "%REACT_APP_MOCK%"!=="true"&&function(){var i="T0NZwU",a=window,d=document;function g(){var g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino_"+i);g.async=!0,g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}"complete"===d.readyState?g():a.attachEvent?a.attachEvent("onload",g):a.addEventListener("load",g,!1);}();
   </script>
   <!---end GOFTINO code--->
 </html>

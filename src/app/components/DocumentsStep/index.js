@@ -411,7 +411,7 @@ class DocumentsStep extends Component {
                       <Formik
                         enableReinitialize
                         initialValues={{
-                          brokerBranch: this.state.authorizationBranch && this.state.authorizationBranch.brokerBranch ? this.state.authorizationBranch.brokerBranch : {id: 1, name: "تهران اصلی"},
+                          brokerBranch: this.state.authorizationBranch && this.state.authorizationBranch.brokerBranch ? this.state.authorizationBranch.brokerBranch : "",
                           acquaintance: this.state.authorizationBranch && this.state.authorizationBranch.informedBy ? this.state.authorizationBranch.informedBy.id + '' : "",
                           description: this.state.authorizationBranch && this.state.authorizationBranch.informedBy ? this.state.authorizationBranch.informedBy.description : "",
                         }}
@@ -420,6 +420,12 @@ class DocumentsStep extends Component {
 
                           if (!values.brokerBranch) {
                             errors.brokerBranch = intl.formatMessage({
+                              id: "AUTH.VALIDATION.REQUIRED_FIELD"
+                            });
+                          }
+
+                          if (!values.acquaintance) {
+                            errors.acquaintance = intl.formatMessage({
                               id: "AUTH.VALIDATION.REQUIRED_FIELD"
                             });
                           }
@@ -546,7 +552,7 @@ class DocumentsStep extends Component {
                                               return setFieldValue("brokerBranch", v)
                                             }}
                                             searchText={"first"}
-                                            disabled={true}
+                                            disabled={claimedSpecialAccount || userProfile.registerByLink ? true : false}
                                             className={clsx("text-field", "authentication-centers-field")}
                                             name="brokerBranch"
                                             apiAddress={"/basicInfo/brokerBranch"}
@@ -600,6 +606,13 @@ class DocumentsStep extends Component {
 
                                             </RadioGroup>
                                           </FormControl>
+
+                                          {
+                                            Boolean(touched.acquaintance && errors.acquaintance) ?
+                                              <span className="dtx-form-error">{touched.acquaintance && errors.acquaintance}</span> :
+                                              <span className="dtx-form-info">{""}</span>
+                                          }
+
                                         </div>
 
                                         <div className="form-group description-field">

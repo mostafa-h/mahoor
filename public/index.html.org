@@ -16,10 +16,12 @@
       id="layout-styles-anchor"
       href="%PUBLIC_URL%/css/splash-screen.css"
     />
-    <script
-      crossorigin="anonymous"
-      src="js/polyfill.min.js?features=es2017%2Cdefault%2Ces2015%2Ces2016%2CIntl"
-    ></script>
+    <script>
+      // Internet Explorer only: this old polyfill bundle crashes modern browsers.
+      if (document.documentMode) {
+        document.write('<script src="%PUBLIC_URL%/js/polyfill.min.js"><\/script>');
+      }
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
