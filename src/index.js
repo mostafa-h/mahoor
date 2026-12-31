@@ -43,6 +43,14 @@ const { PUBLIC_URL } = process.env;
  */
 setupAxios(axios, store);
 
+/**
+ * Mock mode: fake server and demo panel. Left out of the bundle unless
+ * REACT_APP_MOCK is "true".
+ */
+if (process.env.REACT_APP_MOCK === "true") {
+  require("./mock").default({ store, persistor });
+}
+
 ReactDOM.render(
   <App
     store={store}

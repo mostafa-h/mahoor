@@ -1,5 +1,9 @@
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Running without a backend
+
+`npm run mock` starts the whole app with fake data. See [docs/MOCK_MODE.md](docs/MOCK_MODE.md).
+
 ## Available Scripts
 
 In the project directory, you can run:
