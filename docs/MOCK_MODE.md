@@ -5,7 +5,7 @@ Mock mode runs the whole app without a server. All data is invented and stays in
 ## Start it
 
 ```bash
-npm install --legacy-peer-deps --ignore-scripts
+npm install
 npm run mock
 ```
 
