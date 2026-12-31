@@ -1,0 +1,66 @@
+name: Build
+
+on:
+  push:
+    branches: [nexus]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build:mock
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  # Installers. Without the API_URL repository variable they are demo versions with invented data.
+  installers:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, name: linux, args: "--bundles deb,rpm,appimage" }
+          - { os: windows-latest, name: windows, args: "--bundles nsis,msi" }
+          - { os: macos-latest, name: macos, args: "--target universal-apple-darwin --bundles app,dmg" }
+    runs-on: ${{ matrix.os }}
+    env:
+      API_URL: ${{ vars.API_URL }}
+      APP_ENV: ${{ vars.APP_ENV }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: rustup update stable && rustup default stable
+      - if: matrix.name == 'macos'
+        run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - if: matrix.name == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev libdbus-1-dev xdg-utils
+      - run: npm ci
+      - name: Build installers
+        shell: bash
+        run: npm run ${{ vars.API_URL && 'desktop:build' || 'desktop:build:mock' }} -- ${{ matrix.args }}
+      - uses: actions/upload-artifact@v5
+        with:
+          name: nexus-id-${{ matrix.name }}
+          if-no-files-found: error
+          path: |
+            src-tauri/target/**/release/bundle/**/*.deb
+            src-tauri/target/**/release/bundle/**/*.rpm
+            src-tauri/target/**/release/bundle/**/*.AppImage
+            src-tauri/target/**/release/bundle/**/*.exe
+            src-tauri/target/**/release/bundle/**/*.msi
+            src-tauri/target/**/release/bundle/**/*.dmg
