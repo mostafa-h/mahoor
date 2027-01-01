@@ -52,7 +52,16 @@ const Help = ({ id, text, locked }: { id: string; text?: Text; locked?: boolean 
   const { t } = useLang();
   return text || locked ? <p className="help" id={id + "-h"}>{locked ? t(["دریافت شده از سجام، قابل تغییر نیست", "Received from Sejam, can’t be changed here"]) : t(text!)}</p> : null;
 };
-const ErrorLine = ({ id, text }: { id: string; text: string }) => <p className="err" id={id + "-e"} hidden={!text}><Icon name="warn" size={20} /><span>{text}</span></p>;
+/** Slides out from under the field. The old text stays until it has slid back. */
+export function ErrorLine({ id, text, role }: { id: string; text: string; role?: string }) {
+  const [shown, setShown] = useState(text);
+  useEffect(() => {
+    if (text) return setShown(text);
+    const timer = setTimeout(() => setShown(""), 320);
+    return () => clearTimeout(timer);
+  }, [text]);
+  return <div className="slip" data-on={!!text}><div><p className="err" id={id + "-e"} role={role} style={text || shown ? undefined : { visibility: "hidden" }}><Icon name="warn" size={20} /><span>{text || shown}</span></p></div></div>;
+}
 const cls = (wide?: boolean, bad?: string, more = "") => `f ${wide ? "wide" : ""} ${bad ? "bad" : ""} ${more}`;
 
 export function TextField(p: Base & { icon?: IconName; numeric?: boolean; money?: Text; ltr?: boolean; type?: "text" | "password" | "email"; auto?: string; max?: number; placeholder?: Text }) {
@@ -88,7 +97,7 @@ export function ChoiceField(p: Base & { options: Option[] }) {
             <span>{t(label)}{note && <small>{t(note)}</small>}</span>
           </label>
         ))}
-        <Glide to=".ch:has(:checked)" on={f.field.value} />
+        <Glide to=":checked" dot on={f.field.value} />
       </div>
       <ErrorLine id={f.id} text={f.error} />
     </fieldset>

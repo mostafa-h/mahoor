@@ -64,8 +64,8 @@ export function Shell({ children }: { children: ReactNode }) {
           <header id="top">
             <span className="lg" dir="ltr"><Mark /><span><Logo /></span></span>
             {signedIn ? <div className="segs" aria-hidden="true">{stages.map((s) => <i key={s.id} className={s.state ? "s-" + s.state : ""} />)}</div> : <span className="grow" />}
-            {at >= 0 && signedIn && <span className="count"><span className="sr">{t(["مرحله", "Stage"])} </span>{n(two(at + 1))} / {n("08")}</span>}
-            {signedIn && <span className="save" data-s={app.save} role="status"><Icon name={app.save === "error" ? "warn" : "lock"} size={20} />{t(saves[app.save])}</span>}
+            {signedIn && <span className="count" style={at < 0 ? { visibility: "hidden" } : undefined}><span className="sr">{t(["مرحله", "Stage"])} </span>{n(two(Math.max(0, at) + 1))} / {n("08")}</span>}
+            {signedIn && <span className="save" data-s={app.save} role="status"><Icon name={app.save === "error" ? "warn" : "lock"} size={20} /><span className="words">{Object.entries(saves).map(([k, v]) => <span key={k} data-on={k === app.save}>{t(v)}</span>)}</span></span>}
             <button type="button" className="txt" lang={lang === "fa" ? "en" : "fa"} onClick={() => setLang(lang === "fa" ? "en" : "fa")}>{lang === "fa" ? "English" : "فارسی"}</button>
           </header>
           {children}

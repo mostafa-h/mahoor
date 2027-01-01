@@ -14,14 +14,15 @@ function flatten(errors: object, path = ""): [string, string][] {
   });
 }
 
-export function ErrorSummary({ issues }: { issues: { id: string; text: string }[] }) {
+/** `again` changes with every failed attempt, and moves the focus here once more. */
+export function ErrorSummary({ issues, again }: { issues: { id: string; text: string }[]; again: number }) {
   const { t, n } = useLang(), box = useRef<HTMLDivElement>(null);
-  useEffect(() => box.current?.focus(), []);
+  useEffect(() => box.current?.focus(), [again]);
   return (
-    <div className="msg stop" ref={box} tabIndex={-1} role="alert"><Icon name="warn" /><div>
+    <div className="slip first"><div><div className="msg stop" ref={box} tabIndex={-1} role="alert"><Icon name="warn" /><div>
       <b>{t([`${n(issues.length)} مورد را بررسی کنید`, issues.length === 1 ? "Check 1 answer" : `Check ${issues.length} answers`])}</b>
       <ul>{issues.map((x) => <li key={x.id}><a href={"#" + x.id} onClick={(e) => { e.preventDefault(); const el = document.getElementById(x.id); (el?.matches("fieldset") ? el.querySelector<HTMLElement>("input") : el)?.focus(); el?.scrollIntoView({ block: "center" }); }}>{x.text}</a></li>)}</ul>
-    </div></div>
+    </div></div></div></div>
   );
 }
 
@@ -72,7 +73,7 @@ export function Form<T extends FieldValues>({ id, values, check, locked, draft, 
     <FormInfoContext.Provider value={info}>
       <FormProvider {...form}>
         <form id={id} className="form" noValidate autoComplete="off" onSubmit={(e) => { e.stopPropagation(); void submit(e); }}>
-          {issues.length > 0 && <ErrorSummary key={tries} issues={issues} />}
+          {issues.length > 0 && <ErrorSummary again={tries} issues={issues} />}
           {typeof children === "function" ? children(form) : children}
         </form>
       </FormProvider>

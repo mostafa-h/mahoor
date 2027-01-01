@@ -9,14 +9,14 @@ const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
 
 /* ---------- magnetic buttons and velocity tilt ---------- */
 const REACH = 46, PULL = 7, LEAN = 9;
-type Tilt = { x: number; y: number; vx: number; vy: number; tx: number; ty: number };
+type Tilt = { x: number; v: number; to: number };
 
-/** One set of listeners for the page. `.btn` leans towards the mouse; `[data-tilt]` tips with the speed of the pointer or the scroll. */
+/** One set of listeners for the page. `.btn` leans towards the mouse; `[data-tilt]` tips with the speed of the scroll, never with the mouse. */
 export function useMotion() {
   useEffect(() => {
     const quiet = matchMedia("(prefers-reduced-motion: reduce)"), mouse = matchMedia("(hover: hover) and (pointer: fine)");
     const tilts = new Map<HTMLElement | SVGElement, Tilt>(), pulled = new Set<HTMLElement>();
-    let frame = 0, last = { x: 0, y: 0, t: 0 }, scrolled = scrollY, scrolledAt = 0, point: { x: number; y: number } | null = null;
+    let frame = 0, scrolled = scrollY, scrolledAt = 0, point: { x: number; y: number } | null = null;
 
     const release = (b: HTMLElement) => { b.style.removeProperty("--mx"); b.style.removeProperty("--my"); pulled.delete(b); };
     const magnets = () => {
@@ -40,34 +40,30 @@ export function useMotion() {
       frame = 0;
       magnets();
       for (const [el, a] of tilts) {
-        a.vx = (a.vx + (a.tx - a.x) * 0.12) * 0.8; a.vy = (a.vy + (a.ty - a.y) * 0.12) * 0.8;
-        a.x += a.vx; a.y += a.vy; a.tx *= 0.86; a.ty *= 0.86;
-        if (!el.isConnected || Math.abs(a.x) + Math.abs(a.y) + Math.abs(a.vx) + Math.abs(a.vy) + Math.abs(a.tx) + Math.abs(a.ty) < 0.05) { el.style.transform = ""; tilts.delete(el); }
-        else el.style.transform = `perspective(700px) rotateX(${a.x.toFixed(2)}deg) rotateY(${a.y.toFixed(2)}deg)`;
+        a.v = (a.v + (a.to - a.x) * 0.12) * 0.8;
+        a.x += a.v;
+        a.to *= 0.86;
+        if (!el.isConnected || Math.abs(a.x) + Math.abs(a.v) + Math.abs(a.to) < 0.05) { el.style.transform = ""; tilts.delete(el); }
+        else el.style.transform = `perspective(700px) rotateX(${a.x.toFixed(2)}deg)`;
       }
       if (tilts.size) wake();
     };
     const wake = () => { frame ||= requestAnimationFrame(step); };
-    const push = (el: HTMLElement | SVGElement, x: number, y: number) => {
-      const a = tilts.get(el) ?? { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
-      a.tx = clamp(a.tx + x, LEAN); a.ty = clamp(a.ty + y, LEAN);
+    const push = (el: HTMLElement | SVGElement, x: number) => {
+      const a = tilts.get(el) ?? { x: 0, v: 0, to: 0 };
+      a.to = clamp(a.to + x, LEAN);
       tilts.set(el, a);
       wake();
     };
     const move = (e: PointerEvent) => {
       if (quiet.matches) return;
-      const dt = e.timeStamp - last.t, vx = (e.clientX - last.x) / dt, vy = (e.clientY - last.y) / dt;
-      const fresh = dt > 0 && dt < 80;
-      last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
       if (mouse.matches && e.pointerType === "mouse") { point = { x: e.clientX, y: e.clientY }; wake(); }
-      const el = (e.target as Element).closest?.<HTMLElement>("[data-tilt]");
-      if (el && fresh) push(el, -vy * 3, vx * 3);
     };
     const scroll = () => {
       const now = performance.now(), v = (scrollY - scrolled) / Math.max(8, now - scrolledAt), fresh = now - scrolledAt < 120;
       scrolled = scrollY;
       scrolledAt = now;
-      if (!quiet.matches && fresh) document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => push(el, -v * 1.6, 0));
+      if (!quiet.matches && fresh) document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => push(el, -v * 1.6));
     };
     const leave = () => pulled.forEach(release);
     addEventListener("pointermove", move, { passive: true });
@@ -82,9 +78,9 @@ export function useMotion() {
   }, []);
 }
 
-/* ---------- pill that glides to the chosen option ---------- */
-/** Put it last inside a positioned list. It sits behind the element that matches `to`. */
-export function Glide({ to, on, as: Tag = "i" }: { to: string; on: unknown; as?: "i" | "li" }) {
+/* ---------- marker that glides to the chosen option ---------- */
+/** Put it last inside a positioned list. It covers the element that matches `to`: as a pill behind a stage, or as the coloured `dot` of a radio button. */
+export function Glide({ to, on, dot, as: Tag = "i" }: { to: string; on: unknown; dot?: boolean; as?: "i" | "li" }) {
   const ref = useRef<HTMLElement>(null);
   const place = useCallback(() => {
     const pill = ref.current, el = pill?.parentElement?.querySelector<HTMLElement>(to);
@@ -100,7 +96,7 @@ export function Glide({ to, on, as: Tag = "i" }: { to: string; on: unknown; as?:
     o.observe(ref.current!.parentElement!);
     return () => o.disconnect();
   }, [place]);
-  return <Tag ref={ref as RefObject<never>} className="pill" aria-hidden="true" role={Tag === "li" ? "presentation" : undefined} />;
+  return <Tag ref={ref as RefObject<never>} className={dot ? "dot" : "pill"} aria-hidden="true" role={Tag === "li" ? "presentation" : undefined} />;
 }
 
 /* ---------- menus that open from what was pressed ---------- */

@@ -10,7 +10,7 @@ html[lang=fa]{--head:"Vazirmatn Variable",Arial,sans-serif;--text:"Vazirmatn Var
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding:90px 0 120px}
 body{margin:0;color:var(--noir);font:var(--t-body)/1.5 var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;
-  background:linear-gradient(115deg,transparent 0 46%,rgb(255 255 255/.05) 46% 58%,transparent 58%),linear-gradient(180deg,#7c8d90,#5f7176)}
+  background:linear-gradient(135deg,transparent 0 46%,rgb(255 255 255/.05) 46% 58%,transparent 58%),linear-gradient(180deg,#7c8d90,#5f7176)}
 h1,h2,h3,p,ol,ul,dl,dd,fieldset,legend{margin:0;padding:0;border:0}ol,ul{list-style:none}
 h1,h2,h3{font-family:var(--head);line-height:1.15}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
@@ -53,9 +53,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 #top{position:sticky;top:0;z-index:10;background:var(--powder);margin:0 22px;border-bottom:1.5px solid var(--rule);display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
 .lg{display:flex;align-items:center;gap:11px;font:700 18px/1 var(--head);white-space:nowrap}.lg .mark{width:29px}
 .segs{flex:1;width:100%;display:flex;gap:5px;max-width:330px;margin-inline:auto}.segs i{flex:1;height:7px;background:#93a5a6}.segs .s-done{background:var(--yellow)}.segs .s-now{background:var(--noir)}.segs .s-fix{background:var(--saffron)}
-.count{font:800 18px/1 var(--head);white-space:nowrap}
+.count{font:800 18px/1 var(--head);white-space:nowrap;font-variant-numeric:tabular-nums}
 .save{display:flex;align-items:center;gap:7px;font-weight:500;font-size:16px;white-space:nowrap;border-inline-start:1.5px solid var(--rule);padding-inline-start:18px}
-.save[data-s=saving] svg{animation:blink .7s steps(2) infinite}@keyframes blink{50%{opacity:.25}}.save[data-s=error]{background:var(--saffron);padding:6px 12px}
+.save[data-s=saving] svg{animation:blink .7s steps(2) infinite}@keyframes blink{50%{opacity:.25}}.save[data-s=error] .words{background:var(--saffron);box-shadow:0 0 0 5px var(--saffron)}
+/* every wording is laid out at once, so the longest one sets the width and nothing beside it moves */
+.words{display:grid}.words>span{grid-area:1/1;visibility:hidden}.words>[data-on=true]{visibility:visible}
 .txt{background:none;border:0;min-height:44px;padding:0 4px;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}.txt:hover{color:var(--teal);text-decoration-thickness:3px}
 
 /* ---------- stage ---------- */
@@ -219,6 +221,16 @@ input.sr:focus-visible+label{outline:3px solid var(--teal);outline-offset:2px;bo
 .ch input.sw:checked::before{inset-inline:25px 3px;background:var(--yellow);transition:inset-inline-start .32s .09s var(--glide),inset-inline-end .2s ease-out,inset-block .2s,background-color .2s}
 .ch input.sw:not(:checked)::before{transition:inset-inline-end .32s .09s var(--glide),inset-inline-start .2s ease-out,inset-block .2s,background-color .2s}
 .ch:active input.sw:not(:disabled)::before{inset-block:5px;inset-inline-end:19px}.ch:active input.sw:checked:not(:disabled)::before{inset-inline:19px 3px}
+/* radio buttons: only the coloured circle travels */
+.dot{position:absolute;z-index:1;top:0;left:0;opacity:0;pointer-events:none;border-radius:50%;border:3px solid var(--teal);background:var(--teal);box-shadow:inset 0 0 0 3px #fbfdfc}.dot[data-placed]{transition:transform .42s var(--glide),opacity .2s}
+.choices:has(.dot[data-placed]) .ch input[type=radio]:checked{border:1.5px solid #3d565e;background:#fbfdfc;box-shadow:none}.choices:has(.dot[data-placed]) .ch input[type=radio]:checked:focus-visible{box-shadow:0 0 0 2px var(--yellow)}
+.bad .choices:has(.dot[data-placed]) .ch input[type=radio]:checked{border:2px solid var(--noir);box-shadow:0 0 0 3px var(--saffron)}
+/* errors slide out from under the field, and the page makes room at the same pace */
+.slip{display:grid;grid-template-rows:0fr;margin-top:-7px;transition:grid-template-rows .3s cubic-bezier(.2,.8,.3,1),margin-top .3s cubic-bezier(.2,.8,.3,1)}.slip>div{overflow:hidden;min-height:0}
+.upload .slip{margin-top:-10px}.upload .slip[data-on=true]{margin-top:0}
+.slip .err{transform:translateY(-101%);transition:transform .3s cubic-bezier(.2,.8,.3,1)}.slip[data-on=true]{grid-template-rows:1fr;margin-top:0}.slip[data-on=true] .err{transform:none}
+.slip.first{grid-template-rows:1fr;margin-top:0;animation:room .35s cubic-bezier(.2,.8,.3,1)}.slip.first .msg{animation:drop .35s cubic-bezier(.2,.8,.3,1)}@keyframes room{from{grid-template-rows:0fr;margin-bottom:-16px}}@keyframes drop{from{transform:translateY(-100%)}}
+.slip.first>div{padding:5px;margin:-5px}#toast>div{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
 /* tap pill glide */
 .choices,.steps{position:relative;isolation:isolate}
 .pill,.steps li.pill{position:absolute;z-index:-1;top:0;left:0;opacity:0;pointer-events:none;border-radius:var(--r);background:#fbfdfc;box-shadow:inset 0 0 0 1.5px var(--rule)}.pill[data-placed]{transition:transform .42s var(--glide),width .3s,height .3s,opacity .2s}

@@ -68,7 +68,7 @@ export function Review() {
   return (
     <StageScreen bar={list && <><Back /><p /><HoldButton icon="shield" ready={agreed} busy={busy} onConfirm={finish}>{t(["برای ثبت نهایی نگه دارید", "Hold to complete registration"])}</HoldButton></>}>
       {!list ? <Loading error={data.error} retry={data.reload} /> : <>
-        {tries > 0 && !agreed && <ErrorSummary key={tries} issues={[{ id: "agree", text: t(["درستی اطلاعات را تایید کنید.", "Confirm that your information is correct."]) }]} />}
+        {tries > 0 && !agreed && <ErrorSummary again={tries} issues={[{ id: "agree", text: t(["درستی اطلاعات را تایید کنید.", "Confirm that your information is correct."]) }]} />}
         <section className="sum">
           <header><h2>{t(["خلاصه اطلاعات شما", "Your information summary"])}</h2><SearchExpand value={find} onChange={setFind} label={["جستجو در پاسخ ها", "Search your answers"]} /><button type="button" className="txt" aria-expanded={all} onClick={() => setAll(!all)}>{all ? t(["نمایش کوتاه", "Show less"]) : t(["نمایش همه پاسخ ها", "Show all answers"])}</button></header>
           {shown.map(({ s, brief, list: answers }) => (

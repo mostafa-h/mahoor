@@ -54,7 +54,7 @@ export function Agreements() {
   });
   return (
     <StageScreen bar={<><Back />{signed ? <><p /><Button busy={busy} onClick={() => void submit(() => app.advance("agreements"))}>{t(["ادامه", "Continue"])}</Button></> : <><p>{t([`${n(accepted.length)} از ${n(5)} سند تایید شده`, `${accepted.length} of 5 documents accepted`])}</p><Button icon="shield" busy={busy} onClick={sign}>{t(["امضا و ادامه", "Sign and continue"])}</Button></>}</>}>
-      {tries > 0 && issues.length > 0 && <ErrorSummary key={tries} issues={issues} />}
+      {tries > 0 && issues.length > 0 && <ErrorSummary again={tries} issues={issues} />}
       {signed && <Note kind="good">{t(["این قراردادها امضا شده اند. می توانید دوباره آن ها را بخوانید.", "These agreements are signed. You can still read them."])}</Note>}
       {lang === "en" && <Note>The legal text is in Persian only. The titles here are translations to help you.</Note>}
       <section className="docs">

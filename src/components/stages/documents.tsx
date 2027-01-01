@@ -7,7 +7,7 @@ import { HEARD_FROM, SPECIAL_BRANCH } from "@/lib/options";
 import { check, choice, reference } from "@/lib/rules";
 import type { Ref } from "@/lib/types";
 import { Icon } from "../art";
-import { ChoiceField, Group, ListField, Note, TextField } from "../fields";
+import { ChoiceField, ErrorLine, Group, ListField, Note, TextField } from "../fields";
 import { ErrorSummary, Form } from "../form";
 import { Progress } from "../motion";
 import { Back, Button, Loading, StageScreen } from "../shell";
@@ -56,7 +56,7 @@ export function Documents() {
   return (
     <StageScreen bar={data.data && <><Back /><p />{again ? <Button busy={busy} onClick={(e) => (missing.length ? refuse(e) : void finishUpload())}>{t(["ثبت مدارک", "Submit documents"])}</Button> : <Button type="submit" form="branch" busy={busy} onClick={refuse}>{app.fixing ? t(["ذخیره", "Save"]) : t(["ادامه", "Continue"])}</Button>}</>}>
       {!data.data ? <Loading error={data.error} retry={data.reload} /> : <>
-        {tries > 0 && missing.length > 0 && <ErrorSummary key={tries} issues={missing.map((d) => ({ id: "doc-" + d.id, text: t([`«${t(d.title)}» را بارگذاری کنید.`, `Upload your ${t(d.title).toLowerCase()}.`]) }))} />}
+        {tries > 0 && missing.length > 0 && <ErrorSummary again={tries} issues={missing.map((d) => ({ id: "doc-" + d.id, text: t([`«${t(d.title)}» را بارگذاری کنید.`, `Upload your ${t(d.title).toLowerCase()}.`]) }))} />}
         {again && <Note kind="warn">{t(["کارشناس از شما خواسته است مدارک را دوباره بارگذاری کنید.", "Our staff asked you to upload your documents again."])}</Note>}
         <section className="group"><h2>{t(["تصویر مدارک", "Pictures of your documents"])}</h2>
           <ul className="tips"><li>{t(["نوشته ها کاملا خوانا باشد.", "Make sure all the text is readable."])}</li><li>{t(["فایل jpg یا png، حداکثر ۱ مگابایت.", "Use a jpg or png file, 1 MB or smaller."])}</li><li>{t(["اگر صفحه توضیحات شناسنامه نوشته ای دارد، آن را در «سایر مدارک» بگذارید.", "If the notes page of your birth certificate has writing on it, add it under “Other documents”."])}</li></ul>
@@ -110,7 +110,7 @@ function Upload({ id, title, needed, src, onChange }: { id: string; title: Text;
       <p className="help" role="status">{busy ? t(["در حال ارسال…", "Uploading…"]) : src ? t(["بارگذاری شد", "Uploaded"]) : t(["هنوز فایلی انتخاب نشده", "No file yet"])}</p>
       <div className="acts"><input ref={input} type="file" id={"doc-" + id} className="sr" accept="image/jpeg,image/png" disabled={busy} onChange={(e) => choose(e.target.files?.[0])} /><label htmlFor={"doc-" + id} className={"btn alt small" + (busy ? " go" : "")}>{src ? t(["تعویض", "Replace"]) : t(["انتخاب فایل", "Choose file"])}<Progress on={busy} /></label>
         {src && <button type="button" className="txt" disabled={busy} onClick={() => void remove()}>{t(["حذف", "Remove"])}</button>}</div>
-      {error && <p className="err" role="alert"><Icon name="warn" size={20} /><span>{error}</span></p>}
+      <ErrorLine id={"doc-" + id} text={error} role="alert" />
     </div>
   );
 }

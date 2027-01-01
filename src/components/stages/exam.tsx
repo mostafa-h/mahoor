@@ -53,7 +53,7 @@ export function Exam() {
     <StageScreen bar={data.data && <><Back /><p>{t([`${n(EXAM.length - missing.length)} از ${n(EXAM.length)} پاسخ داده شده`, `${EXAM.length - missing.length} of ${EXAM.length} answered`])}</p>{passed ? <Button busy={busy} onClick={() => void submit(() => app.advance("exam"))}>{t(["ادامه", "Continue"])}</Button> : <Button busy={busy} onClick={send}>{t(["ثبت پاسخ ها", "Submit answers"])}</Button>}</>}>
       {!data.data ? <Loading error={data.error} retry={data.reload} /> : <>
         {failed && <div className="wide" role="alert"><Note kind="stop"><b>{t(["آزمون پذیرفته نشد", "You didn’t pass this time"])}</b>{failed}</Note></div>}
-        {tries > 0 && missing.length > 0 && <ErrorSummary key={tries} issues={missing.map((k) => ({ id: "q" + k, text: t([`به پرسش ${n(k)} پاسخ دهید.`, `Answer question ${k}.`]) }))} />}
+        {tries > 0 && missing.length > 0 && <ErrorSummary again={tries} issues={missing.map((k) => ({ id: "q" + k, text: t([`به پرسش ${n(k)} پاسخ دهید.`, `Answer question ${k}.`]) }))} />}
         {passed && <Note kind="good">{t(["آزمون را گذرانده اید. این ها پاسخ های شماست.", "You have passed the exam. These are your answers."])}</Note>}
         {lang === "en" && <Note>The exam is in Persian only.</Note>}
         {EXAM.map((x, i) => {
@@ -62,7 +62,7 @@ export function Exam() {
             <section className="group q" key={k} lang="fa" dir="rtl">
               <fieldset id={"q" + k} disabled={passed} className={"f" + (tries && !answers[k] ? " bad" : "")}>
                 <legend className="lab"><b className="qn">{n(k)}</b><span>{x.q}</span></legend>
-                <div className="choices one">{(["a", "b", "c", "d"] as const).map((o, j) => <label className="ch" key={o}><input type="radio" name={"q" + k} checked={answers[k] === String(j + 1)} onChange={() => answer(k, String(j + 1))} /><span>{x[o]}</span></label>)}<Glide to=".ch:has(:checked)" on={answers[k]} /></div>
+                <div className="choices one">{(["a", "b", "c", "d"] as const).map((o, j) => <label className="ch" key={o}><input type="radio" name={"q" + k} checked={answers[k] === String(j + 1)} onChange={() => answer(k, String(j + 1))} /><span>{x[o]}</span></label>)}<Glide to=":checked" dot on={answers[k]} /></div>
               </fieldset>
             </section>
           );
