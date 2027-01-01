@@ -5,6 +5,8 @@
   and shrinks or grows with the screen. Phones use the same settings, four slices to a row.
 */
 globalThis.NEXUS_SLICES = {
+  slant: 26.565,     // how much all slices lean, in degrees: 0 = upright, 45 = leaning a lot like /,
+                     // a minus number leans the other way like \. From -60 to 60.
   width: 124,        // width of every slice
   gap: 7,            // space between two slices
   start: 362,        // where the first slice begins; make it bigger if the names on the left touch a slice
@@ -27,10 +29,11 @@ globalThis.NEXUS_SLICES = {
       0      straight across
       30     goes down to the right, like \
       -30    goes up to the right, like /
-      A bigger number is steeper. It can go from -50 to 80. The slices lean like / themselves,
-      so below about -40 the tip gets very long and thin.
+      A bigger number is steeper. A cut that comes close to the direction of the
+      sides makes a very long, thin tip, so it stops before that: at -50 with the slant as it is now.
+      The other way it can go to 80.
 
-    or a name, in quotes:
+    or a name, in quotes (the degrees are for a slant of 26.565; the names follow the slant):
       "flat"            0
       "point"           about 50
       "point-reverse"   about -29; cuts as deep as "point", the other way

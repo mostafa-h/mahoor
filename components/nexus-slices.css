@@ -7,10 +7,8 @@
 .nxp-slice i{position:absolute;inset:0;mix-blend-mode:multiply}
 /* dark colours turn the page into light lines */
 .nxp-dark img{filter:grayscale(1) invert(1) brightness(.8)}.nxp-dark i{mix-blend-mode:screen}.nxp-dark b{position:absolute;top:0;bottom:0;filter:brightness(.35)}
-/* pale blades behind the others */
-.nxp-pale .nxp-wide::before,.nxp-pale .nxp-wide::after{content:"";position:absolute;background:currentColor;opacity:.06;z-index:-1}
-.nxp-wide::before{left:21%;top:0;width:25%;height:62%;clip-path:polygon(64% 0,100% 23%,36% 100%,0 77%)}
-.nxp-wide::after{left:66%;top:14%;width:33%;height:86%;clip-path:polygon(67% 0,100% 0,33% 100%,0 100%)}
+/* pale shapes behind the others */
+.nxp-pale{opacity:.06;z-index:-1}
 /* the names stand in the corner that the lean leaves free */
 .nxp-names{position:absolute;z-index:1;left:0;top:0}
 .nxp-names p{display:inline-block;margin:0 0 1.3cqw;padding:.55cqw 2cqw .55cqw 1cqw;background:#ffc801;color:#172b36;font-size:max(12px,1.15cqw);font-weight:700;letter-spacing:.06em;clip-path:polygon(0 0,100% 0,calc(100% - 1cqw) 100%,0 100%)}
