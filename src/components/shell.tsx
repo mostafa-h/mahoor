@@ -6,6 +6,7 @@ import { useLang, type Text } from "@/lib/i18n";
 import { STAGES, stageIndex, stageStatus } from "@/lib/stages";
 import { Arrow, Drawing, Hazard, Icon, Mark, Orb, type DrawingName } from "./art";
 import { DemoTools } from "./demo";
+import { Ornaments, ScrollGauge, StageGauge } from "./gauge";
 import { Glide, Progress, Skeleton, useMotion } from "./motion";
 
 const SYSTEM: Text = ["سامانه هویت دیجیتال", "Digital identity system"];
@@ -34,6 +35,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="skip" href="#main">{t(["رفتن به محتوا", "Skip to content"])}</a>
+      <Ornaments />{signedIn && <StageGauge stage={at >= 0 ? at + 1 : app.place === "start" ? 0 : STAGES.length} />}<ScrollGauge />
       <div className="shell">
         <aside id="side">
           <div className="brand"><Mark /><div><b dir="ltr"><Logo /></b><p className="mono up">{t(SYSTEM)}</p></div>
@@ -58,7 +60,7 @@ export function Shell({ children }: { children: ReactNode }) {
           )}
           <Orb /><div className="dash only" />
           <p className="mono up only">{t(["سامانه پیشرفته هویت", "Advanced identity platform"])}<br />{n("v1.0")}</p>
-          <div className="only"><Hazard n={4} /></div>
+          <div className="only base"><Hazard n={4} /><i aria-hidden="true" /></div>
         </aside>
         <div className="frame"><div className="panel">
           <header id="top">
