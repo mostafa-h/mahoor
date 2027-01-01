@@ -5,12 +5,12 @@
   and shrinks or grows with the screen. Phones use the same settings, four slices to a row.
 */
 globalThis.NEXUS_SLICES = {
-  slant: 26.565,     // how much all slices lean, in degrees: 0 = upright, 45 = leaning a lot like /,
+  slant: 20,     // how much all slices lean, in degrees: 0 = upright, 45 = leaning a lot like /,
                      // a minus number leans the other way like \. From -60 to 60.
-  width: 124,        // width of every slice
-  gap: 7,            // space between two slices
+  width: 160,        // width of every slice
+  gap: -10,            // space between two slices
   start: 362,        // where the first slice begins; make it bigger if the names on the left touch a slice
-  paleShapes: true,  // the two pale shapes behind the slices: true or false
+  paleShapes: false,  // the two pale shapes behind the slices: true or false
 
   /*
     One line is one slice, from left to right.
@@ -45,13 +45,10 @@ globalThis.NEXUS_SLICES = {
     x: 30         push this slice only to the right; x: -30 pushes it to the left
   */
   slices: [
-    { page: "01", title: "Personal identity",    colour: "#172b36", look: "drawing", y: 318, height: 290, top: "flat",  bottom: "flat" },
-    { page: "02", title: "Contact & address",    colour: "#ffc801", look: "number",  y: 130, height: 400, top: "point", bottom: "point" },
-    { page: "03", title: "Professional details", colour: "#8fa6a6", look: "drawing", y: 262, height: 380, top: "flat",  bottom: "flat" },
-    { page: "04", title: "Financial profile",    colour: "#114c5a", look: "number",  y: 20,  height: 410, top: "flat",  bottom: "point" },
-    { page: "05", title: "Agreements",           colour: "#ff9932", look: "drawing", y: 205, height: 450, top: "point", bottom: "flat" },
-    { page: "06", title: "Online trading exam",  colour: "#b9d0c8", look: "number",  y: 70,  height: 330, top: "flat",  bottom: "flat" },
-    { page: "07", title: "Documents",            colour: "#2e6f7e", look: "drawing", y: 290, height: 400, top: "point", bottom: "point" },
-    { page: "08", title: "Final review",         colour: "#ffdb5c", look: "number",  y: 105, height: 350, top: "spear", bottom: "flat" },
+    { page: "01", title: "Personal identity",    colour: "#172b36", look: "drawing", y: 100, height: 400, top: 0,  bottom: 0 },
+    { page: "02", title: "Contact & address",    colour: "#ffc801", look: "number",  y: 50,   height: 480, top: 0,  bottom: 0 },
+    { page: "03", title: "Professional details", colour: "#8fa6a6", look: "drawing", y: 150, height: 450, top: 0,  bottom: 0 },
+    { page: "04", title: "Financial profile",    colour: "#114c5a", look: "number",  y: 0,   height: 520, top: 0, bottom: 0 },
+    { page: "05", title: "Agreements",           colour: "#ff9932", look: "drawing", y: 100, height: 450, top: 0,  bottom: 0 },
   ],
 };
