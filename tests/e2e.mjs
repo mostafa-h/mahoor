@@ -149,12 +149,32 @@ const parts = {
     check("a list with no room below opens upwards", await page.locator("#placeOfIssue").evaluate((e) => { const l = e.parentElement.querySelector("ul"); return l.dataset.up === "true" && l.getBoundingClientRect().bottom <= e.getBoundingClientRect().top; }));
     await t.shot("up");
     await page.keyboard.press("Escape");
-    await t.jump(5);
+    await t.jump(8);
     await t.title("Final review");
     await page.waitForTimeout(600);
     check("the stage marker glides to the current stage", await page.evaluate(() => { const y = (s) => Math.round(document.querySelector(s).getBoundingClientRect().y); return Math.abs(y(".steps .pill") - y(".steps [data-s=now]")) <= 1; }));
     for (const [i, title] of ["Personal identity", "Contact & address", "Professional details", "Financial profile", "Agreements", "Online trading exam", "Documents", "Final review"].entries()) { await page.locator(".steps button").nth(i).click(); await t.title(title); }
     check("after one jump every stage opens from the side panel", true);
+    await page.locator("#foot button").first().click();
+    const names = async (q) => (await page.locator(q).allInnerTexts()).map((x) => x.replace(/\s+/g, " ").replace(" (complete)", "").trim());
+    const listed = (await names(".jumps button")).slice(1, 9), real = await names(".steps button");
+    check("the demo tools list the stages like the side panel", listed.length === 8 && listed.join() === real.join(), listed + " / " + real);
+    await t.click("Close");
+    for (const [i, title] of ["Set up your profile", "Personal identity", "Contact & address", "Professional details", "Financial profile", "Agreements", "Online trading exam", "Documents", "Final review"].entries()) {
+      await t.jump(i); await t.title(title);
+      if (i) check("the demo opens stage " + i, (await page.locator(".count").innerText()).includes("0" + i + " / 08"));
+    }
+    for (const [i, next] of [[2, "Professional details"], [4, "Agreements"]]) {
+      await t.jump(i);
+      await page.locator("#foot button").first().click();
+      await t.click("Fill in this screen");
+      await page.waitForFunction((q) => document.querySelector(q)?.value, i === 2 ? "#mobile" : "#assetsValue");
+      await t.next();
+      await t.title(next);
+    }
+    check("a stage opened halfway can be finished", true);
+    await t.jump(8);
+    await t.title("Final review");
     await t.click("Search your answers");
     await page.keyboard.type("postal");
     check("search keeps only matching answers", (await page.locator(".row8 dt").allInnerTexts()).every((x) => /postal/i.test(x)) && (await page.locator(".row8 dt").count()) === 2, String(await page.locator(".row8 dt").allInnerTexts()));
@@ -175,7 +195,7 @@ const parts = {
     t = await session("motion-calm", { motion: "reduce" }); page = t.page; check = t.check;
     await t.login();
     await t.title("Set up your profile");
-    await t.jump(5);
+    await t.jump(8);
     await t.title("Final review");
     await page.locator("#agree").check();
     await page.locator("#bar .btn").focus();
@@ -458,7 +478,7 @@ const parts = {
     check("an expired session continues where it stopped", await page.locator(".docs .ok").count() === 1);
 
     // Exam failed, then reopened by staff.
-    await t.jump(3);
+    await t.jump(6);
     await t.title("Online trading exam");
     await page.locator("#foot button").first().click();
     await page.getByLabel("Fail the exam").check();
@@ -470,12 +490,12 @@ const parts = {
     await page.locator("#foot button").first().click();
     await page.getByLabel("Fail the exam").uncheck();
     await t.click("Close");
-    await t.jump(7);
+    await t.jump(10);
     await t.title("Online trading exam");
     await t.next();
     await t.title("Your registration is in");
     check("a reopened exam returns to the end", true);
-    await t.jump(8);
+    await t.jump(11);
     await t.title("Documents");
     await t.text("Our staff asked you");
     await t.click("Submit documents");
@@ -495,7 +515,7 @@ const parts = {
     check("the bank sign-in opens in a new tab", (await link.getAttribute("href")).startsWith("https://ib.bpi.ir/") && (await link.getAttribute("target")) === "_blank");
     await page.reload();
     await t.title("Personal identity");
-    await t.jump(1);
+    await t.jump(3);
     await t.title("Professional details");
     await page.locator("#foot button").first().click();
     await t.click("Fill in this screen");
@@ -512,7 +532,7 @@ const parts = {
     check("answers stay after the account check", await page.getByLabel("Medium").isChecked());
     await t.next();
     await t.title("Agreements");
-    await t.jump(4);
+    await t.jump(7);
     await t.title("Documents");
     await t.text("You don’t need to visit a branch");
     for (const id of [1, 2]) { await page.locator("#doc-" + id).setInputFiles({ name: "a.png", mimeType: "image/png", buffer: PNG }); await page.locator(".upload img").nth(id - 1).waitFor(); }
@@ -558,7 +578,7 @@ const tour = (name, options) => async () => {
   await t.next();
   await page.locator("#mobile").waitFor();
   await t.shot("contact");
-  const seen = [["work", 1, "#job"], ["agreements", 2, ".docs"], ["exam", 3, "#q1"], ["documents", 4, ".uploads"], ["review", 5, ".sum"], ["sejam", 6, "#bar .quiet"]];
+  const seen = [["work", 3, "#job"], ["agreements", 5, ".docs"], ["exam", 6, "#q1"], ["documents", 7, ".uploads"], ["review", 8, ".sum"], ["sejam", 9, "#bar .quiet"]];
   for (const [n, i, wait] of seen) {
     await t.jump(i);
     await page.locator(wait).waitFor();
