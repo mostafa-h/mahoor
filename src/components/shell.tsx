@@ -40,7 +40,7 @@ export function Shell({ children }: { children: ReactNode }) {
       {signedIn && <StageGauge stage={at >= 0 ? at + 1 : app.place === "start" ? 0 : STAGES.length} />}<ScrollGauge />
       <div className="shell">
         <aside id="side">
-          <div className="brand"><Mark /><div><b dir="ltr"><Logo /></b><p className="mono up">{t(SYSTEM)}</p></div>
+          <div className="brand"><div><b dir="ltr"><Logo /></b><p className="mono up">{t(SYSTEM)}</p></div>
             {signedIn && <button type="button" className="menu" aria-expanded={menu} aria-controls="steps" onClick={() => setMenu(!menu)}>{t(["مراحل", "Stages"])}</button>}
           </div>
           <div className="dash only" />
@@ -65,10 +65,10 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="only base"><Hazard n={4} /><i aria-hidden="true" /></div>
           <i className="o-dots" aria-hidden="true" /><i className="bars" aria-hidden="true" />
         </aside>
-        <div className="frame"><i className="o-dots" aria-hidden="true" /><i className="bars" aria-hidden="true" /><div className="panel">
+        <div className="frame">{signedIn && <div className="segs" aria-hidden="true">{stages.map((s) => <i key={s.id} className={s.state ? "s-" + s.state : ""} />)}</div>}<i className="o-dots" aria-hidden="true" /><i className="bars" aria-hidden="true" /><div className="panel">
           <header id="top">
             <span className="lg" dir="ltr"><Mark /><span><Logo /></span></span>
-            {signedIn ? <div className="segs" aria-hidden="true">{stages.map((s) => <i key={s.id} className={s.state ? "s-" + s.state : ""} />)}</div> : <span className="grow" />}
+            <span className="grow" />
             {signedIn && <span className="count" style={at < 0 ? { visibility: "hidden" } : undefined}><span className="sr">{t(["مرحله", "Stage"])} </span>{n(two(Math.max(0, at) + 1))} / {n("08")}</span>}
             {signedIn && <span className="save" data-s={app.save} role="status"><Icon name={app.save === "error" ? "warn" : "lock"} size={20} /><span className="words">{Object.entries(saves).map(([k, v]) => <span key={k} data-on={k === app.save}>{t(v)}</span>)}</span></span>}
             <button type="button" className="txt" lang={lang === "fa" ? "en" : "fa"} onClick={() => setLang(lang === "fa" ? "en" : "fa")}>{lang === "fa" ? "English" : "فارسی"}</button>

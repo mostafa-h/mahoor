@@ -94,7 +94,7 @@ const parts = {
     const mid = await pill("#gender .dot");
     await page.waitForTimeout(700);
     check("the coloured circle glides to the chosen option", ok && mid !== first && mid !== (await at("Male")) && (await pill("#gender .dot")) === (await at("Male")), [first, mid].join(" "));
-    const places = () => page.evaluate(() => ["#top .lg", "#top .segs", "#top .count", "#top .save", "#top > .txt"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x, r.width].map((v) => v.toFixed(1)); }).join());
+    const places = () => page.evaluate(() => ["#top .lg", ".segs", "#top .count", "#top .save", "#top > .txt"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x, r.width].map((v) => v.toFixed(1)); }).join());
     await page.waitForTimeout(500);
     const saved = await places();
     await page.locator("#firstName").pressSequentially("ن");
