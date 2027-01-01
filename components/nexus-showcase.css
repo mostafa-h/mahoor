@@ -33,6 +33,22 @@
 .nxs-name h3{margin:0;font-size:20px;line-height:1.15;font-weight:700}.nxs-name p{margin:4px 0 0;font-size:14px;line-height:1.35}
 @media(max-width:1100px){.nxs-list button span{display:none}.nxs-list button{font-size:13px}}
 
+/* look="colour": five colours, one over each closed slice. Light colours keep the dark lines of the page, dark ones turn them light. */
+.nxs-look-colour li:nth-child(5n+1){--tone:#172b36;--on:#f1f6f4}.nxs-look-colour li:nth-child(5n+2){--tone:#ffc801;--on:#172b36}.nxs-look-colour li:nth-child(5n+3){--tone:#114c5a;--on:#f1f6f4}
+.nxs-look-colour li:nth-child(5n+4){--tone:#ff9932;--on:#172b36}.nxs-look-colour li:nth-child(5n){--tone:#8fa6a6;--on:#172b36}
+.nxs-look-colour .nxs-slice{isolation:isolate}.nxs-look-colour .nxs-name{z-index:1}
+.nxs-look-colour .nxs-slice::after{content:"";position:absolute;inset:0;background:var(--tone);mix-blend-mode:multiply;pointer-events:none;transition:opacity .5s}
+.nxs-look-colour .nxs-strips>li:not([data-on=true]) .nxs-slice img{filter:grayscale(1) contrast(1.1)}
+.nxs-look-colour .nxs-strips>li:is(:nth-child(5n+1),:nth-child(5n+3)) .nxs-slice::after{mix-blend-mode:screen}
+.nxs-look-colour .nxs-strips>li:is(:nth-child(5n+1),:nth-child(5n+3)):not([data-on=true]) .nxs-slice img{filter:grayscale(1) invert(1) brightness(.8)}
+.nxs-look-colour .nxs-strips>li[data-on=true] .nxs-slice::after{opacity:0}.nxs-look-colour .nxs-strips>li:not([data-on=true]):hover .nxs-slice::after{opacity:.8}
+@media(min-width:801px){
+  .nxs-look-colour .nxs-stage{display:grid;grid-template-columns:max-content minmax(0,1fr);align-content:center;align-items:center;gap:clamp(8px,1.4vw,24px)}
+  .nxs-look-colour .nxs-list{flex-direction:column;align-items:flex-start;gap:20px}.nxs-look-colour .nxs-list ol{flex-direction:column;gap:6px}
+  .nxs-look-colour .nxs-list button{gap:12px;padding-inline-start:14px;border-inline-start:4px solid color-mix(in srgb,var(--tone) 75%,currentColor)}
+  .nxs-look-colour .nxs-strips>li[data-on=true] .nxs-slice img{object-position:56% 50%}.nxs-look-colour .nxs-name div{max-width:min(520px,24vw)}
+  .nxs-look-colour .nxs-list [aria-current]{box-shadow:none;font-weight:700;border-inline-start-width:12px}}
+
 /* narrow screens: the slices lie on top of each other, lean the other way and show the phone pages */
 @media(max-width:800px){
   .nxs{--h:min(90vh,780px);--lean:30px;--gap:8px;--band:0px}

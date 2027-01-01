@@ -9,6 +9,7 @@ Pictures of the app on the branch `nexus`. All data in them is invented.
 | `screenshots/cutouts` | Stages 01 to 08 with only the panels, on a transparent ground |
 | `components`, `public/nexus` | The scrolling showcase: five slanted slices with a page in each, ready for a Next.js site |
 | `preview/index.html` | The showcase on its own. Open it in a browser |
+| `preview/colour.html` | A second look: links in a column, a colour over every slice but the open one |
 
 ## Put it in the portfolio
 
@@ -22,7 +23,7 @@ import { NexusShowcase } from "@/components/nexus-showcase";
 <NexusShowcase />
 ```
 
-It needs no other package. Titles, texts, colours and order are in the list `SCREENS` at the top of the component. `public/nexus` has pictures for all eight stages. No parent may have `overflow: hidden`, or the strips will not stay in place while scrolling (`overflow: clip` is fine).
+For the second look: `<NexusShowcase look="colour" />`. It needs no other package. Titles, texts, colours and order are in the list `SCREENS` at the top of the component. `public/nexus` has pictures for all eight stages. No parent may have `overflow: hidden`, or the strips will not stay in place while scrolling (`overflow: clip` is fine).
 
 ## Make the pictures again
 

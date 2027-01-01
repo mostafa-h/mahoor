@@ -12,7 +12,8 @@ const SCREENS: Screen[] = [
   { no: "08", title: "Final review", text: "Everything on one page, then hold to confirm.", tone: "yellow" },
 ];
 
-export function NexusShowcase({ screens = SCREENS, base = "/nexus" }: { screens?: Screen[]; base?: string }) {
+/** `look="colour"`: links in a column beside the slices, and a colour over every slice but the open one. */
+export function NexusShowcase({ screens = SCREENS, base = "/nexus", look = "plain" }: { screens?: Screen[]; base?: string; look?: "plain" | "colour" }) {
   const box = useRef<HTMLElement>(null), [at, setAt] = useState(0), count = screens.length;
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export function NexusShowcase({ screens = SCREENS, base = "/nexus" }: { screens?
   };
 
   return (
-    <section ref={box} className="nxs" aria-label="NEXUS / ID" style={{ "--count": count } as CSSProperties}>
+    <section ref={box} className={"nxs nxs-look-" + look} aria-label="NEXUS / ID" style={{ "--count": count } as CSSProperties}>
       <div className="nxs-stage">
         <nav className="nxs-list" aria-label="Screens">
           <p className="nxs-brand">NEXUS / ID</p>

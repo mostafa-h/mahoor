@@ -1,3 +1,4 @@
 import { createRoot } from "react-dom/client";
 import { NexusShowcase } from "../components/nexus-showcase";
-createRoot(document.getElementById("root")!).render(<NexusShowcase base="../public/nexus" />);
+const root = document.getElementById("root")!;
+createRoot(root).render(<NexusShowcase base="../public/nexus" look={root.dataset.look as "colour" | undefined} />);
