@@ -200,7 +200,7 @@ input.sr:focus-visible+label{outline:3px solid var(--teal);outline-offset:2px;bo
 .row8 .ch{grid-column:1/-1}.sum .row8:last-child{background:var(--mint)}.sum .row8:last-child .ch{padding:14px 0}
 .next{display:grid;gap:14px;margin-top:18px}.next li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px}.next b{background:var(--yellow);height:32px;display:grid;place-items:center;font-family:var(--mono)}.done .acts .btn{margin:0}.done .acts{margin-top:26px}
 #toast>div{max-width:620px;padding:12px 18px;white-space:pre-line}#toast>.stop{--bg:var(--saffron);--bc:var(--noir);color:var(--noir)}#toast svg{flex:none}
-.demo{width:min(520px,calc(100vw - 32px));border:2px solid var(--noir);background:var(--powder);color:var(--noir);padding:20px 24px 24px}.demo::backdrop{background:rgb(15 32 41/.7)}.demo header{display:flex;justify-content:space-between;align-items:center}.demo h3{font-size:16px;margin:18px 0 8px}.jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jumps button{min-height:44px;border:1.5px solid var(--rule);background:var(--mint);padding:8px 12px;text-align:start}.jumps button:hover{--bc:var(--noir)}
+.demo{width:min(520px,calc(100vw - 32px));border:2px solid var(--noir);background:var(--powder);color:var(--noir);padding:20px 24px 24px}.demo::backdrop{background:rgb(15 32 41/.7)}.demo header{display:flex;justify-content:space-between;align-items:center}.demo h3{font-size:16px;margin:18px 0 8px}.jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jumps button{display:flex;align-items:center;gap:12px;min-height:44px;border:1.5px solid var(--rule);background:var(--mint);padding:8px 12px;text-align:start}.jumps button:hover{--bc:var(--noir)}.jumps b{flex:none;min-width:1ch;font:700 15px/1 var(--mono)}
 
 @media(max-width:1180px){.uploads{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.twoup,.uploads,.captcha{grid-template-columns:minmax(0,1fr)}.captcha{gap:12px}.pic{margin:0}.inline{flex-direction:column}.legal{padding:14px 16px}.docs summary{padding:12px 13px;gap:11px}.quiet{padding:0 4px;gap:9px;font-size:15px}}
@@ -280,7 +280,7 @@ main>.skel{padding:10px 0}.form{position:relative}.skel.ghost{position:absolute;
 @layer cuts{
   *,::before,::after{--c1:10px;--c2:10px;--bw:var(--hair);--bc:var(--rule);--rw:0px;--ring:transparent;--bg:transparent;--icon:linear-gradient(transparent 0 0);--at:right 15px center}
   .btn{--c1:9px;--c2:9px}
-  .in,.seek,.date>button,.thumb{--c1:0px;--c2:8px}[dir=rtl] .date>button{--c2:0px}.err,.choices .ch,.chips li,.menu,.jumps button,.pic img,.pic span,.btn.small{--c1:9px;--c2:9px}.err{--c1:7px;--c2:7px}
+  .in,.seek,.date>button{--c1:0px;--c2:0px}.thumb{--c1:0px;--c2:8px}.err,.choices .ch,.chips li,.menu,.jumps button,.pic img,.pic span,.btn.small{--c1:9px;--c2:9px}.err{--c1:7px;--c2:7px}
   .cal td button,.docs .ok em,.bn .mono,.skel i{--c1:6px;--c2:6px}.skel i:first-child,.skel b{--c1:4px;--c2:4px}.ch input[type=checkbox]{--c1:6px;--c2:6px;--bg:#fbfdfc;--bc:#3d565e}
   .group::before,.skel>div,.docs details,.jumps button,.pic img,.pic span,.msg.sec{--bg:var(--mint)}.rec::before,.upload,.demo{--bg:var(--powder)}.combo ul,.cal,.chips li,.thumb{--bg:#fbfdfc}
   .combo ul,.cal,.demo{--bc:var(--noir);--bw:var(--thick)}#toast>div{--bg:var(--noir);--bc:var(--yellow)}.menu{--bc:#6f8a92}.thumb{--bc:#7f9793}.seek{--bc:transparent}

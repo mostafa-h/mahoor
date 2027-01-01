@@ -11,7 +11,7 @@ const JUMPS: [UserState, Text][] = [
 
 /** Shown in demo builds only. Reaches every screen without filling in the whole form. */
 export function DemoTools() {
-  const { t } = useLang(), app = useApp(), box = useRef<HTMLDialogElement>(null), button = useRef<HTMLButtonElement>(null);
+  const { t, n } = useLang(), app = useApp(), box = useRef<HTMLDialogElement>(null), button = useRef<HTMLButtonElement>(null);
   const [sejam, setSejam] = useState("none");
   const [failExam, setFail] = useState(false);
   const mock = () => import("@/lib/mock/server");
@@ -46,9 +46,9 @@ export function DemoTools() {
           <button type="button" className="btn" onClick={() => void fill()}>{t(["پر کردن این صفحه", "Fill in this screen"])}</button>
           <h3>{t(["رفتن به", "Go to"])}</h3>
           <div className="jumps">
-            {JUMPS.map(([s, l]) => <button key={s} type="button" onClick={run((m) => { m.jumpTo(s); if (s === "ProfileCreated") app.updateSession({ status: false, claimedSpecialAccount: undefined }); })}>{t(l)}</button>)}
-            <button type="button" onClick={run((m) => { m.jumpTo("WaitingForConfirmation"); m.patchUser({ enableExam: true }); })}>{t(["آزمون دوباره", "Exam reopened by staff"])}</button>
-            <button type="button" onClick={run((m) => { m.jumpTo("WaitingForConfirmation"); m.patchUser({ enableUpload: true }); })}>{t(["بارگذاری دوباره", "Upload reopened by staff"])}</button>
+            {JUMPS.map(([s, l], i) => <button key={s} type="button" onClick={run((m) => { m.jumpTo(s); if (s === "ProfileCreated") app.updateSession({ status: false, claimedSpecialAccount: undefined }); })}><b>{n(i + 1)}</b>{t(l)}</button>)}
+            <button type="button" onClick={run((m) => { m.jumpTo("WaitingForConfirmation"); m.patchUser({ enableExam: true }); })}><b>{n(JUMPS.length + 1)}</b>{t(["آزمون دوباره", "Exam reopened by staff"])}</button>
+            <button type="button" onClick={run((m) => { m.jumpTo("WaitingForConfirmation"); m.patchUser({ enableUpload: true }); })}><b>{n(JUMPS.length + 2)}</b>{t(["بارگذاری دوباره", "Upload reopened by staff"])}</button>
           </div>
         </> : <p>{t(["برای رفتن به صفحه ها اول وارد شوید.", "Sign in first to jump between screens."])}</p>}
         <h3>{t(["رفتار سرور", "Server behaviour"])}</h3>
