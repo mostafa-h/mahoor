@@ -9,7 +9,7 @@ function Scale({ root, side, marks }: { root: RefObject<HTMLDivElement | null>; 
   return (
     <div className="gauge" data-side={side} ref={root} aria-hidden="true">
       <div className="window"><div className="strip" style={{ height: (marks.length - 1) * STEP + 2 }}>{marks.map((m, i) => <span key={i} style={{ top: i * STEP }}>{m}</span>)}</div></div>
-      <i className="needle" /><b />
+      {side === "left" && <i className="needle" />}<b />
       <svg width="11" height="14" viewBox="0 0 11 14"><path d="M1.500 1.500 9.500 7l-8 5.500z" /></svg>
     </div>
   );
@@ -41,7 +41,7 @@ export function ScrollGauge() {
       frame = 0;
       const page = document.documentElement, max = page.scrollHeight - innerHeight, at = max > 4 ? Math.max(0, Math.min(1, scrollY / max)) : 0;
       root.current!.dataset.off = String(max <= 4);
-      turn(root.current!, at * 10, n(Math.round(at * 100)) + n("%"));
+      turn(root.current!, at * 10, n(Math.round(at * 100)));
     };
     const later = () => { frame ||= requestAnimationFrame(draw); };
     const scroll = () => { light(); later(); };
@@ -67,4 +67,4 @@ export function StageGauge({ stage }: { stage: number }) {
 }
 
 /** Patterns on the steel behind the panels. */
-export const Ornaments = () => <div className="orn" aria-hidden="true"><i className="o-dots" /><i className="o-bars" /><i className="o-lines" /><i className="o-holes" /></div>;
+export const Ornaments = () => <div className="orn" aria-hidden="true"><i className="o-dots" /><i className="o-dots low" /><i className="o-lines" /><i className="o-holes" /></div>;

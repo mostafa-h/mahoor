@@ -34,6 +34,20 @@ async function session(name, { width = 1440, height = 940, lang = "en", motion =
     shot: async (n) => {
       await page.waitForTimeout(800);
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      const odd = await page.evaluate(() => {
+        const all = [...document.querySelectorAll(".group:not(.plain),.rec,.msg,.sum,.docs details,.upload,.banner,.phase,.btn")].map((el) => ({ el, r: el.getBoundingClientRect() })).filter((b) => b.r.width), out = [];
+        // Which corners are really cut, asked from the browser itself.
+        const corners = ({ el, r }) => {
+          const at = el.matches(".group,.rec") ? "::before" : null, c = getComputedStyle(el, at);
+          const cut = parseFloat(c.getPropertyValue("--c1")), mirrored = c.clipPath.startsWith("polygon(0px 0px") || c.clipPath.startsWith("polygon(0 0");
+          if (!(cut > 0 && cut <= 10) || !c.clipPath.startsWith("polygon") || parseFloat(c.getPropertyValue("--c2")) !== cut) out.push(`${el.className || el.tagName} cut ${cut} ${c.clipPath}`);
+          return mirrored;
+        };
+        const boxes = all.map((b) => ({ ...b, mirrored: corners(b) }));
+        for (const a of boxes) for (const b of boxes) if (!a.el.matches(".phase,.btn") && !b.el.matches(".phase,.btn") && a.r.left < b.r.right - 8 && b.r.left < a.r.right - 8 && b.r.top >= a.r.bottom && b.r.top - a.r.bottom < 24 && a.mirrored === b.mirrored) out.push(`${a.el.className || a.el.tagName} over ${b.el.className || b.el.tagName}`);
+        return out;
+      });
+      if (odd.length) check(`${n}: stacked boxes mirror each other and cuts stay within 10px`, false, odd.join(" | "));
       if (wide > 0) check(`${n} fits the width`, false, `${wide}px too wide`);
       if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${name}_${n}.png`, fullPage: true });
     },
@@ -110,7 +124,7 @@ const parts = {
     await page.evaluate(() => scrollTo(0, 1e6));
     await page.waitForTimeout(120);
     const end = [await gauge.locator("b").textContent(), await gauge.getAttribute("data-live")];
-    check("the right scale follows the scroll and lights up", rest[0] === "0%" && rest[1] === null && end[0] === "100%" && end[1] === "", JSON.stringify([rest, end]));
+    check("the right scale follows the scroll and lights up", rest[0] === "0" && rest[1] === null && end[0] === "100" && end[1] === "", JSON.stringify([rest, end]));
     await page.waitForTimeout(600);
     check("and goes dark when the scroll stops", (await gauge.getAttribute("data-live")) === null);
     check("the left scale shows the stage", (await page.locator(".gauge[data-side=left] b").textContent()) === "01");
@@ -119,8 +133,8 @@ const parts = {
     await page.waitForTimeout(300);
     check("an open list leaves the Continue button free", await top("#bar .btn"));
     await page.keyboard.press("Escape");
-    const gap = await page.evaluate(() => { const g = document.querySelector(".gauge[data-side=right]"), b = g.querySelector("b"); b.textContent = "100%"; return b.getBoundingClientRect().left - g.querySelector("svg").getBoundingClientRect().right; });
-    check("100% fits beside the triangle", gap >= 3, gap);
+    const gap = await page.evaluate(() => { const g = document.querySelector(".gauge[data-side=right]"), b = g.querySelector("b"); b.textContent = "100"; return b.getBoundingClientRect().left - g.querySelector("svg").getBoundingClientRect().right; });
+    check("100 fits beside the triangle", gap >= 3, gap);
     await page.evaluate(() => dispatchEvent(new Event("resize")));
     const sw = page.getByRole("switch");
     await sw.focus();

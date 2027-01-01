@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { useApp } from "@/lib/app";
 import { isTauri, MOCK } from "@/lib/config";
 import { useLang, type Text } from "@/lib/i18n";
 import { STAGES, stageIndex, stageStatus } from "@/lib/stages";
 import { Arrow, Drawing, Hazard, Icon, Mark, Orb, type DrawingName } from "./art";
+import { watchStacks } from "@/lib/stack";
 import { DemoTools } from "./demo";
 import { Ornaments, ScrollGauge, StageGauge } from "./gauge";
 import { Glide, Progress, Skeleton, useMotion } from "./motion";
@@ -32,6 +33,7 @@ export function Shell({ children }: { children: ReactNode }) {
   } satisfies Record<typeof app.save, Text>;
   useEffect(() => setMenu(false), [app.place]);
   useMotion();
+  useLayoutEffect(watchStacks, []);
   return (
     <>
       <a className="skip" href="#main">{t(["رفتن به محتوا", "Skip to content"])}</a>
@@ -61,8 +63,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <Orb /><div className="dash only" />
           <p className="mono up only">{t(["سامانه پیشرفته هویت", "Advanced identity platform"])}<br />{n("v1.0")}</p>
           <div className="only base"><Hazard n={4} /><i aria-hidden="true" /></div>
+          <i className="bars" aria-hidden="true" />
         </aside>
-        <div className="frame"><div className="panel">
+        <div className="frame"><i className="bars" aria-hidden="true" /><div className="panel">
           <header id="top">
             <span className="lg" dir="ltr"><Mark /><span><Logo /></span></span>
             {signedIn ? <div className="segs" aria-hidden="true">{stages.map((s) => <i key={s.id} className={s.state ? "s-" + s.state : ""} />)}</div> : <span className="grow" />}

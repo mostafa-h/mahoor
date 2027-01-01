@@ -66,7 +66,7 @@ main{flex:1;padding:18px 22px 26px}
 .id{border-inline-end:1.5px solid var(--rule);padding-inline-end:24px}
 .id>div{position:sticky;top:78px;display:flex;flex-direction:column;height:min(100%,calc(100vh - 217px));min-height:max-content;isolation:isolate}.id .pd{margin-top:auto;padding-top:22px}
 .id>div::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:64%;--ink:#c3d2ce;background:var(--dots);-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
-.phase{display:inline-block;background:var(--yellow);font:700 14px/1 var(--mono);letter-spacing:.04em;padding:7px 20px 7px 22px;clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,7px 100%,0 calc(100% - 7px))}
+.phase{display:inline-block;background:var(--yellow);font:700 14px/1 var(--mono);letter-spacing:.04em;padding:7px 20px 7px 22px;--c1:6px;--c2:6px;clip-path:var(--cut)}
 .no{font:800 var(--t-number)/.86 var(--head);letter-spacing:-.05em;display:flex;align-items:flex-end;gap:10px;margin:14px 0 12px}.no::after{content:"";width:20px;height:20px;background:var(--yellow);flex:none;margin-bottom:.03em}
 html[lang=fa] .no{letter-spacing:0;line-height:1.1;margin:0}html[lang=fa] .no::after{margin-bottom:.34em}
 h1{font-size:var(--t-title);font-weight:800;text-transform:uppercase;letter-spacing:-.015em;line-height:1.05}html[lang=fa] h1{line-height:1.35;letter-spacing:0;font-weight:900}
@@ -75,13 +75,12 @@ h1{font-size:var(--t-title);font-weight:800;text-transform:uppercase;letter-spac
 .bp{width:100%;max-width:290px;display:block}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
 .form>*{grid-column:1/-1}.form>.half{grid-column:auto}
-.banner{width:100%;height:clamp(130px,15vw,190px);display:block;--c1:22px;--c2:22px;clip-path:var(--cut)}
-.bn{position:relative}.bn .haz{position:absolute;inset-inline-end:30px;bottom:0;height:22px}.bn .mono{position:absolute;inset-inline-end:22px;top:30px;color:#fff;background:rgb(23 43 54/.72);padding:3px 9px;direction:ltr}
+.banner{width:100%;height:clamp(130px,15vw,190px);display:block;clip-path:var(--cut)}
+.bn{position:relative}.bn .haz{position:absolute;inset-inline-end:16px;bottom:0;height:22px}.bn .mono{position:absolute;inset-inline-end:22px;top:30px;color:#fff;background:rgb(23 43 54/.72);padding:3px 9px;direction:ltr}
 .group{position:relative;isolation:isolate;padding:20px 22px 24px}
 .group::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mint);border:1.5px solid var(--rule)}
-.group::after{content:"";position:absolute;top:11px;inset-inline-end:12px;width:46px;height:12px;--ink:#a3b9b4;background:var(--lines)}.group:nth-of-type(even)::after{width:42px;height:14px;background:var(--holes)}
 
-.plain{padding:4px 0 8px}.plain::before,.plain::after{display:none}
+.plain{padding:4px 0 8px}.plain::before{display:none}
 .group>h2{font-size:var(--t-section);font-weight:700;margin-bottom:16px}
 .group.wait{padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}.group.wait::before{background:none;border-style:dashed;border-color:#7f9793}.group.wait>h2{margin:0;font-size:18px;color:var(--soft)}
 .group.wait .body,.group:not(.wait)>.open{display:none}
@@ -95,13 +94,13 @@ h1{font-size:var(--t-title);font-weight:800;text-transform:uppercase;letter-spac
 .half fieldset.solo>legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .opt{font-weight:400;color:var(--soft)}.help{font-size:var(--t-note);color:var(--soft);line-height:1.45}
 .in{width:100%;min-height:50px;padding:9px 14px;--bg:#fbfdfc;--bc:#5c757b;color:var(--noir);font-size:17px}
-.in:hover{--bc:var(--noir)}.in:focus{--bc:var(--teal);--bw:2.5px;--ring:var(--yellow);--rw:2.5px;outline:0}
+.in:hover{--bc:var(--noir)}.in:focus{--bc:var(--teal);--bw:var(--thick);--ring:var(--yellow);--rw:3px;outline:0}
 .in::placeholder{color:#5a6f75;opacity:1}.in:disabled{--bg:var(--mint);color:var(--soft);border-style:dashed}
 .box{position:relative}.box>svg{position:absolute;inset-inline-start:14px;top:14px;pointer-events:none}.box.i>.in{padding-inline-start:52px}
 .box.c>.in{padding-inline-end:46px}.clr{position:absolute;inset-inline-end:3px;top:3px;width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1;color:var(--soft)}.in:disabled~.clr{display:none}.clr:hover{color:var(--noir)}.in:placeholder-shown~.clr{display:none}
 select.in,.in.pick{appearance:none;padding-inline-end:42px;--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23172B36' stroke-width='2'%3E%3Cpath d='M1.500 1.500 7 7l5.500-5.500'/%3E%3C/svg%3E")}[dir=rtl] select.in,[dir=rtl] .in.pick{--at:left 15px center}
 .ltr{direction:ltr}[dir=rtl] .ltr{text-align:right}
-.bad .in:not(:focus){--bc:var(--noir);--bw:2px;--ring:var(--saffron);--rw:3px}
+.bad .in:not(:focus){--bc:var(--noir);--bw:var(--thick);--ring:var(--saffron);--rw:3px}
 .err{display:flex;gap:8px;align-items:flex-start;background:var(--saffron);padding:6px 11px;font-size:var(--t-note);font-weight:600;line-height:1.45}.err svg{flex:none;margin-top:1px}
 .choices{display:grid;gap:2px}.half .choices{grid-template-columns:minmax(0,1fr)}.choices{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 .ch{display:flex;align-items:flex-start;gap:15px;min-height:46px;padding:10px 6px;cursor:pointer;line-height:1.4}
@@ -110,7 +109,7 @@ select.in,.in.pick{appearance:none;padding-inline-end:42px;--icon:url("data:imag
 .ch input[type=radio]{border-radius:50%}.ch input[type=radio]:checked{border:3px solid var(--teal);box-shadow:inset 0 0 0 3px #fbfdfc;background:var(--teal)}
 .ch input[type=checkbox]:checked{--bg:var(--teal);--bc:var(--teal)}.ch input[type=checkbox]:checked::before{content:"";width:12px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg)}
 .ch:has(:checked){font-weight:600}.ch input:focus-visible{outline:3px solid var(--teal);box-shadow:0 0 0 2px var(--yellow)}
-.bad .ch input[type=radio]{border:2px solid var(--noir);box-shadow:0 0 0 3px var(--saffron)}.bad .ch input[type=checkbox]{--bc:var(--noir);--bw:2px;--ring:var(--saffron);--rw:3px}
+.bad .ch input[type=radio]{border:2px solid var(--noir);box-shadow:0 0 0 3px var(--saffron)}.bad .ch input[type=checkbox]{--bc:var(--noir);--bw:var(--thick);--ring:var(--saffron);--rw:3px}
 .combo{position:relative}.combo ul{position:absolute;z-index:12;inset-inline:0;top:calc(100% + 4px);background:#fbfdfc;border:1.5px solid var(--noir);max-height:250px;overflow:auto;}
 .combo li{padding:11px 14px;cursor:pointer}.combo li[aria-selected=true]{background:var(--yellow)}.combo li:hover{background:var(--mint)}
 .date{position:relative}.date .in{padding-inline-end:58px}.date>button{position:absolute;top:3px;inset-inline-end:3px;width:46px;height:44px;border:0;background:none;border-inline-start:1.5px solid var(--rule);display:grid;place-items:center}.date>button:hover{background:var(--yellow)}
@@ -246,7 +245,7 @@ input.sr:focus-visible+label{outline:3px solid var(--teal);outline-offset:2px;bo
 main>.skel{padding:10px 0}.form{position:relative}.skel.ghost{position:absolute;inset:0 0 auto;z-index:1;pointer-events:none;animation:leave .35s ease-out both}@keyframes leave{to{opacity:0}}
 [data-arrive]>:not(.ghost){animation:arrive .4s ease-out backwards}[data-arrive]>:nth-child(2){animation-delay:.05s}[data-arrive]>:nth-child(n+3){animation-delay:.1s}@keyframes arrive{from{opacity:0;transform:translateY(8px)}}
 /* search expand */
-.sum>header h2{flex:1}.seek{display:flex;align-items:center;position:relative;height:44px;border:1.5px solid transparent}.seek[data-open=true]{--bg:#fbfdfc;--bc:#5c757b}.seek:has(input:focus){--bc:var(--teal);--ring:var(--yellow);--rw:2.5px}
+.sum>header h2{flex:1}.seek{display:flex;align-items:center;position:relative;height:44px;border:1.5px solid transparent}.seek[data-open=true]{--bg:#fbfdfc;--bc:#5c757b}.seek:has(input:focus){--bc:var(--teal);--ring:var(--yellow);--rw:3px}
 .seek button{width:44px;height:42px;border:0;background:none;display:grid;place-items:center;flex:none}.seek button:hover{background:rgb(255 255 255/.6)}
 .seek input{width:0;border:0;padding:0;background:none;opacity:0;height:40px;transition:width .36s var(--glide),opacity .2s}.seek[data-open=true] input{width:210px;opacity:1;padding-inline-end:12px}.seek input:focus{outline:0;box-shadow:none}.seek input::placeholder{color:#5a6f75;opacity:1}
 .sum mark{background:var(--yellow);color:inherit}.none{padding:22px 20px;border-top:1.5px solid var(--rule)}
@@ -261,41 +260,49 @@ main>.skel{padding:10px 0}.form{position:relative}.skel.ghost{position:absolute;
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.btn{translate:none}.btn.go,.btn.go:disabled,.btn.alt.go{clip-path:var(--cut);background:var(--rule);color:var(--soft)}.prog{display:none}.hold.on .fill{transition:transform 1.1s steps(4)!important}}
 
 /* ---------- cut corners ---------- */
-/* Two cuts always face each other: top left and bottom right. Their size follows the box, about a fifth of its short side, and stops at 22px.
+/* Two cuts always face each other: top left and bottom right, or top right and bottom left in a box that stands under another one (see stack.ts).
+   Their size follows the box and stops at 10px.
    --c1, --c2: cuts   --bc, --bw: border   --ring, --rw: a second line inside it   --bg: fill */
-*,::before,::after{--cut:polygon(var(--c1) 0,100% 0,100% calc(100% - var(--c2)),calc(100% - var(--c2)) 100%,0 100%,0 var(--c1))}
+*,::before,::after{--g1:135deg;--g2:315deg;--cut:polygon(var(--c1) 0,100% 0,100% calc(100% - var(--c2)),calc(100% - var(--c2)) 100%,0 100%,0 var(--c1))}
+[data-flip=true],[data-flip=true]::before,[data-flip=true]::after,.err,.combo ul,.cal{--g1:225deg;--g2:45deg;--cut:polygon(0 0,calc(100% - var(--c1)) 0,100% var(--c1),100% 100%,var(--c2) 100%,0 calc(100% - var(--c2)))}
+/* Browsers round a 1.5px border down to whole screen dots, but not a slanted line. These are the rounded widths, so that both come out the same. --dot is one screen dot: the soft edge of a slanted line. */
+:root{--dot:1px;--hair:1px;--thick:2px}@media(min-resolution:1.25dppx){:root{--dot:.8px;--hair:.8px;--thick:1.6px}}@media(min-resolution:1.5dppx){:root{--dot:.6667px;--hair:1.3334px;--thick:2px}}@media(min-resolution:1.75dppx){:root{--dot:.5714px;--hair:1.1429px;--thick:1.7143px}}
+@media(min-resolution:2dppx){:root{--dot:.5px;--hair:1.5px;--thick:2px}}@media(min-resolution:2.5dppx){:root{--dot:.4px;--hair:1.2px;--thick:2px}}@media(min-resolution:3dppx){:root{--dot:.3333px;--hair:1.3334px;--thick:2px}}
 .btn,.err,.msg,.quiet,.choices .ch,.cal td button,.docs .ok em,.date>button,.skel b,.skel i,.bn .mono,
 .group::before,.rec::before,.in,.seek,.combo ul,.cal,.msg.sec,.sum,#toast>div,.menu,.chips li,.pic img,.pic span,.docs details,.upload,.thumb,.demo,.jumps button,.skel>div,.ch input[type=checkbox]{clip-path:var(--cut)}
 .group::before,.rec::before,.in,.seek,.combo ul,.cal,.msg.sec,.sum,#toast>div,.menu,.chips li,.pic img,.pic span,.docs details,.upload,.thumb,.demo,.jumps button,.skel>div,.ch input[type=checkbox]{border:var(--bw) solid var(--bc);box-shadow:inset 0 0 0 var(--rw) var(--ring);
-  --d1:calc(var(--c1)*.7071 + var(--bw));--d2:calc(var(--c2)*.7071 + var(--bw));
-  background:var(--icon) var(--at) no-repeat border-box,linear-gradient(135deg,var(--bc) var(--d1),var(--ring) 0 calc(var(--d1) + var(--rw)),transparent 0) border-box,linear-gradient(315deg,var(--bc) var(--d2),var(--ring) 0 calc(var(--d2) + var(--rw)),transparent 0) border-box,var(--bg) border-box}
+  --d1:calc(var(--c1)*.7071 + var(--bw) - var(--dot)/2);--d2:calc(var(--c2)*.7071 + var(--bw) - var(--dot)/2);
+  background:var(--icon) var(--at) no-repeat border-box,linear-gradient(var(--g1),var(--bc) var(--d1),var(--ring) calc(var(--d1) + var(--dot)) calc(var(--d1) + var(--rw)),transparent calc(var(--d1) + var(--rw) + var(--dot))) border-box,linear-gradient(var(--g2),var(--bc) var(--d2),var(--ring) calc(var(--d2) + var(--dot)) calc(var(--d2) + var(--rw)),transparent calc(var(--d2) + var(--rw) + var(--dot))) border-box,var(--bg) border-box}
 @layer cuts{
-  *,::before,::after{--c1:10px;--c2:10px;--bw:1.5px;--bc:var(--rule);--rw:0px;--ring:transparent;--bg:transparent;--icon:linear-gradient(transparent 0 0);--at:right 15px center}
-  .group::before,.sum,.sum::after,.demo,.skel>div{--c1:22px;--c2:22px}.rec::before,.upload,.cal{--c1:18px;--c2:18px}.msg,#toast>div,.docs details{--c1:12px;--c2:12px}
-  .in,.seek,.combo ul,.date>button,.thumb{--c1:0px}[dir=rtl] .date>button{--c2:0px}.err,.choices .ch,.chips li,.menu,.jumps button,.pic img,.pic span,.btn.small{--c1:9px;--c2:9px}.err{--c1:7px;--c2:7px}
+  *,::before,::after{--c1:10px;--c2:10px;--bw:var(--hair);--bc:var(--rule);--rw:0px;--ring:transparent;--bg:transparent;--icon:linear-gradient(transparent 0 0);--at:right 15px center}
+  .btn{--c1:9px;--c2:9px}
+  .in,.seek,.date>button,.thumb{--c1:0px;--c2:8px}[dir=rtl] .date>button{--c2:0px}.err,.choices .ch,.chips li,.menu,.jumps button,.pic img,.pic span,.btn.small{--c1:9px;--c2:9px}.err{--c1:7px;--c2:7px}
   .cal td button,.docs .ok em,.bn .mono,.skel i{--c1:6px;--c2:6px}.skel i:first-child,.skel b{--c1:4px;--c2:4px}.ch input[type=checkbox]{--c1:6px;--c2:6px;--bg:#fbfdfc;--bc:#3d565e}
   .group::before,.skel>div,.docs details,.jumps button,.pic img,.pic span,.msg.sec{--bg:var(--mint)}.rec::before,.upload,.demo{--bg:var(--powder)}.combo ul,.cal,.chips li,.thumb{--bg:#fbfdfc}
-  .combo ul,.cal,.demo{--bc:var(--noir);--bw:2px}#toast>div{--bg:var(--noir);--bc:var(--yellow)}.menu{--bc:#6f8a92}.thumb{--bc:#7f9793}.seek{--bc:transparent}
+  .combo ul,.cal,.demo{--bc:var(--noir);--bw:var(--thick)}#toast>div{--bg:var(--noir);--bc:var(--yellow)}.menu{--bc:#6f8a92}.thumb{--bc:#7f9793}.seek{--bc:transparent}
 }
 .thumb{border-style:dashed}.rec{position:relative;isolation:isolate}.rec::before{content:"";position:absolute;inset:0;z-index:-1}
 /* the summary's own rows would cover the slanted line, so it is drawn above them */
-.sum{position:relative}.sum::after{content:"";position:absolute;inset:-1.5px;pointer-events:none;background:linear-gradient(135deg,var(--rule) calc(22px*.7071 + 1.5px),transparent 0),linear-gradient(315deg,var(--rule) calc(22px*.7071 + 1.5px),transparent 0)}
+.sum{position:relative}.sum::after{content:"";position:absolute;inset:calc(-1*var(--hair));pointer-events:none;background:linear-gradient(var(--g1),var(--rule) calc(10px*.7071 + var(--hair) - var(--dot)/2),transparent calc(10px*.7071 + var(--hair) + var(--dot)/2)),linear-gradient(var(--g2),var(--rule) calc(10px*.7071 + var(--hair) - var(--dot)/2),transparent calc(10px*.7071 + var(--hair) + var(--dot)/2))}
 /* a cut box would cut off a focus ring around it, so the ring goes inside */
 .btn:focus-visible,.quiet:focus-visible,.cal button:focus-visible,.date>button:focus-visible,.menu:focus-visible,.chips button:focus-visible,.jumps button:focus-visible,.seek button:focus-visible,.docs summary:focus-visible,.legal:focus-visible,.msg:focus-visible{outline:3px solid var(--teal);outline-offset:-3px;box-shadow:inset 0 0 0 5px var(--yellow)}
 .btn:focus-visible,.cal [aria-pressed=true]:focus-visible{box-shadow:inset 0 0 0 5px #fff}
 .ch:has([type=checkbox]:focus-visible){outline:3px solid var(--teal);box-shadow:0 0 0 5px var(--yellow)}.ch input[type=checkbox]:focus-visible{outline:0}
 
 /* ---------- patterns ---------- */
-*,::before,::after{--ink:rgb(23 43 54/.34);
-  --lines:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 7px);
+/* Every size is a whole number of repeats, so no dot or line is ever cut. Slanted ones are straight stripes in a skewed box: all equally long and thick. */
+*,::before,::after{--ink:rgb(23 43 54/.45);
   --dots:radial-gradient(circle,var(--ink) 1.2px,transparent 1.7px) 0 0/15px 15px;
-  --holes:radial-gradient(circle,var(--ink) 1.9px,transparent 2.4px) 0 0/10px 14px,radial-gradient(circle,var(--ink) 1.9px,transparent 2.4px) 5px 7px/10px 14px}
+  --holes:conic-gradient(at 4px 4px,transparent 75%,var(--ink) 0) 0 0/8px 16px,conic-gradient(at 4px 4px,transparent 75%,var(--ink) 0) 4px 8px/8px 16px}
 .orn{position:fixed;inset:0 0 62px;z-index:-1;pointer-events:none}.orn i{position:absolute}
-.o-dots{left:16px;top:26px;width:45px;height:120px;--ink:rgb(23 43 54/.45)!important;background:var(--dots)}
-.o-bars{left:16px;bottom:26px;width:30px;height:150px;background:repeating-linear-gradient(135deg,rgb(23 43 54/.26) 0 11px,transparent 11px 25px)}
-.o-lines{right:16px;top:26px;width:44px;height:96px;background:var(--lines)}
-.o-holes{right:16px;bottom:30px;width:40px;height:98px;--ink:rgb(23 43 54/.5)!important;background:var(--holes)}
-.base{display:flex;align-items:center;justify-content:space-between}.base i{width:60px;height:21px;--ink:#070f14!important;background:var(--holes)}
+/* the panels lie on top of the dots */
+.o-dots{left:20px;top:7px;width:210px;height:135px;background:var(--dots)}.o-dots.low{left:auto;top:auto;right:20px;bottom:5px;width:300px}
+.o-lines{right:26px;top:40px;width:40px;height:82px;transform:skewY(-45deg);background:repeating-linear-gradient(var(--ink) 0 2px,transparent 2px 8px)}
+.o-holes{left:24px;bottom:24px;width:40px;height:92px;background:var(--holes)}
+.base{display:flex;align-items:center;justify-content:space-between}.base i{width:56px;height:28px;--ink:#070f14!important;background:var(--holes)}
+/* stripes along the notch that faces the margin */
+.bars{display:none}@media(min-width:1240px){.bars{display:block;position:absolute;z-index:-3;width:20px;height:calc(round(down,26% - 48px,28px) + 14px);transform:skewY(-45deg);background:repeating-linear-gradient(rgb(23 43 54/.3) 0 14px,transparent 14px 28px)}
+  #side .bars,[dir=rtl] .frame .bars{left:-20px;right:auto;top:round(16% + 17px,1px)}.frame .bars,[dir=rtl] #side .bars{right:-20px;left:auto;top:round(58% + 17px,1px)}}
 @media(max-width:1239px){.orn{display:none}}@media(max-height:700px){.orn{display:none}}
 
 /* ---------- gauges in the margins ---------- */
@@ -305,11 +312,11 @@ main>.skel{padding:10px 0}.form{position:relative}.skel.ghost{position:absolute;
 .strip{position:absolute;inset:109px 0 auto;--tick:rgb(23 43 54/.72);background:linear-gradient(var(--tick) 2px,transparent 0) var(--edge) 0/16px 80px repeat-y,linear-gradient(var(--tick) 1.5px,transparent 0) var(--edge) 0/9px 8px repeat-y}
 [data-side=right]{--edge:right}[data-side=left]{--edge:left}[data-side=left] .strip{transition:transform .8s cubic-bezier(.3,1.1,.4,1)}
 .strip span{position:absolute;margin-top:-6px;opacity:.6;font-weight:500;transition:opacity .15s}[data-side=right] .strip span{right:25px}[data-side=left] .strip span{left:25px}
-.needle{position:absolute;top:109px;width:22px;height:2px;background:var(--noir)}[data-side=right] .needle{right:0}[data-side=left] .needle{left:0}
+.needle{position:absolute;top:109px;width:22px;height:2px;background:var(--noir)}.needle{left:0}
 .gauge b{position:absolute;top:103px;font-weight:800;font-size:13px}[data-side=right] b{right:25px}[data-side=left] b{left:25px}
-.gauge svg{position:absolute;top:103px;fill:transparent;stroke:var(--noir);stroke-width:1.5;stroke-linejoin:round;transition:fill .25s}[data-side=right] svg{left:-2px}[data-side=left] svg{right:4px;transform:scaleX(-1)}
+.gauge svg{position:absolute;top:103px;fill:transparent;stroke:var(--noir);stroke-width:1.5;stroke-linejoin:round;transition:fill .25s}[data-side=right] svg{left:6px}[data-side=left] svg{right:6px;transform:scaleX(-1)}
 .gauge[data-live] svg{fill:var(--yellow);transition-duration:.05s}
-@media(min-width:1240px){.shell{padding-inline:78px;max-width:1596px}}@media(max-width:1239px){.gauge{display:none}}@media(max-height:560px){.gauge{display:none}}
+@media(min-width:1240px){.shell{padding-inline:94px;max-width:1628px}}@media(max-width:1239px){.gauge{display:none}}@media(max-height:560px){.gauge{display:none}}
 
 /* the icon stays above the cut box it stands in */
 .box>svg{z-index:1}
