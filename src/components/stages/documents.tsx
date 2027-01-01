@@ -9,6 +9,7 @@ import type { Ref } from "@/lib/types";
 import { Icon } from "../art";
 import { ChoiceField, Group, ListField, Note, TextField } from "../fields";
 import { ErrorSummary, Form } from "../form";
+import { Progress } from "../motion";
 import { Back, Button, Loading, StageScreen } from "../shell";
 import { useSubmit } from "./shared";
 
@@ -105,9 +106,9 @@ function Upload({ id, title, needed, src, onChange }: { id: string; title: Text;
   return (
     <div className={"upload" + (error ? " bad" : "")} role="group" aria-label={t(title)}>
       <h3>{t(title)}{!needed && <span className="opt"> ({t(["اختیاری", "optional"])})</span>}</h3>
-      <div className="thumb">{src ? <img src={src} alt={t(["تصویر بارگذاری شده", "Uploaded picture"]) + ": " + t(title)} /> : <Icon name="id" size={46} />}</div>
+      <div className="thumb" data-tilt="">{src ? <img src={src} alt={t(["تصویر بارگذاری شده", "Uploaded picture"]) + ": " + t(title)} /> : <Icon name="id" size={46} />}</div>
       <p className="help" role="status">{busy ? t(["در حال ارسال…", "Uploading…"]) : src ? t(["بارگذاری شد", "Uploaded"]) : t(["هنوز فایلی انتخاب نشده", "No file yet"])}</p>
-      <div className="acts"><input ref={input} type="file" id={"doc-" + id} className="sr" accept="image/jpeg,image/png" disabled={busy} onChange={(e) => choose(e.target.files?.[0])} /><label htmlFor={"doc-" + id} className="btn alt small">{src ? t(["تعویض", "Replace"]) : t(["انتخاب فایل", "Choose file"])}</label>
+      <div className="acts"><input ref={input} type="file" id={"doc-" + id} className="sr" accept="image/jpeg,image/png" disabled={busy} onChange={(e) => choose(e.target.files?.[0])} /><label htmlFor={"doc-" + id} className={"btn alt small" + (busy ? " go" : "")}>{src ? t(["تعویض", "Replace"]) : t(["انتخاب فایل", "Choose file"])}<Progress on={busy} /></label>
         {src && <button type="button" className="txt" disabled={busy} onClick={() => void remove()}>{t(["حذف", "Remove"])}</button>}</div>
       {error && <p className="err" role="alert"><Icon name="warn" size={20} /><span>{error}</span></p>}
     </div>

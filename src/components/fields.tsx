@@ -1,11 +1,12 @@
 "use client";
-import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { get as pick, useController, useFormContext } from "react-hook-form";
 import { column, DAY_MS, daysIn, fromParts, monthName, ms, partsOf, readDay, showDay, toDay, today, WEEK, type Day } from "@/lib/dates";
 import { toLatin, useLang, type Text } from "@/lib/i18n";
 import type { Option } from "@/lib/options";
 import { errorText } from "@/lib/rules";
 import { Icon, type IconName } from "./art";
+import { Glide, useOrigin } from "./motion";
 
 export type FormInfo = { labels: Map<string, Text>; locked: (name: string) => boolean };
 export const FormInfoContext = createContext<FormInfo>({ labels: new Map(), locked: () => false });
@@ -20,10 +21,24 @@ export const Group = ({ title, half, children }: { title?: Text; half?: boolean;
   return <section className={"group" + (half ? " half" : "")} aria-labelledby={title && id}>{title && <h2 id={id}>{t(title)}</h2>}<div className="fields">{children}</div></section>;
 };
 
+/* An error line that appears while the mouse is down moves the page, and the click then misses its button. So leaving a field counts once the press is over. */
+let pressed = false;
+if (typeof window !== "undefined") {
+  addEventListener("pointerdown", () => { pressed = true; }, true);
+  for (const e of ["pointerup", "pointercancel"]) addEventListener(e, () => { pressed = false; }, true);
+}
+const afterPress = (f: () => void) => {
+  if (!pressed) return f();
+  const go = () => { removeEventListener("pointerup", go); removeEventListener("pointercancel", go); setTimeout(f); };
+  addEventListener("pointerup", go);
+  addEventListener("pointercancel", go);
+};
+
 function useField({ name, label, disabled, optional }: Base) {
   const info = useContext(FormInfoContext), { control } = useFormContext(), { t } = useLang();
   info.labels.set(name, label);
-  const { field, formState } = useController({ name, control });
+  const { field: raw, formState } = useController({ name, control });
+  const field = { ...raw, onBlur: () => afterPress(raw.onBlur) };
   const error = pick(formState.errors, name) as { message?: string } | undefined;
   const id = name.replace(/\./g, "-"), locked = info.locked(name);
   return {
@@ -73,17 +88,19 @@ export function ChoiceField(p: Base & { options: Option[] }) {
             <span>{t(label)}{note && <small>{t(note)}</small>}</span>
           </label>
         ))}
+        <Glide to=".ch:has(:checked)" on={f.field.value} />
       </div>
       <ErrorLine id={f.id} text={f.error} />
     </fieldset>
   );
 }
 
+/** A yes/no switch. */
 export function CheckField(p: Base) {
   const f = useField(p);
   return (
     <div className={cls(p.wide, f.error)}>
-      <label className="ch"><input type="checkbox" ref={f.field.ref} id={f.id} checked={!!f.field.value} disabled={f.off} onChange={(e) => f.field.onChange(e.target.checked)} onBlur={f.field.onBlur} {...f.aria} /><span>{f.caption}</span></label>
+      <label className="ch"><input type="checkbox" role="switch" className="sw" ref={f.field.ref} id={f.id} checked={!!f.field.value} disabled={f.off} onChange={(e) => f.field.onChange(e.target.checked)} onBlur={f.field.onBlur} {...f.aria} /><span>{f.caption}</span></label>
       <Help id={f.id} text={p.help} /><ErrorLine id={f.id} text={f.error} />
     </div>
   );
@@ -106,7 +123,7 @@ export function SelectField(p: Base & { options: Option[] }) {
 
 /* ---------- a searchable list from the server ---------- */
 type Item = { id: number } & Record<string, unknown>;
-const fold = (s: string) => toLatin(s).replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").toLowerCase().trim();
+export const fold = (s: string) => toLatin(s).replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").toLowerCase().trim();
 const SHOWN = 60;
 
 export function ListField(p: Base & { load: () => Promise<Item[]>; show?: "name" | "title"; many?: boolean; onPick?: () => void }) {
@@ -115,9 +132,10 @@ export function ListField(p: Base & { load: () => Promise<Item[]>; show?: "name"
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState<string | null>(null);
   const [active, setActive] = useState(0);
-  const ul = useRef<HTMLUListElement>(null);
+  const ul = useRef<HTMLUListElement>(null), box = useRef<HTMLDivElement>(null);
   const chosen: Item[] = p.many ? ((f.field.value as Item[]) || []) : f.field.value ? [f.field.value as Item] : [];
   const open = query !== null;
+  useOrigin(open, ul, box, 260);
 
   const fetchItems = () => {
     setFailed(false);
@@ -160,7 +178,7 @@ export function ListField(p: Base & { load: () => Promise<Item[]>; show?: "name"
       {p.many && chosen.length > 0 && (
         <ul className="chips">{chosen.map((c) => <li key={c.id}>{String(c[key])}<button type="button" onClick={() => f.field.onChange(chosen.filter((x) => x.id !== c.id))} aria-label={t(["حذف", "Remove"]) + " " + String(c[key])}>×</button></li>)}</ul>
       )}
-      <div className="combo">
+      <div className="combo" ref={box}>
         <input className="in pick" id={f.id} ref={f.field.ref} role="combobox" aria-expanded={open} aria-controls={listId} aria-autocomplete="list" aria-activedescendant={open && hits[active] ? `${listId}-${active}` : undefined} autoComplete="off" disabled={f.off}
           value={query ?? (p.many ? "" : String(chosen[0]?.[key] ?? ""))} placeholder={t(["بنویسید یا انتخاب کنید", "Type or choose"])}
           onClick={() => !open && setQuery("")} onChange={(e) => { setQuery(e.target.value); setActive(0); }} onKeyDown={onKey} onBlur={() => { setQuery(null); f.field.onBlur(); }} {...f.aria} />
@@ -201,17 +219,18 @@ export function DateField(p: Base & { past?: boolean }) {
         <input className="in ltr" id={f.id} ref={f.field.ref} inputMode="numeric" autoComplete="off" value={shown} disabled={f.off}
           onChange={(e) => { setText(e.target.value); f.field.onChange(e.target.value.trim() ? (readDay(e.target.value, lang) ?? e.target.value) : ""); }} onBlur={() => { setText(null); f.field.onBlur(); }} {...f.aria} />
         <button type="button" ref={button} disabled={f.off} aria-expanded={open} aria-label={t(["باز کردن تقویم", "Open calendar"]) + ", " + t(p.label)} onClick={() => setOpen(!open)}><Icon name="cal" /></button>
-        {open && <Calendar value={value} past={p.past} onClose={close} onPick={(d) => { setText(null); f.field.onChange(d); close(); }} />}
+        {open && <Calendar from={button} value={value} past={p.past} onClose={close} onPick={(d) => { setText(null); f.field.onChange(d); close(); }} />}
       </div>
       <ErrorLine id={f.id} text={f.error} />
     </div>
   );
 }
 
-function Calendar({ value, past, onPick, onClose }: { value: string; past?: boolean; onPick: (d: Day) => void; onClose: () => void }) {
+function Calendar({ from, value, past, onPick, onClose }: { from: RefObject<HTMLElement | null>; value: string; past?: boolean; onPick: (d: Day) => void; onClose: () => void }) {
   const { lang, t, n } = useLang(), now = today();
   const [at, setAt] = useState<Day>(/^\d{4}-\d\d-\d\d$/.test(value) ? value : now);
-  const table = useRef<HTMLTableElement>(null), move = useRef(true);
+  const table = useRef<HTMLTableElement>(null), box = useRef<HTMLDivElement>(null), move = useRef(true);
+  useOrigin(true, box, from, 350);
   useEffect(() => {
     if (move.current) table.current?.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus();
     move.current = false;
@@ -232,7 +251,7 @@ function Calendar({ value, past, onPick, onClose }: { value: string; past?: bool
     setAt(next);
   };
   return (
-    <div className="cal" role="dialog" aria-label={t(["تقویم", "Calendar"])} onKeyDown={onKey}>
+    <div className="cal" ref={box} role="dialog" aria-label={t(["تقویم", "Calendar"])} onKeyDown={onKey}>
       <div className="row">
         <select className="in" aria-label={t(["ماه", "Month"])} value={m} onChange={(e) => go(y, +e.target.value)}>{Array.from({ length: 12 }, (_, i) => <option key={i} value={i + 1}>{monthName(i + 1, lang)}</option>)}</select>
         <select className="in" aria-label={t(["سال", "Year"])} value={y} onChange={(e) => go(+e.target.value, m)}>{years.map((x) => <option key={x} value={x}>{n(x)}</option>)}</select>

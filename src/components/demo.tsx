@@ -11,7 +11,7 @@ const JUMPS: [UserState, Text][] = [
 
 /** Shown in demo builds only. Reaches every screen without filling in the whole form. */
 export function DemoTools() {
-  const { t } = useLang(), app = useApp(), box = useRef<HTMLDialogElement>(null);
+  const { t } = useLang(), app = useApp(), box = useRef<HTMLDialogElement>(null), button = useRef<HTMLButtonElement>(null);
   const [sejam, setSejam] = useState("none");
   const [failExam, setFail] = useState(false);
   const mock = () => import("@/lib/mock/server");
@@ -24,7 +24,11 @@ export function DemoTools() {
     const s = (await mock()).settings();
     setSejam(s.sejam);
     setFail(s.failExam);
-    box.current?.showModal();
+    const d = box.current!, from = button.current!.getBoundingClientRect();
+    d.showModal();
+    const r = { left: (innerWidth - d.offsetWidth) / 2, top: (innerHeight - d.offsetHeight) / 2 };
+    d.style.setProperty("--ox", from.left + from.width / 2 - r.left + "px");
+    d.style.setProperty("--oy", from.top + from.height / 2 - r.top + "px");
   };
   const fill = async () => {
     const m = await mock(), c = await import("@/lib/convert"), b = m.sampleBasic(), f = m.sampleFinancial();
@@ -35,7 +39,7 @@ export function DemoTools() {
   };
   return (
     <>
-      <button type="button" onClick={() => void open()}>{t(["ابزار نمایش", "Demo tools"])}</button>
+      <button type="button" ref={button} onClick={() => void open()}>{t(["ابزار نمایش", "Demo tools"])}</button>
       <dialog ref={box} className="demo" aria-label={t(["ابزار نمایش", "Demo tools"])}>
         <header><h2>{t(["ابزار نمایش", "Demo tools"])}</h2><button type="button" className="txt" onClick={() => box.current?.close()}>{t(["بستن", "Close"])}</button></header>
         {app.status === "in" ? <>
@@ -52,7 +56,7 @@ export function DemoTools() {
           <select className="in" value={sejam} onChange={async (e) => { const v = e.target.value as "none"; setSejam(v); (await mock()).setSettings({ sejam: v }); }}>
             <option value="none">{t(["ثبت نام نشده", "Not registered"])}</option><option value="registered">{t(["ثبت نام شده", "Registered"])}</option><option value="failed">{t(["پاسخ نمی دهد", "Not responding"])}</option>
           </select></label>
-        <label className="ch"><input type="checkbox" checked={failExam} onChange={async (e) => { setFail(e.target.checked); (await mock()).setSettings({ failExam: e.target.checked }); }} /><span>{t(["آزمون رد شود", "Fail the exam"])}</span></label>
+        <label className="ch"><input type="checkbox" role="switch" className="sw" checked={failExam} onChange={async (e) => { setFail(e.target.checked); (await mock()).setSettings({ failExam: e.target.checked }); }} /><span>{t(["آزمون رد شود", "Fail the exam"])}</span></label>
         <div className="acts"><button type="button" className="txt" onClick={async () => { (await mock()).expireSession(); box.current?.close(); app.notify(t(["درخواست بعدی با پایان نشست روبرو می شود.", "The next request will end the session."])); }}>{t(["پایان دادن به نشست", "End the session"])}</button>
           <button type="button" className="txt" onClick={async () => { (await mock()).resetMock(); box.current?.close(); await app.signOut(); }}>{t(["شروع از صفر", "Reset everything"])}</button></div>
       </dialog>

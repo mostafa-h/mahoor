@@ -49,6 +49,7 @@ For installers from GitHub, add `API_URL` and `APP_ENV` as repository **variable
 | `src/lib/mock/server.ts` | The demo server |
 | `src/components/stages/` | The screens |
 | `src/content/pasargad/` | Agreements and exam questions, word for word from the current app |
+| `src/components/motion.tsx` | The animated effects, all in one place |
 | `src/app/globals.css` | Colours, type sizes, spacing and components |
 | `src-tauri/` | The desktop app |
 

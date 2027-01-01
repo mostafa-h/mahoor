@@ -8,6 +8,7 @@ import { check, code } from "@/lib/rules";
 import { Drawing } from "../art";
 import { Note, TextField } from "../fields";
 import { Form } from "../form";
+import { LiquidHeart } from "../motion";
 import { Button, External, Screen } from "../shell";
 import { useSubmit } from "./shared";
 
@@ -103,6 +104,7 @@ export function Done() {
         <p>{t(["اطلاعات شما ثبت شد و کارشناسان در حال بررسی آن هستند. مراحل بعد:", "Your information is saved and our staff are checking it. What happens next:"])}</p>
         <ol className="next">{STEPS.map((s, i) => <li key={i}><b aria-hidden="true">{n(i + 1)}</b><span>{t(s)}</span></li>)}</ol>
         <div className="acts"><External href={BROKER.branches} className="btn">{t(["نشانی مراکز پذیرش", "Find a branch"])}</External><button type="button" className="txt" onClick={() => void app.signOut()}>{t(["خروج", "Sign out"])}</button></div>
+        <LiquidHeart />
       </div>
     </div></main>
   );

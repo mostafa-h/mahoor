@@ -12,8 +12,8 @@ const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: p
 let failed = 0;
 const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
 
-async function session(name, { width = 1440, height = 940, lang = "en" } = {}) {
-  const context = await browser.newContext({ viewport: { width, height } }), page = await context.newPage();
+async function session(name, { width = 1440, height = 940, lang = "en", motion = "no-preference" } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: motion }), page = await context.newPage();
   page.setDefaultTimeout(7000);
   const problems = [];
   page.on("pageerror", (e) => problems.push("page error: " + e.message));
@@ -32,7 +32,7 @@ async function session(name, { width = 1440, height = 940, lang = "en" } = {}) {
     text: (x) => page.getByText(x, { exact: false }).first().waitFor(),
     db: () => page.evaluate(() => { const d = JSON.parse(sessionStorage.getItem("nexus-mock")); return d.users[d.current]; }),
     shot: async (n) => {
-      await page.waitForTimeout(150);
+      await page.waitForTimeout(800);
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (wide > 0) check(`${n} fits the width`, false, `${wide}px too wide`);
       if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${name}_${n}.png`, fullPage: true });
@@ -40,12 +40,105 @@ async function session(name, { width = 1440, height = 940, lang = "en" } = {}) {
     login: async (code = "1234") => { await page.locator("#username").fill("1111111111"); await page.locator("#password").fill("Demo1234"); await page.locator("#captcha").fill(code); await page.locator("button[form=signin]").click(); },
     jump: async (n) => { await page.locator("#foot button").first().click(); await page.locator(".jumps button").nth(n).click(); await page.locator("dialog[open]").waitFor({ state: "hidden" }); },
     next: () => page.locator("#bar .btn").click(),
+    hold: async (ms = 1400) => { await page.locator("#bar .btn").hover(); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); },
     end: async () => { check("no errors in the browser", !problems.length, problems.join(" | ")); await context.close(); },
   };
   return t;
 }
 
 const parts = {
+  /** The animated controls. */
+  async motion() {
+    let t = await session("motion"), { page, check } = t;
+    const css = (sel, prop) => page.locator(sel).first().evaluate((e, p) => getComputedStyle(e)[p], prop);
+    await page.locator("#bar .btn").waitFor();
+    const b = await page.locator("#bar .btn").boundingBox();
+    await page.mouse.move(b.x + b.width - 6, b.y - 12, { steps: 4 });
+    await page.waitForTimeout(500);
+    check("buttons lean towards the mouse", parseFloat(await css("#bar .btn", "translate")) > 1, await css("#bar .btn", "translate"));
+    await page.mouse.move(40, 40);
+    await page.waitForTimeout(600);
+    check("and go back", ["none", "0px"].includes(await css("#bar .btn", "translate")), await css("#bar .btn", "translate"));
+    await page.evaluate(() => { window.busy = []; new MutationObserver(() => { const p = document.querySelector(".btn.go .prog"); if (p) window.busy.push(p.parentElement.offsetWidth); if (document.querySelector(".skel.ghost")) window.ghost = true; }).observe(document.body, { subtree: true, childList: true, attributes: true }); });
+    const width = Math.round(b.width);
+    await t.login();
+    await t.title("Set up your profile");
+    check("a waiting button is a progress bar of the same width", (await page.evaluate(() => window.busy)).some((w) => Math.abs(w - width) <= 2), String(await page.evaluate(() => window.busy)));
+    await t.click("I don’t, continue");
+    await t.title("Personal identity");
+    await page.locator("#firstName").waitFor();
+    check("the skeleton fades over the content", await page.evaluate(() => window.ghost === true));
+    await page.waitForTimeout(900);
+    check("and is removed", (await page.locator(".skel").count()) === 0);
+    const pill = (sel) => page.locator(sel).evaluate((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y].map(Math.round).join(); });
+    const at = (name) => page.getByLabel(name, { exact: true }).evaluate((e) => { const r = e.closest(".ch").getBoundingClientRect(); return [r.x, r.y].map(Math.round).join(); });
+    await page.getByLabel("Female", { exact: true }).check();
+    await page.waitForTimeout(600);
+    const first = await pill("#gender .pill"), ok = first === (await at("Female"));
+    await page.getByLabel("Male", { exact: true }).check();
+    await page.waitForTimeout(90);
+    const mid = await pill("#gender .pill");
+    await page.waitForTimeout(700);
+    check("the pill glides to the chosen option", ok && mid !== first && mid !== (await at("Male")) && (await pill("#gender .pill")) === (await at("Male")), [first, mid].join(" "));
+    const sw = page.getByRole("switch");
+    await sw.focus();
+    await page.keyboard.press("Space");
+    check("the switch works with the keyboard", await sw.isChecked());
+    await sw.uncheck();
+    await page.evaluate(() => { const e = document.querySelector("#placeOfIssue"); scrollTo(0, e.getBoundingClientRect().bottom + scrollY - innerHeight + 100); });
+    await page.waitForTimeout(300);
+    await page.locator("#placeOfIssue").focus();
+    await page.keyboard.press("ArrowDown");
+    await page.getByRole("option").first().waitFor();
+    check("a list with no room below opens upwards", await page.locator("#placeOfIssue").evaluate((e) => { const l = e.parentElement.querySelector("ul"); return l.dataset.up === "true" && l.getBoundingClientRect().bottom <= e.getBoundingClientRect().top; }));
+    await t.shot("up");
+    await page.keyboard.press("Escape");
+    await t.jump(5);
+    await t.title("Final review");
+    await page.waitForTimeout(600);
+    check("the stage marker glides to the current stage", await page.evaluate(() => { const y = (s) => Math.round(document.querySelector(s).getBoundingClientRect().y); return Math.abs(y(".steps .pill") - y(".steps [data-s=now]")) <= 1; }));
+    await t.click("Search your answers");
+    await page.keyboard.type("postal");
+    check("search keeps only matching answers", (await page.locator(".row8 dt").allInnerTexts()).every((x) => /postal/i.test(x)) && (await page.locator(".row8 dt").count()) === 2, String(await page.locator(".row8 dt").allInnerTexts()));
+    await t.shot("search");
+    await page.keyboard.press("Control+A");
+    await page.keyboard.type("zzzz");
+    await t.text("No answer matches that.");
+    await page.keyboard.press("Escape");
+    check("Escape closes the search", (await page.locator(".row8").count()) === 8 && (await page.locator(".seek button").evaluate((e) => e === document.activeElement)));
+    await page.locator("#agree").check();
+    await page.locator("#bar .btn").hover();
+    await page.mouse.down();
+    await page.waitForTimeout(600);
+    if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + "/motion_holding.png" });
+    await page.mouse.up();
+    await t.end();
+
+    t = await session("motion-calm", { motion: "reduce" }); page = t.page; check = t.check;
+    await t.login();
+    await t.title("Set up your profile");
+    await t.jump(5);
+    await t.title("Final review");
+    await page.locator("#agree").check();
+    await page.locator("#bar .btn").focus();
+    await page.keyboard.down("Enter");
+    await page.waitForTimeout(300);
+    await page.keyboard.up("Enter");
+    await page.waitForTimeout(1100);
+    check("a short key press does not submit", (await t.db()).userState !== "WaitingForConfirmation");
+    await page.keyboard.down("Space");
+    await page.waitForTimeout(1300);
+    await page.keyboard.up("Space");
+    await t.title("Register with Sejam");
+    check("holding a key submits", true);
+    await t.click("Not now");
+    await t.click("I liked this");
+    check("the heart fills", (await page.locator(".like button").getAttribute("aria-pressed")) === "true");
+    check("nothing moves with reduced motion", await page.evaluate(() => document.getAnimations().length === 0));
+    await t.shot("heart");
+    await t.end();
+  },
+
   /** Types every answer by hand and checks what the server received. */
   async journey() {
     const t = await session("journey"), { page, check } = t;
@@ -207,7 +300,10 @@ const parts = {
     await t.next();
     await t.text("Confirm that your information is correct.");
     await page.locator("#agree").check();
-    await t.next();
+    await t.hold(300);
+    await page.waitForTimeout(1200);
+    check("a short press does not submit", (await t.db()).userState !== "WaitingForConfirmation");
+    await t.hold();
 
     await t.title("Register with Sejam");
     await t.shot("sejam");
@@ -419,7 +515,7 @@ const tour = (name, options) => async () => {
       continue;
     }
     if (n === "agreements") await page.locator("summary").nth(4).click();
-    if (n === "review") await page.locator(".sum header button").click();
+    if (n === "review") await page.locator(".sum header .txt").click();
     await t.shot(n);
   }
   await page.locator("#bar .quiet").click();

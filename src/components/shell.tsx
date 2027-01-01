@@ -6,6 +6,7 @@ import { useLang, type Text } from "@/lib/i18n";
 import { STAGES, stageIndex, stageStatus } from "@/lib/stages";
 import { Arrow, Drawing, Hazard, Icon, Mark, Orb, type DrawingName } from "./art";
 import { DemoTools } from "./demo";
+import { Glide, Progress, Skeleton, useMotion } from "./motion";
 
 const SYSTEM: Text = ["سامانه هویت دیجیتال", "Digital identity system"];
 const two = (i: number) => String(i).padStart(2, "0");
@@ -29,6 +30,7 @@ export function Shell({ children }: { children: ReactNode }) {
     idle: ["اتصال امن", "Secure"], saving: ["در حال ذخیره", "Saving"], saved: ["ذخیره شد", "Saved"], error: ["ذخیره نشد", "Not saved"],
   } satisfies Record<typeof app.save, Text>;
   useEffect(() => setMenu(false), [app.place]);
+  useMotion();
   return (
     <>
       <a className="skip" href="#main">{t(["رفتن به محتوا", "Skip to content"])}</a>
@@ -50,6 +52,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     </button>
                   </li>
                 ))}
+                <Glide as="li" to="[data-s=now]" on={app.place + menu} />
               </ol>
             </nav>
           )}
@@ -115,7 +118,7 @@ export function StageScreen({ children, bar }: { children: ReactNode; bar?: Reac
 
 export function Button({ busy, children, icon, ...p }: { busy?: boolean; icon?: "shield" } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const { t } = useLang();
-  return <button type="button" className="btn" {...p} disabled={busy || p.disabled} aria-busy={busy}>{icon && <Icon name={icon} />}{busy ? t(["کمی صبر کنید", "Please wait"]) : children}{!busy && <Arrow />}</button>;
+  return <button type="button" {...p} className={"btn" + (busy ? " go" : "")} disabled={busy || p.disabled} aria-busy={busy}>{icon && <Icon name={icon} />}{children}{busy && <span className="sr">{t(["کمی صبر کنید", "Please wait"])}</span>}<Arrow /><Progress on={busy} /></button>;
 }
 export function Back({ children, onClick }: { children?: ReactNode; onClick?: () => void }) {
   const { t } = useLang(), app = useApp(), i = stageIndex(app.place);
@@ -137,5 +140,5 @@ export function External({ href, className = "txt", children }: { href: string; 
 export function Loading({ error, retry }: { error?: string; retry: () => void }) {
   const { t } = useLang();
   if (error !== undefined) return <div className="msg stop" role="alert"><Icon name="warn" /><div><b>{error || t(["اطلاعات دریافت نشد", "The information didn’t load"])}</b><button type="button" className="txt" onClick={retry}>{t(["تلاش دوباره", "Try again"])}</button></div></div>;
-  return <div className="wait" role="status"><span className="sr">{t(["در حال دریافت اطلاعات", "Loading"])}</span><i /><i /><i /></div>;
+  return <Skeleton label={t(["در حال دریافت اطلاعات", "Loading"])} />;
 }

@@ -10,7 +10,9 @@ import { STAGES } from "@/lib/stages";
 import type { BasicInfo, FinancialInfo, Ref } from "@/lib/types";
 import { Icon } from "../art";
 import { ErrorSummary } from "../form";
-import { Back, Button, Loading, StageScreen } from "../shell";
+import { fold } from "../fields";
+import { HoldButton, SearchExpand } from "../motion";
+import { Back, Loading, StageScreen } from "../shell";
 import { useSubmit } from "./shared";
 
 type Row = [label: Text, value: string];
@@ -20,6 +22,7 @@ export function Review() {
   const [all, setAll] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [tries, setTries] = useState(0);
+  const [find, setFind] = useState("");
   const data = useData(() => Promise.all([get<BasicInfo>("/users/getBasicInfo"), get<FinancialInfo>("/users/getFinancialInfo"), get<{ brokerBranch?: Ref; informedBy?: { id: number } }>("/users/authorizationBranch")]));
 
   const rows = (): Record<string, { brief: string[]; list: Row[] }> => {
@@ -55,20 +58,27 @@ export function Review() {
       await app.advance("review");
     });
   };
-  const list = data.data && rows();
+  const list = data.data && rows(), q = fold(find);
+  const has = (...x: string[]) => x.some((s) => fold(s).includes(q));
+  // A search for a stage's name keeps all its answers; otherwise only the matching ones.
+  const shown = list ? STAGES.slice(0, 7).map((s) => {
+    const whole = !q || has(t(s.title)), r = list[s.id];
+    return { s, ...r, list: whole ? r.list : r.list.filter(([l, v]) => has(t(l), v)), hit: whole || r.brief.some((b) => has(b)) };
+  }).filter((x) => x.hit || x.list.length) : [];
   return (
-    <StageScreen bar={list && <><Back /><p /><Button icon="shield" busy={busy} onClick={finish}>{t(["ثبت نهایی", "Complete registration"])}</Button></>}>
+    <StageScreen bar={list && <><Back /><p /><HoldButton icon="shield" ready={agreed} busy={busy} onConfirm={finish}>{t(["برای ثبت نهایی نگه دارید", "Hold to complete registration"])}</HoldButton></>}>
       {!list ? <Loading error={data.error} retry={data.reload} /> : <>
         {tries > 0 && !agreed && <ErrorSummary key={tries} issues={[{ id: "agree", text: t(["درستی اطلاعات را تایید کنید.", "Confirm that your information is correct."]) }]} />}
         <section className="sum">
-          <header><h2>{t(["خلاصه اطلاعات شما", "Your information summary"])}</h2><button type="button" className="txt" aria-expanded={all} onClick={() => setAll(!all)}>{all ? t(["نمایش کوتاه", "Show less"]) : t(["نمایش همه پاسخ ها", "Show all answers"])}</button></header>
-          {STAGES.slice(0, 7).map((s) => (
+          <header><h2>{t(["خلاصه اطلاعات شما", "Your information summary"])}</h2><SearchExpand value={find} onChange={setFind} label={["جستجو در پاسخ ها", "Search your answers"]} /><button type="button" className="txt" aria-expanded={all} onClick={() => setAll(!all)}>{all ? t(["نمایش کوتاه", "Show less"]) : t(["نمایش همه پاسخ ها", "Show all answers"])}</button></header>
+          {shown.map(({ s, brief, list: answers }) => (
             <div className="row8" key={s.id}>
-              <div><Icon name={s.icon} /><h3>{t(s.title)}</h3><p>{list[s.id].brief.filter(Boolean).join(" · ")}</p>
+              <div><Icon name={s.icon} /><h3>{t(s.title)}</h3><p>{brief.filter(Boolean).join(" · ")}</p>
                 <button type="button" className="txt" onClick={() => app.open(s.id, true)}>{s.id === "agreements" || s.id === "exam" ? t(["مشاهده", "View"]) : t(["ویرایش", "Edit"])}<span className="sr"> {t(s.title)}</span></button></div>
-              {all && list[s.id].list.length > 0 && <dl>{list[s.id].list.map(([l, v], i) => <div key={i}><dt>{t(l)}</dt><dd>{v || <span className="opt">{t(["وارد نشده", "Not given"])}</span>}</dd></div>)}</dl>}
+              {(all || q) && answers.length > 0 && <dl>{answers.map(([l, v], i) => <div key={i}><dt>{t(l)}</dt><dd>{v || <span className="opt">{t(["وارد نشده", "Not given"])}</span>}</dd></div>)}</dl>}
             </div>
           ))}
+          {q && !shown.length && <p className="none">{t(["پاسخی با این عبارت پیدا نشد.", "No answer matches that."])}</p>}
           <div className={"row8" + (tries && !agreed ? " bad" : "")}><label className="ch"><input type="checkbox" id="agree" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /><span>{t(["تایید می کنم اطلاعات بالا درست و کامل است.", "I confirm that the information above is correct and complete."])}</span></label></div>
         </section>
         <p className="msg info"><Icon name="info" size={20} /><span>{t(["پس از ثبت نهایی نمی توانید این اطلاعات را در برنامه تغییر دهید.", "After you complete the registration you can’t change this information in the app."])}</span></p>

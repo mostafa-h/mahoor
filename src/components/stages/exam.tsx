@@ -7,6 +7,7 @@ import { useLang } from "@/lib/i18n";
 import { reached } from "@/lib/types";
 import { Note } from "../fields";
 import { ErrorSummary } from "../form";
+import { Glide } from "../motion";
 import { Back, Button, Loading, StageScreen } from "../shell";
 import { useSubmit } from "./shared";
 
@@ -61,7 +62,7 @@ export function Exam() {
             <section className="group q" key={k} lang="fa" dir="rtl">
               <fieldset id={"q" + k} disabled={passed} className={"f" + (tries && !answers[k] ? " bad" : "")}>
                 <legend className="lab"><b className="qn">{n(k)}</b><span>{x.q}</span></legend>
-                <div className="choices one">{(["a", "b", "c", "d"] as const).map((o, j) => <label className="ch" key={o}><input type="radio" name={"q" + k} checked={answers[k] === String(j + 1)} onChange={() => answer(k, String(j + 1))} /><span>{x[o]}</span></label>)}</div>
+                <div className="choices one">{(["a", "b", "c", "d"] as const).map((o, j) => <label className="ch" key={o}><input type="radio" name={"q" + k} checked={answers[k] === String(j + 1)} onChange={() => answer(k, String(j + 1))} /><span>{x[o]}</span></label>)}<Glide to=".ch:has(:checked)" on={answers[k]} /></div>
               </fieldset>
             </section>
           );

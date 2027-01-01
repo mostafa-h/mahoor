@@ -25,6 +25,8 @@ const ICONS = {
   build: `<path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18"/>`,
   pen: `<path d="M4 20l1-4L16 5l3 3L8 19z"/>`,
   warn: `<path d="M12 3l10 18H2zM12 10v5M12 17.5v1"/>`,
+  search: `<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5.500 5.500"/>`,
+  close: `<path d="M5 5l14 14M19 5 5 19"/>`,
   ok: `<path d="M4 12.5l5.5 5.5L20 6.5"/>`,
   info: `<path d="M12 11v7M12 6v2.4M3 3h18v18H3z"/>`,
   file: `<path d="M5 2.500h9l5 5V21.500H5zM14 2.500v5h5M8.500 12h7M8.500 16h7"/>`,
@@ -85,7 +87,7 @@ export type DrawingName = keyof typeof DRAWINGS;
 
 /** Every drawing shares one sheet: crop marks and dashed centre lines. */
 export const Drawing = ({ name, states }: { name: DrawingName; states?: string[] }) => (
-  <svg className="bp" aria-hidden="true" viewBox="0 0 240 200" fill="none" stroke="#45626b" strokeWidth="1.3" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html:
+  <svg className="bp" data-tilt="" aria-hidden="true" viewBox="0 0 240 200" fill="none" stroke="#45626b" strokeWidth="1.3" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html:
     `<g stroke="#9db2b1" stroke-width=".9"><path d="M8 8h224v184H8z" stroke-dasharray="2 5"/><path d="M120 2v196M2 100h236" stroke-dasharray="9 4 2 4"/></g><path d="M2 8h12M8 2v12M226 8h12M232 2v12M2 192h12M8 186v12M226 192h12M232 186v12"/>` + DRAWINGS[name](states) }} />
 );
 
@@ -96,7 +98,7 @@ const BANNER = `<defs><linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop 
 <path d="M420 220c10-70 70-110 160-110 60 0 110 12 140 26v84z" fill="#172B36"/><path d="M446 220c14-54 64-84 138-84 54 0 102 10 136 24M486 220c16-34 52-54 104-54 48 0 92 10 130 24" fill="none" stroke="#6f9aa4" stroke-width="2"/>
 <g fill="none" stroke="#F1F6F4" stroke-opacity=".7" stroke-width="1.200"><circle cx="92" cy="92" r="46"/><ellipse cx="92" cy="92" rx="20" ry="46"/><path d="M46 92h92M54 68h76M54 116h76M92 34v116"/></g><g stroke="#F1F6F4" stroke-width="2" fill="none"><path d="M18 34V18h16M702 34V18h-16"/></g>`;
 export const Banner = () => (
-  <div className="bn">
+  <div className="bn" data-tilt="">
     <svg className="banner" aria-hidden="true" viewBox="0 0 720 220" preserveAspectRatio="xMidYMid slice" dangerouslySetInnerHTML={{ __html: BANNER }} />
     <span className="mono" aria-hidden="true">N 35.6892°<br />E 51.3890°</span>
     <Hazard n={4} />
