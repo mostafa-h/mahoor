@@ -79,7 +79,7 @@ h1{font-size:var(--t-title);font-weight:800;text-transform:uppercase;letter-spac
 .bp{width:100%;max-width:290px;display:block}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
 .form>*{grid-column:1/-1}.form>.half{grid-column:auto}
-.banner{width:100%;height:clamp(130px,15vw,190px);display:block;clip-path:var(--cut)}
+.banner{width:100%;height:clamp(130px,15vw,190px);display:block}
 .bn{position:relative}.bn .haz{position:absolute;inset-inline-end:16px;bottom:0;height:22px}.bn .mono{position:absolute;inset-inline-end:22px;top:30px;color:#fff;background:rgb(23 43 54/.72);padding:3px 9px;direction:ltr}
 .group{position:relative;isolation:isolate;padding:20px 22px 24px}
 .group::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mint);border:1.5px solid var(--rule)}
@@ -264,30 +264,34 @@ main>.skel{padding:10px 0}.form{position:relative}.skel.ghost{position:absolute;
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.btn{translate:none}.btn.go,.btn.go:disabled,.btn.alt.go{clip-path:var(--cut);background:var(--rule);color:var(--soft)}.prog{display:none}.hold.on .fill{transition:transform 1.1s steps(4)!important}}
 
 /* ---------- cut corners ---------- */
-/* Two cuts always face each other: top left and bottom right, or top right and bottom left in a box that stands under another one (see stack.ts).
-   Their size follows the box and stops at 10px.
+/* Buttons, labels and errors have cut corners. Inputs and the boxes that hold content are round instead, see "round boxes" below.
+   Two cuts always face each other: top left and bottom right, or mirrored: top right and bottom left. Their size stops at 10px.
    --c1, --c2: cuts   --bc, --bw: border   --ring, --rw: a second line inside it   --bg: fill */
 *,::before,::after{--g1:135deg;--g2:315deg;--cut:polygon(var(--c1) 0,100% 0,100% calc(100% - var(--c2)),calc(100% - var(--c2)) 100%,0 100%,0 var(--c1))}
-[data-flip=true],[data-flip=true]::before,[data-flip=true]::after,.err,.combo ul,.cal{--g1:225deg;--g2:45deg;--cut:polygon(0 0,calc(100% - var(--c1)) 0,100% var(--c1),100% 100%,var(--c2) 100%,0 calc(100% - var(--c2)))}
+.err,.jumps button:nth-child(4n+2),.jumps button:nth-child(4n+3){--g1:225deg;--g2:45deg;--cut:polygon(0 0,calc(100% - var(--c1)) 0,100% var(--c1),100% 100%,var(--c2) 100%,0 calc(100% - var(--c2)))}
 /* Browsers round a 1.5px border down to whole screen dots, but not a slanted line. These are the rounded widths, so that both come out the same. --dot is one screen dot: the soft edge of a slanted line. */
 :root{--dot:1px;--hair:1px;--thick:2px}@media(min-resolution:1.25dppx){:root{--dot:.8px;--hair:.8px;--thick:1.6px}}@media(min-resolution:1.5dppx){:root{--dot:.6667px;--hair:1.3334px;--thick:2px}}@media(min-resolution:1.75dppx){:root{--dot:.5714px;--hair:1.1429px;--thick:1.7143px}}
 @media(min-resolution:2dppx){:root{--dot:.5px;--hair:1.5px;--thick:2px}}@media(min-resolution:2.5dppx){:root{--dot:.4px;--hair:1.2px;--thick:2px}}@media(min-resolution:3dppx){:root{--dot:.3333px;--hair:1.3334px;--thick:2px}}
-.btn,.err,.msg,.quiet,.choices .ch,.cal td button,.docs .ok em,.date>button,.skel b,.skel i,.bn .mono,
-.group::before,.rec::before,.in,.seek,.combo ul,.cal,.msg.sec,.sum,#toast>div,.menu,.chips li,.pic img,.pic span,.docs details,.upload,.thumb,.demo,.jumps button,.skel>div,.ch input[type=checkbox]{clip-path:var(--cut)}
-.group::before,.rec::before,.in,.seek,.combo ul,.cal,.msg.sec,.sum,#toast>div,.menu,.chips li,.pic img,.pic span,.docs details,.upload,.thumb,.demo,.jumps button,.skel>div,.ch input[type=checkbox]{border:var(--bw) solid var(--bc);box-shadow:inset 0 0 0 var(--rw) var(--ring);
+.btn,.err,.quiet,.choices .ch,.cal td button,.docs .ok em,.bn .mono,
+.menu,.jumps button,.ch input[type=checkbox]{clip-path:var(--cut)}
+.menu,.jumps button,.ch input[type=checkbox]{border:var(--bw) solid var(--bc);box-shadow:inset 0 0 0 var(--rw) var(--ring);
   --d1:calc(var(--c1)*.7071 + var(--bw) - var(--dot)/2);--d2:calc(var(--c2)*.7071 + var(--bw) - var(--dot)/2);
   background:var(--icon) var(--at) no-repeat border-box,linear-gradient(var(--g1),var(--bc) var(--d1),var(--ring) calc(var(--d1) + var(--dot)) calc(var(--d1) + var(--rw)),transparent calc(var(--d1) + var(--rw) + var(--dot))) border-box,linear-gradient(var(--g2),var(--bc) var(--d2),var(--ring) calc(var(--d2) + var(--dot)) calc(var(--d2) + var(--rw)),transparent calc(var(--d2) + var(--rw) + var(--dot))) border-box,var(--bg) border-box}
+/* round boxes */
+.group::before,.rec::before,.in,.seek,.combo ul,.cal,.msg,.sum,#toast>div,.chips li,.pic img,.pic span,.docs details,.upload,.thumb,.demo,.skel>div,.skel b,.skel i,.banner{border-radius:var(--round)}
+.group::before,.rec::before,.in,.seek,.combo ul,.cal,.msg.sec,.sum,#toast>div,.chips li,.pic img,.pic span,.docs details,.upload,.thumb,.demo,.skel>div{border:var(--bw) solid var(--bc);box-shadow:inset 0 0 0 var(--rw) var(--ring);background:var(--icon) var(--at) no-repeat border-box,var(--bg) border-box}
+.sum,.docs details{overflow:clip}
 @layer cuts{
+  :root{--round:3px}
   *,::before,::after{--c1:10px;--c2:10px;--bw:var(--hair);--bc:var(--rule);--rw:0px;--ring:transparent;--bg:transparent;--icon:linear-gradient(transparent 0 0);--at:right 15px center}
   .btn{--c1:9px;--c2:9px}
-  .in,.seek,.date>button{--c1:0px;--c2:0px}.thumb{--c1:0px;--c2:8px}.err,.choices .ch,.chips li,.menu,.jumps button,.pic img,.pic span,.btn.small{--c1:9px;--c2:9px}.err{--c1:7px;--c2:7px}
-  .cal td button,.docs .ok em,.bn .mono,.skel i{--c1:6px;--c2:6px}.skel i:first-child,.skel b{--c1:4px;--c2:4px}.ch input[type=checkbox]{--c1:6px;--c2:6px;--bg:#fbfdfc;--bc:#3d565e}
+  .choices .ch,.menu,.jumps button,.btn.small{--c1:9px;--c2:9px}.err{--c1:7px;--c2:7px}
+  .cal td button,.docs .ok em,.bn .mono{--c1:6px;--c2:6px}.ch input[type=checkbox]{--c1:6px;--c2:6px;--bg:#fbfdfc;--bc:#3d565e}
   .group::before,.skel>div,.docs details,.jumps button,.pic img,.pic span,.msg.sec{--bg:var(--mint)}.rec::before,.upload,.demo{--bg:var(--powder)}.combo ul,.cal,.chips li,.thumb{--bg:#fbfdfc}
   .combo ul,.cal,.demo{--bc:var(--noir);--bw:var(--thick)}#toast>div{--bg:var(--noir);--bc:var(--yellow)}.menu{--bc:#6f8a92}.thumb{--bc:#7f9793}.seek{--bc:transparent}
 }
 .thumb{border-style:dashed}.rec{position:relative;isolation:isolate}.rec::before{content:"";position:absolute;inset:0;z-index:-1}
-/* the summary's own rows would cover the slanted line, so it is drawn above them */
-.sum{position:relative}.sum::after{content:"";position:absolute;inset:calc(-1*var(--hair));pointer-events:none;background:linear-gradient(var(--g1),var(--rule) calc(10px*.7071 + var(--hair) - var(--dot)/2),transparent calc(10px*.7071 + var(--hair) + var(--dot)/2)),linear-gradient(var(--g2),var(--rule) calc(10px*.7071 + var(--hair) - var(--dot)/2),transparent calc(10px*.7071 + var(--hair) + var(--dot)/2))}
+.sum{position:relative}
 /* a cut box would cut off a focus ring around it, so the ring goes inside */
 .btn:focus-visible,.quiet:focus-visible,.cal button:focus-visible,.date>button:focus-visible,.menu:focus-visible,.chips button:focus-visible,.jumps button:focus-visible,.seek button:focus-visible,.docs summary:focus-visible,.legal:focus-visible,.msg:focus-visible{outline:3px solid var(--teal);outline-offset:-3px;box-shadow:inset 0 0 0 5px var(--yellow)}
 .btn:focus-visible,.cal [aria-pressed=true]:focus-visible{box-shadow:inset 0 0 0 5px #fff}

@@ -35,19 +35,19 @@ async function session(name, { width = 1440, height = 940, lang = "en", motion =
       await page.waitForTimeout(800);
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       const odd = await page.evaluate(() => {
-        const all = [...document.querySelectorAll(".group:not(.plain),.rec,.msg,.sum,.docs details,.upload,.banner,.phase,.btn")].map((el) => ({ el, r: el.getBoundingClientRect() })).filter((b) => b.r.width), out = [];
-        // Which corners are really cut, asked from the browser itself.
-        const corners = ({ el, r }) => {
-          const at = el.matches(".group,.rec") ? "::before" : null, c = getComputedStyle(el, at);
-          const cut = parseFloat(c.getPropertyValue("--c1")), mirrored = c.clipPath.startsWith("polygon(0px 0px") || c.clipPath.startsWith("polygon(0 0");
-          if (!(cut > 0 && cut <= 10) || !c.clipPath.startsWith("polygon") || parseFloat(c.getPropertyValue("--c2")) !== cut) out.push(`${el.className || el.tagName} cut ${cut} ${c.clipPath}`);
-          return mirrored;
-        };
-        const boxes = all.map((b) => ({ ...b, mirrored: corners(b) }));
-        for (const a of boxes) for (const b of boxes) if (!a.el.matches(".phase,.btn") && !b.el.matches(".phase,.btn") && a.r.left < b.r.right - 8 && b.r.left < a.r.right - 8 && b.r.top >= a.r.bottom && b.r.top - a.r.bottom < 24 && a.mirrored === b.mirrored) out.push(`${a.el.className || a.el.tagName} over ${b.el.className || b.el.tagName}`);
+        const out = [], seen = (q) => [...document.querySelectorAll(q)].filter((el) => el.getBoundingClientRect().width), name = (el) => el.className || el.tagName;
+        // Asked from the browser itself: inputs and boxes are round, buttons and labels are cut.
+        for (const el of seen(".group,.rec,.msg,.sum,.docs details,.upload,.thumb,.banner,.in,.seek,.cal,.combo ul,.pic img,.chips li,.skel>div")) {
+          const c = getComputedStyle(el, el.matches(".group,.rec") ? "::before" : null);
+          if (c.borderRadius !== "3px" || c.clipPath !== "none") out.push(`${name(el)} radius ${c.borderRadius} ${c.clipPath}`);
+        }
+        for (const el of seen(".phase,.btn,.err")) {
+          const c = getComputedStyle(el), cut = parseFloat(c.getPropertyValue("--c1"));
+          if (!(cut > 0 && cut <= 10) || !c.clipPath.startsWith("polygon") || parseFloat(c.getPropertyValue("--c2")) !== cut) out.push(`${name(el)} cut ${cut} ${c.clipPath}`);
+        }
         return out;
       });
-      if (odd.length) check(`${n}: stacked boxes mirror each other and cuts stay within 10px`, false, odd.join(" | "));
+      if (odd.length) check(`${n}: boxes are round by 3px and button cuts stay within 10px`, false, odd.join(" | "));
       if (wide > 0) check(`${n} fits the width`, false, `${wide}px too wide`);
       if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${name}_${n}.png`, fullPage: true });
     },
