@@ -128,9 +128,3 @@ describe("talking to a real server", () => {
     setToken(null);
   });
 });
-
-it("shapes.css is what scripts/shapes.mjs makes", async () => {
-  const { css, saved } = await import("../scripts/shapes.mjs");
-  expect(saved()).toBe(css);
-  expect(css).not.toMatch(/NaN|undefined/);
-});

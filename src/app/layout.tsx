@@ -5,7 +5,6 @@ import "@fontsource/barlow/600.css";
 import "@fontsource/barlow/700.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@fontsource-variable/vazirmatn/wght.css";
-import "./shapes.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 

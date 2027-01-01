@@ -41,9 +41,6 @@ async function session(name, { width = 1440, height = 940, lang = "en", motion =
           const c = getComputedStyle(el, el.matches(".group,.rec") ? "::before" : null);
           if (c.borderRadius !== "3px" || c.clipPath !== "none") out.push(`${name(el)} radius ${c.borderRadius} ${c.clipPath}`);
         }
-        // A curve has five points, so a smooth outline has five times as many as it has corners.
-        for (const [q, at, corners] of [[".phase,.btn,.err,.menu", null, 6], [".frame", "::before", 26], [".frame", "::after", 26], [".panel", "::before", 26], ["#side", "::after", innerWidth > 1080 ? 18 : 10]])
-          for (const el of seen(q)) { const n = getComputedStyle(el, at).clipPath.split(", ").length; if (n !== corners * 5) out.push(`${q} outline has ${n} points`); }
         for (const el of seen(".box.i>.in")) { const c = getComputedStyle(el); if (parseFloat(document.dir === "rtl" ? c.paddingRight : c.paddingLeft) < 40) out.push(`${el.id} text lies under its icon`); }
         for (const el of seen(".phase,.btn,.err")) {
           const c = getComputedStyle(el), cut = parseFloat(c.getPropertyValue("--c1"));
@@ -51,7 +48,7 @@ async function session(name, { width = 1440, height = 940, lang = "en", motion =
         }
         return out;
       });
-      if (odd.length) check(`${n}: boxes are round by 3px, cuts are smooth and stay within 10px`, false, odd.join(" | "));
+      if (odd.length) check(`${n}: boxes are round by 3px and button cuts stay within 10px`, false, odd.join(" | "));
       if (wide > 0) check(`${n} fits the width`, false, `${wide}px too wide`);
       if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${name}_${n}.png`, fullPage: true });
     },
