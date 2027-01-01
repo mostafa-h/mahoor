@@ -65,6 +65,3 @@ export function StageGauge({ stage }: { stage: number }) {
   }, [stage, n]); // eslint-disable-line react-hooks/exhaustive-deps
   return <Scale root={root} side="left" marks={Array.from({ length: 9 }, (_, i) => n("0" + i))} />;
 }
-
-/** Patterns on the steel behind the panels. */
-export const Ornaments = () => <div className="orn" aria-hidden="true"><i className="o-dots" /><i className="o-dots low" /><i className="o-lines" /><i className="o-holes" /></div>;

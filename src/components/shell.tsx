@@ -7,7 +7,7 @@ import { STAGES, stageIndex, stageStatus } from "@/lib/stages";
 import { Arrow, Drawing, Hazard, Icon, Mark, Orb, type DrawingName } from "./art";
 import { watchStacks } from "@/lib/stack";
 import { DemoTools } from "./demo";
-import { Ornaments, ScrollGauge, StageGauge } from "./gauge";
+import { ScrollGauge, StageGauge } from "./gauge";
 import { Glide, Progress, Skeleton, useMotion } from "./motion";
 
 const SYSTEM: Text = ["سامانه هویت دیجیتال", "Digital identity system"];
@@ -37,7 +37,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="skip" href="#main">{t(["رفتن به محتوا", "Skip to content"])}</a>
-      <Ornaments />{signedIn && <StageGauge stage={at >= 0 ? at + 1 : app.place === "start" ? 0 : STAGES.length} />}<ScrollGauge />
+      {signedIn && <StageGauge stage={at >= 0 ? at + 1 : app.place === "start" ? 0 : STAGES.length} />}<ScrollGauge />
       <div className="shell">
         <aside id="side">
           <div className="brand"><Mark /><div><b dir="ltr"><Logo /></b><p className="mono up">{t(SYSTEM)}</p></div>
@@ -63,9 +63,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <Orb /><div className="dash only" />
           <p className="mono up only">{t(["سامانه پیشرفته هویت", "Advanced identity platform"])}<br />{n("v1.0")}</p>
           <div className="only base"><Hazard n={4} /><i aria-hidden="true" /></div>
-          <i className="bars" aria-hidden="true" />
+          <i className="o-dots" aria-hidden="true" /><i className="bars" aria-hidden="true" />
         </aside>
-        <div className="frame"><i className="bars" aria-hidden="true" /><div className="panel">
+        <div className="frame"><i className="o-dots" aria-hidden="true" /><i className="bars" aria-hidden="true" /><div className="panel">
           <header id="top">
             <span className="lg" dir="ltr"><Mark /><span><Logo /></span></span>
             {signedIn ? <div className="segs" aria-hidden="true">{stages.map((s) => <i key={s.id} className={s.state ? "s-" + s.state : ""} />)}</div> : <span className="grow" />}
@@ -105,6 +105,7 @@ export function Screen({ tag, no, title, lead, art, states, caption, children, b
             {no ? <p className="no" aria-hidden="true">{n(two(no))}</p> : <p className="gap" />}
             <h1 ref={h1} tabIndex={-1}>{t(title)}</h1>
             <p className="lead">{t(lead)}</p>
+            <i className="rest" aria-hidden="true" />
             <p className="mono up pd">{t(caption ?? ["داده های پرونده", "Profile data"])}</p>
             <Drawing name={art} states={states} />
           </div></div>

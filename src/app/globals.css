@@ -64,8 +64,9 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 main{flex:1;padding:18px 22px 26px}
 .stage{display:grid;grid-template-columns:minmax(230px,290px) minmax(0,1fr);gap:0 26px;height:100%}
 .id{border-inline-end:1.5px solid var(--rule);padding-inline-end:24px}
-.id>div{position:sticky;top:78px;display:flex;flex-direction:column;height:min(100%,calc(100vh - 217px));min-height:max-content;isolation:isolate}.id .pd{margin-top:auto;padding-top:22px}
-.id>div::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:64%;--ink:#c3d2ce;background:var(--dots);-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+.id>div{position:sticky;top:78px;display:flex;flex-direction:column;height:min(100%,calc(100vh - 217px));min-height:max-content;isolation:isolate}
+/* dots fill the space that is left between the text and the drawing, in whole rows */
+.id .rest{flex:1;position:relative;margin:20px 0 0}.id .rest::before{content:"";position:absolute;inset:auto auto 0 0;width:round(down,100%,15px);height:round(down,100%,15px);--ink:#c3d2ce;background:var(--dots);-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
 .phase{display:inline-block;background:var(--yellow);font:700 14px/1 var(--mono);letter-spacing:.04em;padding:7px 20px 7px 22px;--c1:6px;--c2:6px;clip-path:var(--cut)}
 .no{font:800 var(--t-number)/.86 var(--head);letter-spacing:-.05em;display:flex;align-items:flex-end;gap:10px;margin:14px 0 12px}.no::after{content:"";width:20px;height:20px;background:var(--yellow);flex:none;margin-bottom:.03em}
 html[lang=fa] .no{letter-spacing:0;line-height:1.1;margin:0}html[lang=fa] .no::after{margin-bottom:.34em}
@@ -162,7 +163,7 @@ select.in,.in.pick{appearance:none;padding-inline-end:42px;--icon:url("data:imag
   .menu{display:inline-flex;align-items:center;margin-inline-start:auto;min-height:44px;background:none;color:inherit;border:1.5px solid #6f8a92;padding:0 14px;font-weight:600}
   .steps{display:none}.steps.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.steps button{min-height:46px}.steps li+li::before{display:none}.frame{min-height:0}}
 @media(max-width:820px){
-  .stage{grid-template-columns:minmax(0,1fr);gap:18px}.id{border:0;padding:0}.id>div{position:static;height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:0 14px;align-items:end}.id>div>*{grid-column:1}.id .bp{grid-column:2;grid-row:1/span 4;align-self:center}.id .lead{grid-column:1/-1}.id .pd,.id>div::before{display:none}
+  .stage{grid-template-columns:minmax(0,1fr);gap:18px}.id{border:0;padding:0}.id>div{position:static;height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:0 14px;align-items:end}.id>div>*{grid-column:1}.id .bp{grid-column:2;grid-row:1/span 4;align-self:center}.id .lead{grid-column:1/-1}.id .pd,.id .rest{display:none}
   .no{font-size:76px;margin:10px 0 8px}.done{grid-template-columns:minmax(0,1fr)}.done .bp{max-width:280px;margin-inline:auto}}
 @media(max-width:600px){
   html{scroll-padding:110px 0 100px}
@@ -294,19 +295,18 @@ main>.skel{padding:10px 0}.form{position:relative}.skel.ghost{position:absolute;
 *,::before,::after{--ink:rgb(23 43 54/.45);
   --dots:radial-gradient(circle,var(--ink) 1.2px,transparent 1.7px) 0 0/15px 15px;
   --holes:conic-gradient(at 4px 4px,transparent 75%,var(--ink) 0) 0 0/8px 16px,conic-gradient(at 4px 4px,transparent 75%,var(--ink) 0) 4px 8px/8px 16px}
-.orn{position:fixed;inset:0 0 62px;z-index:-1;pointer-events:none}.orn i{position:absolute}
-/* the panels lie on top of the dots */
-.o-dots{left:20px;top:7px;width:210px;height:135px;background:var(--dots)}.o-dots.low{left:auto;top:auto;right:20px;bottom:5px;width:300px}
-.o-lines{right:26px;top:40px;width:40px;height:82px;transform:skewY(-45deg);background:repeating-linear-gradient(var(--ink) 0 2px,transparent 2px 8px)}
-.o-holes{left:24px;bottom:24px;width:40px;height:92px;background:var(--holes)}
+/* dots behind the outer corners: above the main panel, below the side panel. They belong to the panel and move with it. */
+.o-dots{display:none}@media(min-width:1240px){.o-dots{display:block;position:absolute;z-index:-4;width:135px;background:var(--dots)}.frame .o-dots{inset-inline-end:-35px;top:-19px;height:240px}#side .o-dots{inset-inline-start:-59px;bottom:-50px;height:105px}}
+#foot{position:relative;z-index:1}
 .base{display:flex;align-items:center;justify-content:space-between}.base i{width:56px;height:28px;--ink:#070f14!important;background:var(--holes)}
 /* stripes along the notch that faces the margin */
 .bars{display:none}@media(min-width:1240px){.bars{display:block;position:absolute;z-index:-3;width:20px;height:calc(round(down,26% - 48px,28px) + 14px);transform:skewY(-45deg);background:repeating-linear-gradient(rgb(23 43 54/.3) 0 14px,transparent 14px 28px)}
-  #side .bars,[dir=rtl] .frame .bars{left:-20px;right:auto;top:round(16% + 17px,1px)}.frame .bars,[dir=rtl] #side .bars{right:-20px;left:auto;top:round(58% + 17px,1px)}}
-@media(max-width:1239px){.orn{display:none}}@media(max-height:700px){.orn{display:none}}
+  #side .bars,[dir=rtl] .frame .bars{left:-20px;right:auto;top:round(16% + 17px,1px)}.frame .bars{opacity:.2;background:repeating-linear-gradient(var(--noir) 0 14px,transparent 14px 28px)}
+  .frame .bars,[dir=rtl] #side .bars{right:-20px;left:auto;top:round(58% + 17px,1px)}}
+
 
 /* ---------- gauges in the margins ---------- */
-.gauge{position:fixed;top:calc(50% - 30px);width:70px;height:220px;margin-top:-110px;color:var(--noir);font:600 13px/1 var(--mono);pointer-events:none;font-variant-numeric:tabular-nums}
+.gauge{position:fixed;z-index:1;top:calc(50% - 30px);width:70px;height:220px;margin-top:-110px;color:var(--noir);font:600 13px/1 var(--mono);pointer-events:none;font-variant-numeric:tabular-nums}
 .gauge[data-side=right]{right:5px}.gauge[data-side=left]{left:5px}.gauge[data-off=true]{visibility:hidden}
 .window{position:absolute;inset:0;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 18% 82%,transparent);mask:linear-gradient(transparent,#000 18% 82%,transparent)}
 .strip{position:absolute;inset:109px 0 auto;--tick:rgb(23 43 54/.72);background:linear-gradient(var(--tick) 2px,transparent 0) var(--edge) 0/16px 80px repeat-y,linear-gradient(var(--tick) 1.5px,transparent 0) var(--edge) 0/9px 8px repeat-y}
