@@ -18,6 +18,7 @@
     "desktop:build:mock": "node scripts/run.mjs desktop-build --mock",
     "tauri": "tauri",
     "typecheck": "tsc --noEmit",
+    "shapes": "node scripts/shapes.mjs",
     "test": "vitest run",
     "test:e2e": "node tests/e2e.mjs"
   },
