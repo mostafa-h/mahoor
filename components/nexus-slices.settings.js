@@ -23,12 +23,19 @@ globalThis.NEXUS_SLICES = {
     top      how it is cut at the top
     bottom   how it is cut at the bottom
 
-    The cuts:
-      "flat"            straight across
-      "point"           steep cut against the lean, wide tip
-      "point-reverse"   same angle, sloping the other way: a very long, thin tip (best on a slice 400 or longer, and at one end only)
-      "spear"           gentle cut along the lean, sharp tip
-      "spear-reverse"   same angle, sloping the other way: a low, wide tip
+    A cut is a number of degrees, without quotes:
+      0      straight across
+      30     goes down to the right, like \
+      -30    goes up to the right, like /
+      A bigger number is steeper. It can go from -50 to 80. The slices lean like / themselves,
+      so below about -40 the tip gets very long and thin.
+
+    or a name, in quotes:
+      "flat"            0
+      "point"           about 50
+      "point-reverse"   about -29; cuts as deep as "point", the other way
+      "spear"           about -25
+      "spear-reverse"   about 25
 
     You can also add these to a line:
     width: 200    this slice only; the ones after it move along

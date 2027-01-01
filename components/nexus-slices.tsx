@@ -2,7 +2,8 @@ import type { CSSProperties } from "react";
 import "./nexus-slices.css";
 import "./nexus-slices.settings.js"; // places, sizes, cuts and colours: change them there
 
-type End = "flat" | "point" | "point-reverse" | "spear" | "spear-reverse";
+/** The name of a cut, or its angle in degrees. */
+type End = number | "flat" | "point" | "point-reverse" | "spear" | "spear-reverse";
 type Point = [x: number, y: number];
 type Slice = { page: string; title: string; colour: string; look: "number" | "drawing"; y: number; height: number; top: End; bottom: End; width?: number; x?: number };
 type Settings = { width: number; gap: number; start: number; paleShapes: boolean; slices: Slice[] };
@@ -40,9 +41,11 @@ function trim(shape: Point[], inside: (p: Point) => number): Point[] {
 
 function place(s: Placed, f: Frame) {
   const { y, height: h, w } = s, W = w + LEAN * h, cut = Math.min(w * 0.75, h * 0.45);
-  // A cut is a straight line through one corner of the end. `point` runs against the lean, `spear` along it; the reverse has the same angle and slopes the other way.
-  const point = cut / (w - LEAN * cut), spear = (cut * 0.8) / (w + LEAN * cut * 0.8);
-  const slope = (end: End) => ({ flat: 0, point, "point-reverse": -point, spear: -spear, "spear-reverse": spear })[end] ?? 0;
+  // A cut is a straight line through one corner of the end, given as a slope: above 0 it goes down to the right, below 0 up to the right.
+  // `point` runs against the lean and `spear` along it. `point-reverse` is as deep as `point`, `spear-reverse` has the angle of `spear`.
+  const spear = (cut * 0.8) / (w + LEAN * cut * 0.8);
+  const named: Record<string, number> = { flat: 0, point: cut / (w - LEAN * cut), "point-reverse": -cut / (w + LEAN * cut), spear: -spear, "spear-reverse": spear };
+  const slope = (end: End) => named[end] ?? Math.tan((Math.min(80, Math.max(-50, Number(end) || 0)) * Math.PI) / 180);
   const top = slope(s.top), bottom = slope(s.bottom);
   // Slopes down to the right: the tip is the left corner on top and the right corner at the bottom. Otherwise the other way round.
   const topTip = top > 0 ? LEAN * h : W, bottomTip = bottom > 0 ? w : 0;
