@@ -301,8 +301,8 @@ main>.skel{padding:10px 0}.form{position:relative}.skel.ghost{position:absolute;
 .base{display:flex;align-items:center;justify-content:space-between}.base i{width:56px;height:28px;--ink:#070f14!important;background:var(--holes)}
 /* stripes along the notch that faces the margin */
 .bars{display:none}@media(min-width:1240px){.bars{display:block;position:absolute;z-index:-3;width:20px;height:calc(round(down,26% - 48px,28px) + 14px);transform:skewY(-45deg);opacity:.2;background:repeating-linear-gradient(var(--noir) 0 14px,transparent 14px 28px)}
-  #side .bars,[dir=rtl] .frame .bars{left:-20px;right:auto;top:round(16% + 17px,1px)}
-  .frame .bars,[dir=rtl] #side .bars{right:-20px;left:auto;top:round(58% + 17px,1px)}}
+  #side .bars,[dir=rtl] .frame .bars{left:-10px;right:auto;top:round(16% + 17px,1px)}
+  .frame .bars,[dir=rtl] #side .bars{right:-10px;left:auto;top:round(58% + 17px,1px)}}
 
 
 /* ---------- gauges in the margins ---------- */
