@@ -10,7 +10,7 @@ Pictures of the app on the branch `nexus`. All data in them is invented.
 | `components`, `public/nexus` | The scrolling showcase: five slanted slices with a page in each, ready for a Next.js site |
 | `preview/index.html` | The showcase on its own. Open it in a browser |
 | `preview/colour.html` | A second look: links in a column, a colour over every slice but the open one |
-| `preview/slices.html` | A still picture: all eight stages as short scattered slices with different ends. Component: `<NexusSlices />` in `components/nexus-slices.tsx` |
+| `preview/slices.html` | A still picture: all eight stages as short scattered slices with different ends. Component: `<NexusSlices />`. Position, cuts, width and number of slices: `components/nexus-slices.settings.js`, no build needed |
 
 ## Put it in the portfolio
 
