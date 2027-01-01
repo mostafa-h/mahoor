@@ -103,7 +103,7 @@ h1{font-size:var(--t-title);font-weight:800;text-transform:uppercase;letter-spac
 .box{position:relative}.box>svg{position:absolute;inset-inline-start:14px;top:14px;pointer-events:none}.box.i>.in{padding-inline-start:52px}
 .box.c>.in{padding-inline-end:46px}.clr{position:absolute;inset-inline-end:3px;top:3px;width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1;color:var(--soft)}.in:disabled~.clr{display:none}.clr:hover{color:var(--noir)}.in:placeholder-shown~.clr{display:none}
 select.in,.in.pick{appearance:none;padding-inline-end:42px;--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23172B36' stroke-width='2'%3E%3Cpath d='M1.500 1.500 7 7l5.500-5.500'/%3E%3C/svg%3E")}[dir=rtl] select.in,[dir=rtl] .in.pick{--at:left 15px center}
-.ltr{direction:ltr}[dir=rtl] .ltr{text-align:right}
+.ltr{direction:ltr}[dir=rtl] .ltr{text-align:right}[dir=rtl] .box.i>.ltr{padding-right:52px;padding-left:14px}
 .bad .in:not(:focus){--bc:var(--noir);--bw:var(--thick);--ring:var(--saffron);--rw:3px}
 .err{display:flex;gap:8px;align-items:flex-start;background:var(--saffron);padding:6px 11px;font-size:var(--t-note);font-weight:600;line-height:1.45}.err svg{flex:none;margin-top:1px}
 .choices{display:grid;gap:2px}.half .choices{grid-template-columns:minmax(0,1fr)}.choices{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}

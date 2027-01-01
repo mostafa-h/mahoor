@@ -44,6 +44,7 @@ async function session(name, { width = 1440, height = 940, lang = "en", motion =
         // A curve has five points, so a smooth outline has five times as many as it has corners.
         for (const [q, at, corners] of [[".phase,.btn,.err,.menu", null, 6], [".frame", "::before", 26], [".frame", "::after", 26], [".panel", "::before", 26], ["#side", "::after", innerWidth > 1080 ? 18 : 10]])
           for (const el of seen(q)) { const n = getComputedStyle(el, at).clipPath.split(", ").length; if (n !== corners * 5) out.push(`${q} outline has ${n} points`); }
+        for (const el of seen(".box.i>.in")) { const c = getComputedStyle(el); if (parseFloat(document.dir === "rtl" ? c.paddingRight : c.paddingLeft) < 40) out.push(`${el.id} text lies under its icon`); }
         for (const el of seen(".phase,.btn,.err")) {
           const c = getComputedStyle(el), cut = parseFloat(c.getPropertyValue("--c1"));
           if (!(cut > 0 && cut <= 10) || !c.clipPath.startsWith("polygon") || parseFloat(c.getPropertyValue("--c2")) !== cut) out.push(`${name(el)} cut ${cut} ${c.clipPath}`);
