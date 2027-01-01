@@ -20,8 +20,15 @@ globalThis.NEXUS_SLICES = {
     look     what to show of the page: "number" or "drawing"
     y        how far down the slice starts; 0 is the top
     height   how long it is
-    top      how it is cut at the top:    "flat", "point" or "spear"
-    bottom   how it is cut at the bottom: "flat", "point" or "spear"
+    top      how it is cut at the top
+    bottom   how it is cut at the bottom
+
+    The cuts:
+      "flat"            straight across
+      "point"           steep cut against the lean, wide tip
+      "point-reverse"   same angle, sloping the other way: a very long, thin tip (best on a slice 400 or longer, and at one end only)
+      "spear"           gentle cut along the lean, sharp tip
+      "spear-reverse"   same angle, sloping the other way: a low, wide tip
 
     You can also add these to a line:
     width: 200    this slice only; the ones after it move along
