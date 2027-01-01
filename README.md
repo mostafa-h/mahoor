@@ -1,0 +1,33 @@
+# NEXUS / ID: screenshots and portfolio showcase
+
+Pictures of the app on the branch `nexus`. All data in them is invented.
+
+| Folder | What is in it |
+|---|---|
+| `screenshots/desktop` | Every page in English and Persian, 2880 x 1800 |
+| `screenshots/phone` | The same pages on a phone, 780 x 1688 |
+| `screenshots/cutouts` | Stages 01 to 08 with only the panels, on a transparent ground |
+| `components`, `public/nexus` | The scrolling showcase, ready for a Next.js site |
+| `preview/index.html` | The showcase on its own. Open it in a browser |
+
+## Put it in the portfolio
+
+1. Copy `components/nexus-showcase.tsx` and `components/nexus-showcase.css` into `components`.
+2. Copy `public/nexus` into `public`.
+3. Use it on a page:
+
+```tsx
+import { NexusShowcase } from "@/components/nexus-showcase";
+
+<NexusShowcase />
+```
+
+It needs no other package. Titles, texts, colours and order are in the list `SCREENS` at the top of the component. No parent may have `overflow: hidden`, or the strips will not stay in place while scrolling (`overflow: clip` is fine).
+
+## Make the pictures again
+
+Needs Node with Playwright, and Python with Pillow. Start the demo build of the app on port 4191, then:
+
+```bash
+mkdir raw && node tools/shoot.mjs raw && python3 tools/images.py raw
+```

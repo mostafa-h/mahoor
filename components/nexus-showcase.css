@@ -1,0 +1,59 @@
+/* Takes its text colour and font from the page, so it follows a light or dark theme. */
+.nxs{--h:min(78vh,720px);--lean:calc(var(--h)*.34);--ease:cubic-bezier(.22,.9,.25,1);position:relative;height:calc(var(--count)*75vh + 100vh)}
+.nxs *{box-sizing:border-box}
+.nxs ol{list-style:none;margin:0;padding:0}
+.nxs-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(170px,15%) minmax(0,1fr);gap:clamp(12px,2vw,32px);align-items:center;padding:0 clamp(16px,3vw,48px);overflow:clip}
+
+.nxs-brand{display:inline-block;margin:0 0 18px;padding:7px 26px 7px 14px;background:#ffc801;color:#172b36;font-weight:700;letter-spacing:.06em;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.nxs-list button{display:flex;gap:12px;width:100%;min-height:40px;align-items:center;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:14px;text-align:start;cursor:pointer;opacity:.62;transition:opacity .3s,translate .4s var(--ease)}
+.nxs-list button span{font-variant-numeric:tabular-nums;font-size:12px}
+.nxs-list button:hover{opacity:1}.nxs-list [aria-current]{opacity:1;font-weight:700;translate:6px 0}
+.nxs-list button:focus-visible{outline:2px solid currentColor;outline-offset:2px;opacity:1}
+
+.nxs-strips{display:flex;height:var(--h)}
+/* Each strip is a leaning box. Neighbours overlap by the lean, so their edges run parallel with a small gap. */
+.nxs-strips>li{--a:0;--b:1;position:relative;flex:1 1 var(--lean);min-width:0;cursor:pointer;transition:flex-grow .8s var(--ease)}
+.nxs-strips>li+li{margin-inline-start:calc(10px - var(--lean))}
+.nxs-strips>li:nth-child(3n+1){--a:.06;--b:.7}.nxs-strips>li:nth-child(3n+2){--a:.26;--b:.94}.nxs-strips>li:nth-child(3n){--a:.12;--b:.82}
+.nxs-strips>li[data-on=true]{--a:0;--b:1;flex-grow:7.5;z-index:2;cursor:auto}
+.nxs-ink{--tone:#172b36;--on:#f1f6f4}.nxs-teal{--tone:#114c5a;--on:#f1f6f4}.nxs-yellow{--tone:#ffc801;--on:#172b36}
+.nxs-slice{position:absolute;inset:0;overflow:hidden;background:var(--tone);transition:clip-path .8s var(--ease);
+  clip-path:polygon(calc(var(--lean)*(1 - var(--a))) calc(var(--a)*100%),calc(100% - var(--lean)*var(--a)) calc(var(--a)*100%),calc(100% - var(--lean)*var(--b)) calc(var(--b)*100%),calc(var(--lean)*(1 - var(--b))) calc(var(--b)*100%))}
+.nxs-slice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:31% 50%;filter:saturate(.55);transition:opacity .5s,filter .4s,scale .8s var(--ease)}
+.nxs-strips>li:hover .nxs-slice img{filter:none}
+[data-on=true] .nxs-slice img{opacity:0;scale:1.15}
+.nxs-slice b{position:absolute;right:12%;top:-.12em;color:var(--on);opacity:.12;font-weight:800;font-size:calc(var(--h)*.5);line-height:1;letter-spacing:-.06em}
+
+/* closed strips are printed in their own colour: dark lines on yellow, light lines on the dark ones */
+@media(min-width:801px){
+  .nxs-slice{isolation:isolate}
+  .nxs-yellow .nxs-slice img{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+  .nxs-ink .nxs-slice img,.nxs-teal .nxs-slice img{filter:grayscale(1) invert(1) contrast(1.1);mix-blend-mode:screen;opacity:.75}
+  .nxs-strips>li[data-on=true] .nxs-slice img{opacity:0}
+  .nxs-strips>li:not([data-on=true]):hover .nxs-slice img{filter:none;mix-blend-mode:normal;opacity:1}
+  /* the outer two stay clear of the list and the edge of the window */
+  .nxs-strips>li:first-child .nxs-pop{translate:-45% -50%}.nxs-strips>li:last-child .nxs-pop{translate:-61% -50%}}
+
+/* the screens step out of the strip */
+.nxs-pop{position:absolute;left:50%;top:43%;width:min(calc(var(--h)*1.12),56vw);translate:-52% -50%;scale:.55;opacity:0;pointer-events:none;transition:scale .8s var(--ease),opacity .35s}
+[data-on=true] .nxs-pop{scale:calc(.97 + var(--part,0)*.08);opacity:1;transition:scale .8s var(--ease),opacity .5s .12s}
+.nxs-pop img{display:block;height:auto;max-width:none;filter:drop-shadow(0 18px 26px rgb(8 20 27/.38))}
+.nxs-desktop{width:100%}
+.nxs-phone{position:absolute;width:23%;right:-5%;bottom:-17%;translate:40px 30px;transition:translate .9s .1s var(--ease)}[data-on=true] .nxs-phone{translate:0 0}
+.nxs-name{position:absolute;left:calc(var(--lean)*.13 + 26px);bottom:5%;width:min(330px,46%);color:var(--on);opacity:0;translate:0 14px;pointer-events:none;transition:opacity .2s,translate .5s var(--ease)}
+[data-on=true] .nxs-name{opacity:1;translate:0 0;transition:opacity .5s .35s,translate .6s .3s var(--ease)}
+.nxs-name h3{margin:0;font-size:clamp(20px,2vw,30px);line-height:1.1;font-weight:700}.nxs-name p{margin:8px 0 0;font-size:14px;line-height:1.45}
+
+/* narrow screens: the strips lie on top of each other and lean the other way */
+@media(max-width:800px){
+  .nxs{--h:min(88vh,760px);--lean:34px}
+  .nxs-stage{grid-template-columns:minmax(0,1fr);padding:0 12px}.nxs-list{display:none}
+  .nxs-strips{flex-direction:column}
+  .nxs-strips>li+li{margin:calc(8px - var(--lean)) 0 0}
+  .nxs-strips>li[data-on=true]{flex-grow:9}
+  .nxs-slice,.nxs-strips>li[data-on=true] .nxs-slice{clip-path:polygon(0 var(--lean),100% 0,100% calc(100% - var(--lean)),0 100%)}
+  .nxs-slice img{object-position:31% 22%}.nxs-slice b{right:auto;left:3%;top:12%;font-size:110px}
+  .nxs-pop{width:auto;height:92%;top:50%;left:auto;right:5%;translate:0 -50%}.nxs-desktop{display:none!important}
+  .nxs-phone,[data-on=true] .nxs-phone{position:static;height:100%!important;width:auto;translate:0 0}
+  .nxs-name{left:16px;bottom:13%;width:38%}.nxs-name h3{font-size:19px}.nxs-name p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.nxs *{transition:none!important}[data-on=true] .nxs-pop{scale:1}}
