@@ -41,7 +41,9 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 .steps [data-s=now] button{color:#fff;font-weight:700}.steps button:disabled{cursor:default;color:#a9bcc0}.steps button:not(:disabled):hover{color:var(--yellow)}
 #side :focus-visible,#foot :focus-visible{outline-color:var(--yellow);box-shadow:none}
 .orb{margin-top:auto;stroke:#7c969d;fill:none;stroke-width:1;width:100%;max-height:130px}
-.haz{height:28px;display:block}
+.haz{height:25px;display:block}
+/* each stripe is fainter than the one before it, in reading direction */
+.haz>:nth-child(1),[dir=rtl] .haz>:nth-last-child(1){opacity:.8}.haz>:nth-child(2),[dir=rtl] .haz>:nth-last-child(2){opacity:.6}.haz>:nth-child(3),[dir=rtl] .haz>:nth-last-child(3){opacity:.4}.haz>:nth-child(4),[dir=rtl] .haz>:nth-last-child(4){opacity:.2}
 .menu{display:none}
 .frame{--pt:22px;--px:13px;--pb:13px;position:relative;isolation:isolate;padding:var(--pt) var(--px) var(--pb);min-height:calc(100vh - 116px);display:flex}
 .frame::before,.frame::after{content:"";position:absolute;z-index:-2;inset:0;--p:polygon(0 38px,26px 12px,26% 12px,calc(26% + 6px) 6px,48% 6px,calc(48% + 6px) 12px,62% 12px,calc(62% + 12px) 0,calc(100% - 40px) 0,100% 40px,100% 58%,calc(100% - 5px) calc(58% + 5px),calc(100% - 5px) 84%,100% calc(84% + 5px),100% calc(100% - 30px),calc(100% - 30px) 100%,70% 100%,calc(70% - 5px) calc(100% - 5px),34% calc(100% - 5px),calc(34% - 5px) 100%,30px 100%,0 calc(100% - 30px),0 42%,5px calc(42% - 5px),5px 16%,0 calc(16% - 5px));clip-path:var(--p)}
