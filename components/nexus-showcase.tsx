@@ -6,11 +6,10 @@ type Screen = { no: string; title: string; text: string; tone: "ink" | "teal" | 
 /** Every stage from 01 to 08 has pictures in public/nexus, so lines can be added, removed or moved freely. */
 const SCREENS: Screen[] = [
   { no: "01", title: "Personal identity", text: "Answers save while you type, and errors slide out from under the field.", tone: "ink" },
-  { no: "03", title: "Professional details", text: "One panel, two languages: the whole layout mirrors for Persian.", tone: "yellow" },
-  { no: "04", title: "Financial profile", text: "Long questions become short choices with plain explanations.", tone: "teal" },
-  { no: "06", title: "Online trading exam", text: "Fifteen questions, with progress always in sight.", tone: "ink" },
-  { no: "07", title: "Documents", text: "Upload, check and replace each picture in place.", tone: "yellow" },
-  { no: "08", title: "Final review", text: "Everything on one page, then hold to confirm.", tone: "teal" },
+  { no: "04", title: "Financial profile", text: "Long questions become short choices with plain explanations.", tone: "yellow" },
+  { no: "06", title: "Online trading exam", text: "Fifteen questions, with progress always in sight.", tone: "teal" },
+  { no: "07", title: "Documents", text: "Upload, check and replace each picture in place.", tone: "ink" },
+  { no: "08", title: "Final review", text: "Everything on one page, then hold to confirm.", tone: "yellow" },
 ];
 
 export function NexusShowcase({ screens = SCREENS, base = "/nexus" }: { screens?: Screen[]; base?: string }) {
@@ -24,7 +23,7 @@ export function NexusShowcase({ screens = SCREENS, base = "/nexus" }: { screens?
       if (!el) return;
       const r = el.getBoundingClientRect(), way = Math.min(0.9999, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))) * count;
       setAt(Math.floor(way));
-      // How far the open screen is through its own stretch of scrolling: it keeps growing a little.
+      // How far the open screen is through its own stretch of scrolling: the picture keeps growing a little.
       el.style.setProperty("--part", (way % 1).toFixed(3));
     };
     const ask = () => { frame ||= requestAnimationFrame(read); };
@@ -49,12 +48,13 @@ export function NexusShowcase({ screens = SCREENS, base = "/nexus" }: { screens?
         <ol className="nxs-strips">
           {screens.map((s, i) => (
             <li key={s.no} className={"nxs-" + s.tone} data-on={i === at} onClick={() => i !== at && open(i)}>
-              <div className="nxs-slice"><b aria-hidden>{s.no}</b><img src={`${base}/${s.no}-page.webp`} alt="" width={1440} height={900} /></div>
-              <div className="nxs-pop" aria-hidden={i !== at}>
-                <img className="nxs-desktop" src={`${base}/${s.no}-desktop.webp`} alt={`${s.title}, on a computer in English`} />
-                <img className="nxs-phone" src={`${base}/${s.no}-phone.webp`} alt={`${s.title}, on a phone in Persian`} />
+              <div className="nxs-slice">
+                <picture>
+                  <source media="(max-width:800px)" srcSet={`${base}/${s.no}-phone.webp`} />
+                  <img src={`${base}/${s.no}-page.webp`} alt={`The page “${s.title}”`} />
+                </picture>
+                <div className="nxs-name"><b aria-hidden>{s.no}</b><div aria-hidden={i !== at}><h3>{s.title}</h3><p>{s.text}</p></div></div>
               </div>
-              <div className="nxs-name" aria-hidden={i !== at}><h3>{s.title}</h3><p>{s.text}</p></div>
             </li>
           ))}
         </ol>

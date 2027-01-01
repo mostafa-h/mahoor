@@ -12,11 +12,9 @@ def one(f):
         im = im.crop(im.getbbox())
         _, lang, kind, no, name = n.split("-", 4)
         save(im, f"screenshots/cutouts/{kind}-{lang}-{no}-{name}.webp")
-        if (kind, lang) == ("desktop", "en"): save(im, f"public/nexus/{no}-desktop.webp", 1800)
-        if (kind, lang) == ("phone", "fa"): save(im, f"public/nexus/{no}-phone.webp", 640)
     else:
         lang, kind, no, name = n.split("-", 3)
         im = im.convert("RGB"); save(im, f"screenshots/{kind}/{lang}-{no}-{name}.webp")
-        if (kind, lang) == ("desktop", "en") and "01" <= no <= "08" and name != "calendar": save(im, f"public/nexus/{no}-page.webp", 1440, 82)
+        if lang == "en" and "01" <= no <= "08" and name != "calendar": save(im, f"public/nexus/{no}-{'page' if kind == 'desktop' else 'phone'}.webp", 2000)
 if __name__ == "__main__":
     Pool().map(one, sorted(glob.glob(raw + "/*.png")))
