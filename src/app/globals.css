@@ -24,8 +24,10 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 /* ---------- shell: sidebar, machined frame, footer ---------- */
 .shell{flex:1;display:grid;grid-template-columns:236px minmax(0,1fr);gap:16px;width:100%;max-width:1480px;margin-inline:auto;padding:22px 20px 18px;align-items:start}
 #side{position:sticky;top:22px;color:var(--powder);padding:34px 22px 20px;isolation:isolate;min-height:calc(100vh - 116px);display:flex;flex-direction:column;gap:16px}
-#side::before,#side::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--deep);clip-path:polygon(0 26px,16px 10px,34% 10px,42% 0,calc(100% - 22px) 0,100% 22px,100% calc(100% - 26px),calc(100% - 26px) 100%,14px 100%,0 calc(100% - 14px))}
-#side::before{background:var(--steel-hi);z-index:-2}#side::after{inset:2px;background:linear-gradient(180deg,#182e39,#0f2029)}
+/* The 2px outline: a light shape with a dark one on top. The dark one has its own points, so slanted edges are 2px too.
+   Change both together: each inner point is where the two edges beside it meet after moving 2px inwards. */
+#side::before,#side::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--deep);clip-path:polygon(0 26px,16px 10px,34% 10px,calc(34% + 19px) 0,calc(100% - 22px) 0,100% 22px,100% calc(100% - 26px),calc(100% - 26px) 100%,14px 100%,0 calc(100% - 14px))}
+#side::before{background:var(--steel-hi);z-index:-2}#side::after{clip-path:polygon(2px 26.83px,16.83px 12px,calc(34% + 0.49px) 12px,calc(34% + 19.49px) 2px,calc(100% - 22.83px) 2px,calc(100% - 2px) 22.83px,calc(100% - 2px) calc(100% - 26.83px),calc(100% - 26.83px) calc(100% - 2px),14.83px calc(100% - 2px),2px calc(100% - 14.83px));background:linear-gradient(180deg,#182e39,#0f2029)}
 .brand .mark{width:86px;color:var(--yellow);display:block;margin-bottom:12px}
 .brand b{font:800 25px/1 var(--head);display:block;white-space:nowrap}.brand i,.lg i{font-style:normal;font-weight:400;opacity:.6}
 .brand .mono{margin-top:9px;color:var(--mint);font-size:13px;letter-spacing:0}
@@ -43,7 +45,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 .menu{display:none}
 .frame{position:relative;isolation:isolate;padding:22px 13px 13px;min-height:calc(100vh - 116px);display:flex}
 .frame::before,.frame::after{content:"";position:absolute;z-index:-2;inset:0;--p:polygon(0 38px,26px 12px,26% 12px,calc(26% + 10px) 6px,48% 6px,calc(48% + 8px) 12px,62% 12px,calc(62% + 14px) 0,calc(100% - 40px) 0,100% 40px,100% 58%,calc(100% - 5px) calc(58% + 6px),calc(100% - 5px) 84%,100% calc(84% + 6px),100% calc(100% - 30px),calc(100% - 30px) 100%,70% 100%,calc(70% - 7px) calc(100% - 5px),34% calc(100% - 5px),calc(34% - 7px) 100%,30px 100%,0 calc(100% - 30px));clip-path:var(--p)}
-.frame::before{background:linear-gradient(160deg,#c6d2d1,var(--steel-lo) 40%,var(--steel-hi))}.frame::after{inset:2px;z-index:-1;background:linear-gradient(170deg,#23404c,#0f2029 55%,#1c343f)}
+.frame::before{background:linear-gradient(160deg,#c6d2d1,var(--steel-lo) 40%,var(--steel-hi))}.frame::after{--p:polygon(2px 38.83px,26.83px 14px,calc(26% + 0.55px) 14px,calc(26% + 10.55px) 8px,calc(48% - 0.67px) 8px,calc(48% + 7.33px) 14px,calc(62% + 0.74px) 14px,calc(62% + 14.74px) 2px,calc(100% - 40.83px) 2px,calc(100% - 2px) 40.83px,calc(100% - 2px) calc(58% - 0.72px),calc(100% - 7px) calc(58% + 5.28px),calc(100% - 7px) calc(84% + 0.72px),calc(100% - 2px) calc(84% + 6.72px),calc(100% - 2px) calc(100% - 30.83px),calc(100% - 30.83px) calc(100% - 2px),calc(70% + 0.64px) calc(100% - 2px),calc(70% - 6.36px) calc(100% - 7px),calc(34% - 0.64px) calc(100% - 7px),calc(34% - 7.64px) calc(100% - 2px),30.83px calc(100% - 2px),2px calc(100% - 30.83px));z-index:-1;background:linear-gradient(170deg,#23404c,#0f2029 55%,#1c343f)}
 .panel{flex:1;position:relative;isolation:isolate;display:flex;flex-direction:column}
 .panel::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--powder);clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 22px),calc(100% - 22px) 100%,22px 100%,0 calc(100% - 22px),0 20px)}
 .edge{position:absolute;top:6px;inset-inline-end:8px;width:74px;height:54px;z-index:0;pointer-events:none}[dir=rtl] .edge{transform:scaleX(-1)}
